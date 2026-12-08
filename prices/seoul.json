@@ -19,11 +19,11 @@
     "stops": "nonstop"
   },
   "today": {
-    "price_cad": 7346,
+    "price_cad": 7546,
     "airline": "Air Canada",
     "trip": "round trip",
-    "dates": "Dec 21 - Dec 31",
-    "as_of": "2026-12-07",
+    "dates": "Dec 22 - Jan 1",
+    "as_of": "2026-12-08",
     "source": "Google Flights"
   }
 }
