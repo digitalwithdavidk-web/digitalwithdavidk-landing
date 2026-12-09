@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thailand Best Stops</title>
+<meta name="theme-color" content="#0A0C0B">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--em:#0E2F24;--em2:#08201A;--gold:#E2C98F;--gold2:#C9A96A;--blk:#0A0C0B;--blk2:#101513;--card:#151C19;--cardb:rgba(226,201,143,.16);--txt:#E8DFD0;--txt2:rgba(232,223,208,.72)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,system-ui,sans-serif;background:#050606;color:var(--txt);-webkit-font-smoothing:antialiased}
+.serif{font-family:"Playfair Display",Georgia,serif}
+.page{max-width:520px;margin:0 auto;background:var(--blk);min-height:100vh;box-shadow:0 0 80px rgba(0,0,0,.6)}
+a{color:inherit;text-decoration:none}
+.pv{background:var(--gold);color:var(--em2);font-size:10px;font-weight:800;letter-spacing:2px;text-align:center;padding:6px 16px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 18px}
+.logo{display:flex;align-items:center;gap:9px}
+.logo img{height:22px}
+.logo span{font-size:8px;letter-spacing:2.3px;line-height:1.35;color:#ccc;font-weight:500;border-left:1px solid rgba(255,255,255,.3);padding-left:9px}
+.back{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--gold)}
+.hero{text-align:center;padding:26px 24px 38px;background:radial-gradient(90% 70% at 50% 0%,#1f5c47 0%,var(--em) 45%,var(--blk) 100%)}
+.kick{font-size:10.5px;letter-spacing:3.2px;text-transform:uppercase;color:var(--gold);font-weight:600}
+.flag{font-size:54px;line-height:1;margin:4px 0 8px}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:40px;line-height:1.08;font-weight:500;margin:10px 0 12px;color:#fff}
+h1 i{display:block;color:var(--gold);font-size:22px;margin-top:8px}
+.lede{font-size:15.5px;line-height:1.65;color:var(--txt2);max-width:400px;margin:0 auto}
+section{padding:34px 20px 6px}
+h2{font-family:"Playfair Display",Georgia,serif;font-size:26px;font-weight:500;color:var(--txt);margin:8px 0 14px}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--cardb);border-radius:16px;padding:14px 16px;margin-top:10px;display:flex;gap:14px;align-items:flex-start}
+.card .n{font-family:"Playfair Display",Georgia,serif;color:var(--gold);font-size:22px;line-height:1.1;min-width:22px}
+.card b{display:block;font-size:15px;color:#fff;margin-bottom:4px}
+.card span{font-size:14px;line-height:1.55;color:var(--txt2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .card{display:block;margin:0}
+.tip{background:linear-gradient(140deg,var(--em) 0%,var(--em2) 100%);border:1px solid var(--gold2);border-radius:18px;padding:18px;margin-top:12px}
+.tip small{font-size:9.5px;letter-spacing:2.4px;font-weight:800;color:var(--gold)}
+.tip b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:19px;font-weight:500;color:#fff;margin:6px 0 6px}
+.tip p{font-size:14px;line-height:1.6;color:var(--txt2)}
+.note{font-size:11.5px;line-height:1.6;color:rgba(232,223,208,.5);text-align:center;padding:28px 24px 10px;max-width:420px;margin:0 auto}
+.next{display:flex;justify-content:space-between;gap:10px;padding:18px 20px 34px}
+.next a{flex:1;background:var(--card);border:1px solid var(--cardb);border-radius:14px;padding:12px 14px;font-size:13px;font-weight:600}
+.next a small{display:block;font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:700;margin-bottom:3px}
+.next a.r{text-align:right}
+footer{text-align:center;font-size:10px;letter-spacing:2px;color:rgba(232,223,208,.4);padding:22px 16px 30px;background:#050606}
+/* hub */
+.trial{display:inline-block;margin-top:18px;border:1px solid var(--gold2);border-radius:999px;padding:8px 16px;font-size:11px;font-weight:700;letter-spacing:1.6px;color:var(--gold)}
+.ct{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--cardb);border-radius:18px;padding:14px 16px;margin-top:10px;transition:transform .15s,border-color .15s}
+.ct:hover,.ct:focus-visible{border-color:var(--gold2);transform:translateY(-1px)}
+.ct .f{font-size:34px;line-height:1}
+.ct .t{flex:1}
+.ct .t b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:20px;font-weight:500;color:#fff}
+.ct .t span{font-size:12.5px;color:var(--txt2)}
+.ct .go{font-size:18px;color:var(--gold)}
+.how{list-style:none;counter-reset:h}
+.how li{counter-increment:h;display:flex;gap:12px;font-size:14px;line-height:1.55;color:var(--txt2);margin-top:10px}
+.how li:before{content:counter(h);font-family:"Playfair Display",Georgia,serif;color:var(--gold);font-size:20px;line-height:1.1;min-width:16px}
+@media (max-width:380px){.grid{grid-template-columns:1fr}h1{font-size:34px}}
+</style>
+</head>
+<body><div class="page">
+<nav class="nav"><a class="logo" href="index.html"><img src="../assets/dk-silver.png" alt="DK"><span>DIGITAL<br>DESTO</span></a><a class="back" href="index.html">ALL COUNTRIES</a></nav>
+<header class="hero">
+<div class="kick">Best stops · Asia</div>
+<div class="flag">🇹🇭</div>
+<h1>Thailand<i>Where luxury hotels feel like a cheat code.</i></h1>
+<p class="lede">Mix it up. A few days of Bangkok energy, then the mountains in Chiang Mai, then islands to slow down.</p>
+</header>
+<section><div class="eyebrow">Picked for you</div><h2>The top stops</h2><div class="card"><div class="n">1</div><div><b>Bangkok: Grand Palace and Wat Pho</b><span>Gold everywhere, plus the giant reclining Buddha. Cover your shoulders and knees.</span></div></div><div class="card"><div class="n">2</div><div><b>Bangkok: Wat Arun</b><span>Best at sunset from across the river.</span></div></div><div class="card"><div class="n">3</div><div><b>Chatuchak Weekend Market</b><span>Huge. Go early, bring cash, wear comfy shoes.</span></div></div><div class="card"><div class="n">4</div><div><b>Chiang Mai</b><span>Temples in the old city and Doi Suthep up the mountain. Way more chill than Bangkok.</span></div></div><div class="card"><div class="n">5</div><div><b>Phuket and Phi Phi</b><span>Boat day to the islands. The water colour is real.</span></div></div><div class="card"><div class="n">6</div><div><b>Krabi: Railay Beach</b><span>Cliffs and beach you reach by longtail boat.</span></div></div></section>
+<section><div class="eyebrow">Where to stay</div><h2>Pick your base</h2><div class="card"><div class="n">⌂</div><div><b>Bangkok</b><span>On the river for the views, or Sukhumvit for food and nightlife.</span></div></div><div class="card"><div class="n">⌂</div><div><b>Chiang Mai</b><span>Old City for temples, Nimman for cafes.</span></div></div><div class="card"><div class="n">⌂</div><div><b>Islands</b><span>Pick a resort, this is where you treat yourself.</span></div></div></section>
+<section><div class="eyebrow">What to eat</div><h2>Don't leave without</h2><div class="grid"><div class="card"><b>Pad kra pao</b><span>Basil stir fry with a fried egg. The real everyday dish.</span></div><div class="card"><b>Khao soi</b><span>Curry noodle soup. Get it in Chiang Mai.</span></div><div class="card"><b>Mango sticky rice</b><span>Dessert you&#x27;ll get twice a day.</span></div><div class="card"><b>Yaowarat</b><span>Bangkok&#x27;s Chinatown at night. Street food heaven.</span></div></div></section>
+<section><div class="eyebrow">Upgrade it</div><h2>Points and upgrade tips</h2><div class="tip"><small>BLUEPRINT HACK 04</small><b>Use points on hotels here</b><p>Luxury hotels in Bangkok often cost far fewer points than the same brand in Europe or the US. This is where points stretch.</p></div><div class="tip"><small>BLUEPRINT HACK 01</small><b>Lounge before the long flight</b><p>It&#x27;s a long way. Check your card&#x27;s lounges the night before and eat there, not at the gate.</p></div></section>
+<div class="next"><a href="korea.html"><small>← PREVIOUS</small>🇰🇷 South Korea</a><a class="r" href="france.html"><small>NEXT →</small>🇫🇷 France</a></div>
+<p class="note">Prices, hours and entry rules change. Always check the official site before you go. Points and card perks depend on your card and program.</p>
+<footer>DIGITAL DESTO · BY DIGITAL WITH DAVID K</footer>
+</div></body></html>
