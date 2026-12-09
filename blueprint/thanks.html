@@ -286,7 +286,7 @@ footer{background:#050606}
 </div>
 <script>
 // One-tap add-ons: the success URL carries ?session_id=...; the worker charges the saved card.
-const API=''; // one-tap worker URL goes here once Cloudflare is set up; until then buttons open Stripe
+const API='https://dk-pay.digitalwithdavidk.workers.dev';
 const LINKS={photo:'https://buy.stripe.com/bJe3cvcoL5kv6k84KY0480b',desto:'https://buy.stripe.com/6oU7sL4Wj28jaAocdq0480a'};
 const q=new URLSearchParams(location.search);
 if(q.get('added')==='photo'){const u=document.querySelector('[data-offer=photo]');u.outerHTML='<a class="dl" href="f-papubro66v66/Aesthetic-Blueprint-Digital-with-David-K.pdf" download>Download my photo guide ↓</a>';}
@@ -296,8 +296,9 @@ document.querySelectorAll('.one').forEach(b=>b.addEventListener('click',async e=
   const t=b.querySelector('b'), was=t.textContent; t.textContent='Adding...';
   try{const r=await fetch(API+'/'+b.dataset.offer,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid})});
     const j=await r.json(); if(!r.ok)throw new Error(j.error||'failed');
-    t.textContent=b.dataset.offer==='photo'?'Added! Check your email ✓':'Trial started ✓'; b.classList.add('done');
-  }catch(err){t.textContent=was; delete b.dataset.busy; alert("That didn't go through. No charge was made. Try again in a moment.");}
+    if(b.dataset.offer==='photo'){b.outerHTML='<a class="dl" href="'+j.download+'" download>Added ✓ Download my photo guide ↓</a>';}
+    else{b.outerHTML='<a class="dl" href="'+j.guides+'">Trial started ✓ Open my country guides →</a>';}
+  }catch(err){location.href=LINKS[b.dataset.offer];}
 }));
 </script>
 <style>.bp.done{filter:saturate(.6);pointer-events:none}.ctry{margin:12px auto 2px;font-size:13px;line-height:1.9;color:rgba(255,255,255,.85);font-weight:600}
