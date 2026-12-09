@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Desto · Digital with David K</title>
+<meta name="description" content="Going somewhere? Get the guide for that country. The best stops in any country, picked for you. Try 7 days, then US$5/mo.">
+<meta name="theme-color" content="#0A0C0B">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/dk-silver.png">
+<style>
+:root{--em:#0E2F24;--em2:#08201A;--gold:#E2C98F;--gold2:#C9A96A;--blk:#0A0C0B;--card:#151C19;--cardb:rgba(226,201,143,.16);--txt:#E8DFD0;--txt2:rgba(232,223,208,.72)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:Montserrat,system-ui,sans-serif;background:#050606;color:var(--txt);-webkit-font-smoothing:antialiased;text-align:center}
+.page{max-width:560px;margin:0 auto;background:var(--blk);min-height:100vh;box-shadow:0 0 80px rgba(0,0,0,.6);overflow:hidden}
+a{color:inherit;text-decoration:none}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 18px}
+.logo{display:flex;align-items:center;gap:9px;text-align:left}
+.logo img{height:22px}
+.logo span{font-size:8px;letter-spacing:2.3px;line-height:1.35;color:#ccc;font-weight:500;border-left:1px solid rgba(255,255,255,.3);padding-left:9px}
+.nav .ig{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--gold)}
+.hero{padding:12px 22px 6px;background:radial-gradient(90% 60% at 50% 0%,#1f5c47 0%,var(--em) 40%,var(--blk) 100%)}
+.kick{font-size:10.5px;letter-spacing:3.2px;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:38px;line-height:1.1;font-weight:500;margin:12px 0 10px;color:#fff}
+h1 i{display:block;color:var(--gold)}
+.lede{font-size:16px;line-height:1.6;color:var(--txt2);max-width:420px;margin:0 auto}
+.g-globe{position:relative;width:100%;max-width:520px;margin:10px auto 0;aspect-ratio:1/1}
+.g-globe canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.g-globe canvas.drag{cursor:grabbing}
+.g-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--txt2);text-transform:uppercase}
+.g-help{font-size:12px;font-weight:600;color:var(--txt2);margin-top:2px}
+.cta{display:block;max-width:420px;margin:22px auto 0;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--em2);border-radius:16px;padding:18px 16px;font-size:18px;font-weight:800;box-shadow:0 12px 28px rgba(0,0,0,.45);transition:transform .15s}
+.cta:active{transform:scale(.98)}
+.cta small{display:block;font-size:10px;letter-spacing:1.8px;font-weight:700;opacity:.7;margin-top:4px}
+.fine{font-size:12.5px;color:var(--txt2);margin-top:10px}
+section{padding:40px 20px 6px}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+h2{font-family:"Playfair Display",Georgia,serif;font-size:28px;font-weight:500;color:var(--txt);margin:10px 0 16px;line-height:1.2}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center}
+.ct{cursor:pointer;background:var(--card);border:1px solid var(--cardb);border-radius:16px;padding:14px 6px;transition:border-color .15s,transform .15s}
+.ct.on{border-color:var(--gold);transform:translateY(-2px)}
+.ct .f{font-size:30px;line-height:1}
+.ct b{display:block;font-size:13px;color:#fff;margin-top:8px}
+.ct span{display:block;font-size:10px;letter-spacing:1.4px;color:var(--gold);font-weight:700;margin-top:3px}
+.inside{list-style:none;max-width:420px;margin:0 auto;text-align:left}
+.inside li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--cardb);border-radius:16px;padding:14px 16px;margin-top:10px}
+.inside .i{font-size:22px;line-height:1.2}
+.inside b{display:block;font-size:15px;color:#fff;margin-bottom:3px}
+.inside span{font-size:14px;line-height:1.5;color:var(--txt2)}
+.close{padding-bottom:36px}
+footer{font-size:10px;letter-spacing:2px;color:rgba(232,223,208,.4);padding:22px 16px 30px;background:#050606;line-height:1.8}
+@media (max-width:360px){.grid{grid-template-columns:1fr 1fr}h1{font-size:32px}}
+</style>
+</head>
+<body><div class="page">
+<nav class="nav"><a class="logo" href="./"><img src="assets/dk-silver.png" alt="DK"><span>DIGITAL<br>DESTO</span></a><a class="ig" href="https://www.instagram.com/digitalwithdavidk/" target="_blank" rel="noopener">@DIGITALWITHDAVIDK</a></nav>
+
+<header class="hero">
+<div class="kick">Digital Desto</div>
+<h1>Going somewhere?<i>Get the guide for that country.</i></h1>
+<p class="lede">The best stops in any country, picked for you. Where to stay, what to eat, and how to fly there in business class with points.</p>
+<div class="g-globe" id="globeWrap">
+<canvas id="globe" role="img" aria-label="Spinning globe with the 9 trial countries lit up: Japan, South Korea, Thailand, France, Italy, Spain, USA, Canada and Dubai."></canvas>
+<div class="g-load" id="gLoad">Loading the globe</div>
+</div>
+<p class="g-help" id="gHelp">Drag to spin. Tap a glowing pin.</p>
+<a class="cta" href="https://buy.stripe.com/6oU7sL4Wj28jaAocdq0480a">Try free for 7 days<small>UNLOCK ALL 9 COUNTRIES</small></a>
+<p class="fine">Then US$5/mo. Cancel anytime.</p>
+</header>
+
+<section>
+<div class="eyebrow">Your trial unlocks</div>
+<h2>9 countries, ready to go</h2>
+<div class="grid" id="ctys"></div>
+</section>
+
+<section>
+<div class="eyebrow">Inside every guide</div>
+<h2>Short. Easy. No fluff.</h2>
+<ul class="inside">
+<li><div class="i">📍</div><div><b>The top stops</b><span>Picked for you, so you don't waste days on the wrong things.</span></div></li>
+<li><div class="i">🏨</div><div><b>Where to stay</b><span>The best areas to base yourself in each city.</span></div></li>
+<li><div class="i">🍜</div><div><b>What to eat</b><span>The dishes and spots you can't leave without trying.</span></div></li>
+<li><div class="i">✈️</div><div><b>Upgrade it</b><span>Points and upgrade tips for that country, from my Travel Hacking Blueprint.</span></div></li>
+</ul>
+</section>
+
+<section class="close">
+<div class="eyebrow">Ready?</div>
+<h2>Plan your next trip in minutes</h2>
+<a class="cta" href="https://buy.stripe.com/6oU7sL4Wj28jaAocdq0480a">Try free for 7 days<small>UNLOCK ALL 9 COUNTRIES</small></a>
+<p class="fine">Then US$5/mo. Cancel anytime.</p>
+</section>
+
+<footer>DIGITAL DESTO · BY DIGITAL WITH DAVID K<br>Prices, hours and entry rules change. Always check the official site before you go.</footer>
+</div>
+
+<script>
+var PLACES=[
+  {key:'japan',id:392,name:'Japan',lon:139.69,lat:35.69,flag:'🇯🇵',reg:'ASIA'},
+  {key:'korea',id:410,name:'South Korea',short:'Korea',lon:126.98,lat:37.57,side:2,flag:'🇰🇷',reg:'ASIA'},
+  {key:'thailand',id:764,name:'Thailand',lon:100.50,lat:13.75,side:-1,flag:'🇹🇭',reg:'ASIA'},
+  {key:'france',id:250,name:'France',lon:2.35,lat:48.86,side:2,flag:'🇫🇷',reg:'EUROPE'},
+  {key:'italy',id:380,name:'Italy',lon:12.50,lat:41.90,flag:'🇮🇹',reg:'EUROPE'},
+  {key:'spain',id:724,name:'Spain',lon:-3.70,lat:40.42,side:-1,flag:'🇪🇸',reg:'EUROPE'},
+  {key:'usa',id:840,name:'USA',lon:-80.19,lat:25.76,flag:'🇺🇸',reg:'AMERICAS'},
+  {key:'canada',id:124,name:'Canada',lon:-79.38,lat:43.65,side:2,flag:'🇨🇦',reg:'AMERICAS'},
+  {key:'dubai',id:784,name:'Dubai',lon:55.27,lat:25.20,side:-1,flag:'🇦🇪',reg:'MIDDLE EAST'}
+];
+var LIBS=[
+  'https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js',
+  'https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js',
+  'https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js'
+];
+var ATLAS='https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json';
+var REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(id){return document.getElementById(id)}
+
+/* country cards */
+$('ctys').innerHTML=PLACES.map(function(p){return '<div class="ct" id="c-'+p.key+'"><div class="f">'+p.flag+'</div><b>'+p.name+'</b><span>'+p.reg+'</span></div>'}).join('');
+PLACES.forEach(function(p){$('c-'+p.key).addEventListener('click',function(){pick(p)})});
+function pick(p){
+  PLACES.forEach(function(q){$('c-'+q.key).classList.toggle('on',q===p)});
+  if(G.flyTo)G.flyTo(p,function(){});
+}
+
+/* globe (engine from digitalwithdavidk.com/globe) */
+var G={};
+function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.async=false;s.crossOrigin='anonymous';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+function globeFail(){$('globeWrap').hidden=true;$('gHelp').hidden=true}
+function loadGlobe(tries){
+  tries=tries||0;
+  Promise.all([LIBS.reduce(function(p,s){return p.then(function(){return loadScript(s)})},Promise.resolve()),fetch(ATLAS).then(function(r){if(!r.ok)throw 0;return r.json()})])
+  .then(function(r){if(G.started)return;G.started=true;startGlobe(r[1])})
+  .catch(function(){if(tries<1){setTimeout(function(){loadGlobe(tries+1)},1500)}else globeFail()});
+}
+function startGlobe(world){
+  var d3=window.d3,topo=window.topojson;
+  var countries=topo.feature(world,world.objects.countries).features;
+  var land=topo.feature(world,world.objects.land);
+  var borders=topo.mesh(world,world.objects.countries,function(a,b){return a!==b});
+  var byId={};countries.forEach(function(f){byId[+f.id]=f});
+  PLACES.forEach(function(p){p.f=byId[p.id]});
+  var canvas=$('globe'),ctx=canvas.getContext('2d');
+  var proj=d3.geoOrthographic().clipAngle(90).precision(.5);
+  var path=d3.geoPath(proj,ctx);
+  var grat=d3.geoGraticule10();
+  var rot=[-60,-28,0],vel=0,dragging=false,idleAt=0,running=true,raf=0,W=0,R=0,dpr=1,flying=null;
+  var bg=document.createElement('canvas');
+  function size(){
+    var w=canvas.clientWidth;if(!w)return;
+    dpr=Math.min(window.devicePixelRatio||1,2);W=w;R=w/2-14;
+    canvas.width=bg.width=w*dpr;canvas.height=bg.height=w*dpr;
+    proj.scale(R).translate([w/2,w/2]);
+    var b=bg.getContext('2d');b.setTransform(dpr,0,0,dpr,0,0);b.clearRect(0,0,w,w);
+    var glow=b.createRadialGradient(w/2,w/2,R*.9,w/2,w/2,R*1.08);glow.addColorStop(0,'rgba(226,201,143,.16)');glow.addColorStop(1,'rgba(226,201,143,0)');
+    b.fillStyle=glow;b.beginPath();b.arc(w/2,w/2,R*1.08,0,7);b.fill();
+    var sea=b.createRadialGradient(w*.38,w*.32,R*.1,w/2,w/2,R);sea.addColorStop(0,'#16302a');sea.addColorStop(1,'#040706');
+    b.fillStyle=sea;b.beginPath();b.arc(w/2,w/2,R,0,7);b.fill();
+  }
+  function visible(p){return d3.geoDistance([p.lon,p.lat],[-rot[0],-rot[1]])<Math.PI/2-.08}
+  function draw(t){
+    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(bg,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);
+    proj.rotate(rot);
+    ctx.beginPath();path(grat);ctx.strokeStyle='rgba(226,201,143,.07)';ctx.lineWidth=.7;ctx.stroke();
+    ctx.beginPath();path(land);ctx.fillStyle='#2E3833';ctx.fill();
+    ctx.shadowColor='rgba(226,201,143,.8)';ctx.shadowBlur=12;ctx.fillStyle='#C9A96A';
+    PLACES.forEach(function(p){if(!p.f)return;ctx.beginPath();path(p.f);ctx.fill()});ctx.shadowBlur=0;
+    ctx.beginPath();path(borders);ctx.strokeStyle='rgba(237,230,220,.2)';ctx.lineWidth=.5;ctx.stroke();
+    ctx.beginPath();ctx.arc(W/2,W/2,R,0,7);ctx.strokeStyle='rgba(226,201,143,.45)';ctx.lineWidth=1.2;ctx.stroke();
+    var fs=Math.max(10,Math.round(W/42));
+    var boxes=[];
+    PLACES.forEach(function(p){
+      if(!visible(p)){p.xy=null;return}var xy=proj([p.lon,p.lat]);p.xy=xy;
+      var ph=REDUCED?0:((t/1400)+(p.id%7)/7)%1;
+      ctx.beginPath();ctx.arc(xy[0],xy[1],7+ph*18,0,7);ctx.strokeStyle='rgba(226,201,143,'+(0.8*(1-ph))+')';ctx.lineWidth=2;ctx.stroke();
+      ctx.beginPath();ctx.arc(xy[0],xy[1],7,0,7);ctx.fillStyle='#FFFFFF';ctx.shadowColor='#E2C98F';ctx.shadowBlur=16;ctx.fill();ctx.shadowBlur=0;
+      ctx.beginPath();ctx.arc(xy[0],xy[1],3.2,0,7);ctx.fillStyle='#0B0B0E';ctx.fill();
+      boxes.push([xy[0]-7,xy[1]-7,14,14]);
+    });
+    PLACES.forEach(function(p){if(p.xy)label(p.xy,(p.short||p.name).toUpperCase(),fs*.9,p.side||1)});
+  }
+  function label(xy,txt,fs,side){
+    ctx.font='800 '+fs+'px Montserrat, sans-serif';ctx.textBaseline='middle';
+    var w=ctx.measureText(txt).width+14,h=fs+10,x=side<0?xy[0]-12-w:xy[0]+12,y=xy[1]-h/2;
+    if(side===2){x=xy[0]-w/2;y=xy[1]-h-9}
+    if(x+w>W-4)x=Math.min(xy[0]-12-w,W-4-w);if(x<4)x=side===2?4:xy[0]+12;
+    ctx.fillStyle='#E2C98F';rr(x,y,w,h,h/2);ctx.fill();
+    ctx.fillStyle='#08201A';ctx.fillText(txt,x+7,y+h/2+.5);
+  }
+  function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+  function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+  function frame(t){
+    if(!running)return;
+    if(flying){
+      var k=Math.min(1,(t-flying.t0)/1100),e=ease(k);
+      rot[0]=flying.a[0]+(flying.b[0]-flying.a[0])*e;rot[1]=flying.a[1]+(flying.b[1]-flying.a[1])*e;
+      if(k>=1){var cb=flying.cb;flying=null;vel=0;idleAt=t;cb&&cb()}
+    }else if(!dragging){
+      if(Math.abs(vel)>.01){rot[0]+=vel;vel*=.93}
+      else if(!REDUCED&&t-idleAt>2500){rot[0]+=.12}
+    }
+    draw(t);raf=requestAnimationFrame(frame);
+  }
+  G.flyTo=function(p,cb){
+    var a=[rot[0],rot[1]],b=[-p.lon,-p.lat+8];
+    var d=((b[0]-a[0])%360+540)%360-180;b[0]=a[0]+d;
+    flying={a:a,b:b,t0:performance.now(),cb:cb};
+  };
+  var last=null,moved=0;
+  canvas.addEventListener('pointerdown',function(e){
+    last=[e.clientX,e.clientY];moved=0;dragging=true;flying=null;vel=0;canvas.classList.add('drag');
+    try{canvas.setPointerCapture(e.pointerId)}catch(x){}
+  });
+  canvas.addEventListener('pointermove',function(e){
+    if(!dragging||!last||!R)return;
+    var dx=e.clientX-last[0],dy=e.clientY-last[1];moved+=Math.abs(dx)+Math.abs(dy);
+    var k=90/R;rot[0]+=dx*k;rot[1]=Math.max(-70,Math.min(70,rot[1]-dy*k));vel=dx*k;last=[e.clientX,e.clientY];
+  });
+  function end(e){
+    if(!dragging)return;dragging=false;canvas.classList.remove('drag');idleAt=performance.now();
+    if(moved<8&&e.type==='pointerup')tap(e);
+    last=null;
+  }
+  canvas.addEventListener('pointerup',end);
+  canvas.addEventListener('pointercancel',function(){dragging=false;canvas.classList.remove('drag');idleAt=performance.now()});
+  function tap(e){
+    var r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,best=null,bd=26;
+    PLACES.forEach(function(p){if(!p.xy)return;var d=Math.hypot(p.xy[0]-x,p.xy[1]-y);if(d<bd){bd=d;best=p}});
+    if(!best){var ll=proj.invert([x,y]);if(ll&&Math.hypot(x-W/2,y-W/2)<R)PLACES.forEach(function(p){if(p.f&&d3.geoContains(p.f,ll))best=p})}
+    if(best)pick(best);
+  }
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){if(!running){running=true;raf=requestAnimationFrame(frame)}}else{running=false;cancelAnimationFrame(raf)}})}).observe(canvas)}
+  window.addEventListener('resize',function(){if(canvas.clientWidth&&canvas.clientWidth!==W){size();draw(performance.now())}});
+  $('gLoad').hidden=true;
+  size();raf=requestAnimationFrame(frame);
+}
+loadGlobe();
+</script>
+</body>
+</html>
