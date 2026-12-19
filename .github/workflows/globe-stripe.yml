@@ -31,7 +31,7 @@ jobs:
         shell: python
         run: |
           """Globe subscription reconciliation. Fail closed on incomplete Stripe responses."""
-          import os,json,re,sys,urllib.request,urllib.parse,importlib.util,hashlib
+          import os,json,re,sys,urllib.error,urllib.request,urllib.parse,importlib.util,hashlib
           from pathlib import Path
           PLANS={
           'price_1UoG8kGwwapg8GSB4bNFPhbF':('premium',500,'month'),
@@ -42,7 +42,7 @@ jobs:
               params={'price':price,'status':'all','limit':100,'expand[]':'data.customer'}
               while True:
                   url='https://api.stripe.com/v1/subscriptions?'+urllib.parse.urlencode(params)
-                  req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GLOBE_STRIPE_READ']})
+                  req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GLOBE_STRIPE_READ'].strip()})
                   with urllib.request.urlopen(req,timeout=25) as response:
                       page=json.load(response)
                   if page['object']!='list':raise ValueError()
@@ -92,19 +92,27 @@ jobs:
                       print('Sync inactive until both secrets are configured.')
                       return
                   raise ValueError('Missing credentials')
+              print("Checking existing Globe access configuration")
               spec=importlib.util.spec_from_file_location('globe','tools/add-access.py')
               mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
               path=Path('globe/stripe-managed.json')
               if not Path('globe/access.json').is_file():raise ValueError()
               data=mod.load();managed=json.loads(path.read_text()) if path.exists() else {}
               before=json.dumps([data,managed],sort_keys=True)
-              reconcile(mod,data,managed,snapshot(fetch),json.loads(os.environ['GLOBE_PRIVATE_JSON']))
+              keys=json.loads(os.environ['GLOBE_PRIVATE_JSON'])
+              print('Checking four Stripe prices')
+              states=snapshot(fetch)
+              print('Stripe queries succeeded. Checking membership changes')
+              reconcile(mod,data,managed,states,keys)
               if before!=json.dumps([data,managed],sort_keys=True):
                   mod.save(data);path.write_text(json.dumps(managed,sort_keys=True)+'\n')
               print('Globe subscription check complete.')
           if __name__=='__main__':
               try:run()
-              except Exception:sys.exit('Globe sync stopped. Verify permissions, records and availability. No changes published.')
+              except urllib.error.HTTPError as exc:
+                  sys.exit('Stripe returned HTTP '+str(exc.code)+'. No changes published.')
+              except Exception as exc:
+                  sys.exit('Sync stopped: '+type(exc).__name__+'. No changes published.')
       - name: Publish changed access records only
         env:
           GH_TOKEN: ${{ github.token }}
