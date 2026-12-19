@@ -593,8 +593,8 @@ html.vip-on .g-card.locked{background:rgba(255,255,255,.035);color:var(--vtext);
 
 <!-- ===== Round 2: App ===== -->
 <div id="app" hidden>
-  <div class="g-banner">Early access &middot; Founding prices locked in forever &middot; Ends at launch, Oct 31</div>
-  <div class="g-drop" id="gDrop">New countries every week. Next drop: <b>Wed Oct 28</b></div>
+  <div class="g-banner">Founding prices stay the same while your membership remains active.</div>
+  <div class="g-drop" id="gDrop">Vote for the next destination.</div>
   <div class="eco-bar" id="ecoBar" hidden><p>You're in Economy: China + Japan. Upgrade for every country.</p><button type="button" class="eco-go" id="ecoGo">Upgrade</button></div>
 
   <!-- Globe view -->
@@ -963,7 +963,7 @@ html.vip-on .g-card.locked{background:rgba(255,255,255,.035);color:var(--vtext);
       <button class="btn btn-em btn-sm" id="vBtn" type="button">Vote</button>
       <button class="btn btn-line btn-sm" id="sheetX" type="button">Close</button>
     </div>
-    <p class="v-note" id="vNote">One vote per country. New countries every week. Next drop: Wed Oct 28.</p>
+    <p class="v-note" id="vNote">One vote per country.</p>
   </div>
 </div>
 
@@ -1002,7 +1002,7 @@ html.vip-on .g-card.locked{background:rgba(255,255,255,.035);color:var(--vtext);
       <p class="up-save">Monthly is $240 USD a year. Lock in the year and save $40.</p>
       <a class="btn btn-gold" id="upBuyFirst" href="#" target="_blank" rel="noopener">Take my First Class seat</a>
     </div>
-    <p class="up-found" id="upFound">Founding price, locked in forever while you stay. Founding prices end at launch, Oct 31. All prices in USD. Cancel anytime.</p>
+    <p class="up-found" id="upFound">Plans renew monthly or yearly until canceled. Prices are in USD before applicable taxes. Use your checkout email to open your pass. Access updates periodically and may take longer than 15 minutes. <a href="mailto:digitalwithdavidk@gmail.com?subject=Globe%20membership%20help" style="color:inherit;text-decoration:underline">Get help or cancel anytime</a>.</p>
     <form class="vhave" id="vipForm" novalidate>
       <label for="vipEmail">Already a member? Enter your member email</label>
       <div class="row"><input id="vipEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@email.com"><button class="vgo" id="vipGo" type="submit">Unlock</button></div>
@@ -1290,7 +1290,7 @@ function paintCards(){
 
 /* ===== Live votes (shared counter: abacus.jasoncameron.dev, namespace dwdk-globe, key vote-<country>) ===== */
 var VAPI='https://abacus.jasoncameron.dev',VNS='dwdk-globe';
-var VOTES={},VSTATE='load',MYV={},VBUSY={},sheetP=null,NEXTDROP='Wed Oct 28';
+var VOTES={},VSTATE='load',MYV={},VBUSY={},sheetP=null,NEXTDROP='';
 function vUrl(kind,p){return VAPI+'/'+kind+'/'+VNS+'/vote-'+p.v}
 function voted(p){return !!MYV[p.v]||sGet('localStorage','dwdk_voted_'+p.v)==='1'}
 function nVotes(n){return n.toLocaleString('en-US')+(n===1?' vote':' votes')}
@@ -1381,7 +1381,7 @@ setInterval(function(){if(!document.hidden&&!$('app').hidden&&!$('globeView').hi
 function loadDrop(){
   fetch('next-drop.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
     var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(j&&j.next_drop||'');if(!m)return;
-    var d=new Date(+m[1],+m[2]-1,+m[3]);
+    var d=new Date(+m[1],+m[2]-1,+m[3]);if(d.getTime()<Date.now())return;
     var lbl=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getDate();
     NEXTDROP=lbl;$('gDrop').innerHTML='New countries every week. Next drop: <b>'+lbl+'</b>';
     $('vNote').textContent='One vote per country. New countries every week. Next drop: '+lbl+'.';
@@ -1631,8 +1631,12 @@ function addChinaVip(){
 }
 var vipLast=null,UPLEN={premium:'month',first:'year'};
 function upLinks(){
-  $('upBuyPremium').href=MLINKS['premium_'+UPLEN.premium]||'https://stan.store/digitalwithdavidk';
-  $('upBuyFirst').href=MLINKS['first_'+UPLEN.first]||'https://stan.store/digitalwithdavidk';
+  var help='mailto:digitalwithdavidk@gmail.com?subject=Globe%20membership%20help';
+  var premiumLink=MLINKS['premium_'+UPLEN.premium],firstLink=MLINKS['first_'+UPLEN.first];
+  $('upBuyPremium').href=premiumLink||help;
+  $('upBuyPremium').textContent=premiumLink?'Get Premium':'Contact membership support';
+  $('upBuyFirst').href=paid()?help:(firstLink||help);
+  $('upBuyFirst').textContent=paid()?'Contact David about your current plan':(firstLink?'Take my First Class seat':'Contact membership support');
   [].forEach.call(document.querySelectorAll('[data-up]'),function(b){b.setAttribute('aria-pressed',String(UPLEN[b.dataset.up]===b.dataset.len))});
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-up]');if(!b)return;UPLEN[b.dataset.up]=b.dataset.len;upLinks()});
