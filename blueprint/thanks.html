@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>You're in | Digital with David K</title>
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<script>const sid=new URLSearchParams(location.search).get('session_id');if(location.search)history.replaceState(null,'',location.pathname);</script>
+<title>Your guide | Digital with David K</title>
 <meta name="description" content="The 5-page cheat codes to business class. Lounges, upgrades and better hotel rooms, step by step. Instant download.">
 <meta name="theme-color" content="#0E2F24">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +15,7 @@
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1829563314924298');
 fbq('track','PageView');
-fbq('track','Purchase',{content_name:'Travel Hacking Blueprint',value:19,currency:'USD'});
+
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1829563314924298&ev=PageView&noscript=1"/></noscript>
 <!-- End Meta Pixel -->
@@ -265,9 +267,11 @@ footer{background:#050606}
 <div class="ty">
   <img src="assets/dk-silver.png" alt="Digital with David K" style="height:30px;margin:22px 0">
   <div class="ok">✈️</div>
-  <h1 class="serif">You're in.<span class="em">Your Blueprint is ready.</span></h1>
-  <p class="s">Download it now and save it to your phone.</p>
-  <a class="dl" id="dl" href="f-papubro66v66/Travel-Hacking-Blueprint-Digital-with-David-K.pdf" download>Download my Blueprint ↓</a>
+  <h1 class="serif" id="guideTitle">Your guide</h1>
+  <p class="s" id="guideStatus" role="status">Check your checkout email for your private download link. Links are valid for 24 hours.</p>
+  <a class="dl" id="dl" style="display:none" rel="noreferrer">Download my Blueprint ↓</a>
+  <p class="s" style="font-size:15px">Need another copy? <a style="color:inherit;text-decoration:underline" href="mailto:hello@digitalwithdavidk.com?subject=Guide%20access">Email hello@digitalwithdavidk.com</a> from your purchase email with your receipt number. Please leave out card details.</p>
+  <section id="buyerOffers" style="display:none">
 
   <div class="wait">WAIT · ONE-TIME OFFER FOR BUYERS</div>
 
@@ -275,7 +279,7 @@ footer{background:#050606}
     <div class="tag">THE AESTHETIC BLUEPRINT · PHOTO GUIDE</div>
     <h3 class="serif">Now make the trip<i>look like mine.</i></h3>
     <p>The exact way I take my travel photos. Add it to your order today only.</p>
-    <div class="price"><s>US$49</s><b>US$30</b></div>
+    <div class="price"><s>US$49.97</s><b>US$30</b></div>
     <a class="bp buy one" data-offer="photo" href="#"><div class="main"><b>Yes, add it to my order</b><small>US$30 · ONE-TIME · INSTANT DOWNLOAD</small></div><div class="stub">→</div></a>
     <span class="fine">Instant download right after.</span>
     <a class="no" href="#desto">No thanks</a>
@@ -291,14 +295,32 @@ footer{background:#050606}
     <span class="fine">Free for 7 days, then US$5/mo. Cancel anytime.</span>
     <a class="no" href="https://digitalwithdavidk.com">No thanks, I'm good</a>
   </div>
+</section>
 </div>
 <script>
 // One-tap add-ons: the success URL carries ?session_id=...; the worker charges the saved card.
 const API='https://dk-pay.digitalwithdavidk.workers.dev';
 const LINKS={photo:'https://buy.stripe.com/bJe3cvcoL5kv6k84KY0480b',desto:'https://buy.stripe.com/6oU7sL4Wj28jaAocdq0480a'};
-const q=new URLSearchParams(location.search);
-if(q.get('added')==='photo'){const u=document.querySelector('[data-offer=photo]');u.outerHTML='<a class="dl" href="f-papubro66v66/Aesthetic-Blueprint-Digital-with-David-K.pdf" download>Download my photo guide ↓</a>';}
-const sid=new URLSearchParams(location.search).get('session_id');
+const statusText=document.getElementById('guideStatus');
+async function getGuide(){
+ if(!sid)return;
+ statusText.textContent='Checking your order…';
+ try{
+  const r=await fetch(API+'/guide',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid}),signal:AbortSignal.timeout(12000)});
+  if(!r.ok)throw Error('order');const d=await r.json();
+  if(!['travel','photo'].includes(d.product)||typeof d.download!=='string'||!d.download.startsWith(API+'/get/'))throw Error('link');
+  const a=document.getElementById('dl');a.href=d.download;a.style.display='';
+  document.getElementById('guideTitle').textContent=d.product==='travel'?'Your Travel Hacking Blueprint is ready.':'Your photo guide is ready.';
+  statusText.textContent='Save your guide now. Your link is valid for 24 hours. If it’s still being prepared, try again in a minute.';
+  if(d.product==='travel'){
+   document.getElementById('buyerOffers').style.display='';
+   if(typeof fbq==='function')fbq('track','Purchase',{content_name:'Travel Hacking Blueprint',value:19,currency:'USD'});
+  }
+ }catch(_){if(!document.getElementById('dl').href)statusText.textContent='We couldn’t confirm this link. Check your inbox for the download email or request another copy below.';}
+}
+getGuide();
+
+
 document.querySelectorAll('.one').forEach(b=>b.addEventListener('click',async e=>{
   e.preventDefault(); if(!API||!sid){location.href=LINKS[b.dataset.offer];return;} if(b.dataset.busy)return; b.dataset.busy=1;
   const t=b.querySelector('b'), was=t.textContent; t.textContent='Adding...';
@@ -306,7 +328,7 @@ document.querySelectorAll('.one').forEach(b=>b.addEventListener('click',async e=
     const j=await r.json(); if(!r.ok)throw new Error(j.error||'failed');
     if(b.dataset.offer==='photo'){b.outerHTML='<a class="dl" href="'+j.download+'" download>Added ✓ Download my photo guide ↓</a>';}
     else{b.outerHTML='<a class="dl" href="'+j.guides+'">Trial started ✓ Open my country guides →</a>';}
-  }catch(err){location.href=LINKS[b.dataset.offer];}
+  }catch(err){if(['no saved card','offer expired','not eligible'].includes(err.message)){location.href=LINKS[b.dataset.offer];return;}t.textContent='Check your email before retrying. Contact us if you need help.';}
 }));
 </script>
 <style>.bp.done{filter:saturate(.6);pointer-events:none}.ctry{margin:12px auto 2px;font-size:13px;line-height:1.9;color:rgba(255,255,255,.85);font-weight:600}
