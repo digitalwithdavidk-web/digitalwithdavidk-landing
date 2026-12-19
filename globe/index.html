@@ -943,7 +943,7 @@ html.vip-on .g-card.locked{background:rgba(255,255,255,.035);color:var(--vtext);
       <svg viewBox="26 14 238 125" aria-hidden="true"><g fill="currentColor"><path d="M34.5 18.2H126C141.5 18.2 152 30 152 46V106C152 121.5 140.5 133.6 121 133.6H34Q30 133.6 30 129.6V113Q30 109.2 33.8 109.2H104.5C115.5 109.2 122.2 101 122.2 90V60C122.2 51 116.5 44 107 44H34Q30.5 44 30.5 40.5V22Q30.5 18.2 34.5 18.2Z"/><path mask="url(#dkm)" d="M35.5 46.6H104.5C111 46.6 114.6 52.5 114.6 60V93C114.6 101 110.5 106.6 103.5 106.6H35.5Q30.5 106.6 30.5 101.6V51.6Q30.5 46.6 35.5 46.6Z"/><path d="M157 19H179.5Q182.5 19 182.5 22V59L224 20.8H259.2L203.8 76.5L258.2 134.2H219.8L183.8 97.2V131Q183.8 134.5 180.3 134.5H157.5Q154 134.5 154 131V22.5Q154 19 157 19Z"/></g></svg>
       <b>Digital<span>with David K.</span></b>
     </a>
-    <p>Digital with David K &middot; @digitalwithdavidk &middot; <a href="mailto:david@digitalwithdavidk.com">david@digitalwithdavidk.com</a></p>
+    <p>Digital with David K &middot; @digitalwithdavidk &middot; <a href="mailto:team@digitalwithdavidk.com">team@digitalwithdavidk.com</a></p>
     <p>Prices, times and entry rules were checked in October 2026 and can change. Always check official sources before you book. This guide is not legal or immigration advice.</p>
   </div>
 </footer>
@@ -1002,7 +1002,7 @@ html.vip-on .g-card.locked{background:rgba(255,255,255,.035);color:var(--vtext);
       <p class="up-save">Monthly is $240 USD a year. Lock in the year and save $40.</p>
       <a class="btn btn-gold" id="upBuyFirst" href="#" target="_blank" rel="noopener">Take my First Class seat</a>
     </div>
-    <p class="up-found" id="upFound">Plans renew monthly or yearly until canceled. Prices are in USD before applicable taxes. Use your checkout email to open your pass. Access updates periodically and may take longer than 15 minutes. <a href="mailto:david@digitalwithdavidk.com?subject=Globe%20membership%20help" style="color:inherit;text-decoration:underline">Get help or cancel anytime</a>.</p>
+    <p class="up-found" id="upFound">Plans renew monthly or yearly until canceled. Prices are in USD before applicable taxes. Use your checkout email to open your pass. Access updates periodically and may take longer than 15 minutes. <a href="mailto:team@digitalwithdavidk.com?subject=Globe%20membership%20help" style="color:inherit;text-decoration:underline">Get help or cancel anytime</a>.</p>
     <form class="vhave" id="vipForm" novalidate>
       <label for="vipEmail">Already a member? Enter your member email</label>
       <div class="row"><input id="vipEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@email.com"><button class="vgo" id="vipGo" type="submit">Unlock</button></div>
@@ -1250,7 +1250,7 @@ function renderTrip(key){
   h+='<section><p class="eyebrow">Read this first</p><h2>Before you go</h2><div class="bg rv"><div class="bg-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><h3>'+t.before.length+' things to set up</h3></div><ol>'+t.before.map(function(b){return '<li><div><b>'+esc(b[0])+'</b><p>'+esc(b[1])+'</p></div></li>'}).join('')+'</ol><p class="warn">Checked October 2026. Rules and prices change, so check before you go.</p></div></section>';
   h+=ctaStack(t.name);
   h+='<div style="padding-top:28px"><button class="gback gback-end" type="button" data-back>'+GLOBESVG+'Back to the Globe</button></div></main>';
-  h+='<footer><div class="wrap"><p>Digital with David K &middot; @digitalwithdavidk &middot; <a href="mailto:david@digitalwithdavidk.com">david@digitalwithdavidk.com</a></p><p>Prices, times and entry rules were checked in October 2026 and can change. Always check official sources before you book. This guide is not legal or immigration advice.</p></div></footer>';
+  h+='<footer><div class="wrap"><p>Digital with David K &middot; @digitalwithdavidk &middot; <a href="mailto:team@digitalwithdavidk.com">team@digitalwithdavidk.com</a></p><p>Prices, times and entry rules were checked in October 2026 and can change. Always check official sources before you book. This guide is not legal or immigration advice.</p></div></footer>';
   var v=$('tripView');v.innerHTML=h;v.dataset.rv='';
   addTiers(v,key);
 }
@@ -1631,7 +1631,7 @@ function addChinaVip(){
 }
 var vipLast=null,UPLEN={premium:'month',first:'year'};
 function upLinks(){
-  var help='mailto:david@digitalwithdavidk.com?subject=Globe%20membership%20help';
+  var help='mailto:team@digitalwithdavidk.com?subject=Globe%20membership%20help';
   var premiumLink=MLINKS['premium_'+UPLEN.premium],firstLink=MLINKS['first_'+UPLEN.first];
   $('upBuyPremium').href=premiumLink||help;
   $('upBuyPremium').textContent=premiumLink?'Get Premium':'Contact membership support';
