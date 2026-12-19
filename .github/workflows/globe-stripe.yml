@@ -103,6 +103,15 @@ jobs:
               data=mod.load();managed=json.loads(path.read_text()) if path.exists() else {}
               before=json.dumps([data,managed],sort_keys=True)
               keys=json.loads(os.environ['GLOBE_PRIVATE_JSON'])
+              import base64
+              from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+              for name,code in [('premium','p'),('vip','v')]:
+                  raw=base64.b64decode(Path('globe/'+name+'-plans.enc').read_text().strip(),validate=True)
+                  plan=json.loads(AESGCM(base64.b64decode(keys[code])).decrypt(raw[:12],raw[12:],None))
+                  if not isinstance(plan,dict) or not plan or (code=='p' and not plan.get('trips')):
+                      raise ValueError('Missing plan content')
+                  del plan
+                  print(name+' plan integrity verified')
               print('Checking four Stripe prices')
               states=snapshot(fetch)
               print('Stripe queries succeeded. Checking membership changes')
