@@ -114,7 +114,7 @@ function build(){var out=['BRAND DISCOVERY ANSWERS',''],i=0;f.querySelectorAll('
 f.addEventListener('input',function(){save();upd()});f.addEventListener('change',function(){save();upd()});
 
 var API='https://script.google.com/macros/s/AKfycbzJ0e5gz60R5waDizOEwIODysFqwK9wxJKJo101371U9Ka1rkemBiZx9Nvrjq6IiM0r9A/exec';
-var MAIL='https://formsubmit.co/ajax/digitalwithdavidk@gmail.com';
+var MAIL='https://formsubmit.co/ajax/david@digitalwithdavidk.com';
 function deliver(kind,text){
   var at=new Date().toISOString();
   var a=fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'setStat',k:'intake:luke:'+Date.now(),value:JSON.stringify({kind:kind,at:at,text:text})}),redirect:'follow'}).then(function(r){return r.json()}).then(function(d){if(!d||d.ok===false)throw 0;return 1});
