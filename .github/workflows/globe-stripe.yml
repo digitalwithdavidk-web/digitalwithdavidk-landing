@@ -1,0 +1,120 @@
+name: Globe Stripe access
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: globe-stripe-sync
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Globe dependency
+        run: python -m pip install --quiet --only-binary=":all:" 'cryptography==43.0.3'
+      - name: Reconcile only the four Globe prices
+        env:
+          GLOBE_STRIPE_READ: ${{ secrets.GLOBE_STRIPE_READ }}
+          GLOBE_PRIVATE_JSON: ${{ secrets.GLOBE_PRIVATE_JSON }}
+          DWDK_NO_KEYGEN: '1'
+        shell: python
+        run: |
+          """Globe subscription reconciliation. Fail closed on incomplete Stripe responses."""
+          import os,json,re,sys,urllib.request,urllib.parse,importlib.util,hashlib
+          from pathlib import Path
+          PLANS={
+          'price_1UoG8kGwwapg8GSB4bNFPhbF':('premium',500,'month'),
+          'price_1UoG9PGwwapg8GSBiFkvkacH':('premium',5000,'year'),
+          'price_1UoG9aGwwapg8GSBNIc7HpZb':('first',2000,'month'),
+          'price_1UoG9kGwwapg8GSBZVDCcv0K':('first',20000,'year')}
+          def fetch(price):
+              params={'price':price,'status':'all','limit':100,'expand[]':'data.customer'}
+              while True:
+                  url='https://api.stripe.com/v1/subscriptions?'+urllib.parse.urlencode(params)
+                  req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GLOBE_STRIPE_READ']})
+                  with urllib.request.urlopen(req,timeout=25) as response:
+                      page=json.load(response)
+                  if page['object']!='list':raise ValueError()
+                  yield from page['data']
+                  if not page['has_more']:break
+                  params['starting_after']=page['data'][-1]['id']
+          def snapshot(get):
+              active={};ended=set();hold=set()
+              for pid,(tier,cents,interval) in PLANS.items():
+                  for sub in get(pid):
+                      if not sub['livemode'] or sub['items']['has_more']:raise ValueError()
+                      prices=[x['price'] for x in sub['items']['data'] if x['price']['id']==pid]
+                      if len(prices)!=1:raise ValueError()
+                      p=prices[0]
+                      if (p['currency'],p['unit_amount'],p['recurring']['interval'],p['recurring']['interval_count'])!=('usd',cents,interval,1):raise ValueError()
+                      email=(sub['customer'].get('email') or '').strip().lower()
+                      if not re.fullmatch(r'[^@\s]+@[^@\s]+',email):raise ValueError()
+                      status=sub['status']
+                      if status=='canceled':ended.add(email)
+                      elif status=='active' and sub['collection_method']=='charge_automatically' and sub.get('latest_invoice') and not any(sub.get(k) for k in ['pause_collection','trial_end','discounts','discount','schedule']) and not sub.get('metadata',{}).get('manual_review'):
+                          if active.get(email)!='first':active[email]=tier
+                      else:hold.add(email)
+              return active, ended-set(active)-hold
+          def reconcile(mod,data,managed,snapshot,keys):
+              active,ended=snapshot
+              def current(x):
+                  return next((level for level in ('first','premium') if x in data[level]),None)
+              def tag(x):
+                  return hashlib.sha256(data['boxes'][x].encode() if isinstance(data['boxes'][x],str) else json.dumps(data['boxes'][x],sort_keys=True).encode()).hexdigest()
+              for email in sorted(set(active)|ended):
+                  x=mod.h(email);old=current(x);new=active.get(email)
+                  if x in managed:
+                      if not old or managed[x]!=[old,tag(x)]:raise ValueError('Independent access change')
+                  elif old or x in data['boxes']:
+                      continue
+                  if old==new:continue
+                  if old:
+                      data[old].remove(x);del data['boxes'][x];del managed[x]
+                  if new:
+                      payload={'p':keys['p']}
+                      if new=='first':payload['v']=keys['v']
+                      data[new].append(x);data['boxes'][x]=mod.box(email,payload)
+                      managed[x]=[new,tag(x)]
+          def run():
+              if not os.environ.get('GLOBE_STRIPE_READ') or not os.environ.get('GLOBE_PRIVATE_JSON'):
+                  if os.environ.get('GITHUB_EVENT_NAME')=='schedule':
+                      print('Sync inactive until both secrets are configured.')
+                      return
+                  raise ValueError('Missing credentials')
+              spec=importlib.util.spec_from_file_location('globe','tools/add-access.py')
+              mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+              path=Path('globe/stripe-managed.json')
+              if not Path('globe/access.json').is_file():raise ValueError()
+              data=mod.load();managed=json.loads(path.read_text()) if path.exists() else {}
+              before=json.dumps([data,managed],sort_keys=True)
+              reconcile(mod,data,managed,snapshot(fetch),json.loads(os.environ['GLOBE_PRIVATE_JSON']))
+              if before!=json.dumps([data,managed],sort_keys=True):
+                  mod.save(data);path.write_text(json.dumps(managed,sort_keys=True)+'\n')
+              print('Globe subscription check complete.')
+          if __name__=='__main__':
+              try:run()
+              except Exception:sys.exit('Globe sync stopped. Verify permissions, records and availability. No changes published.')
+      - name: Publish changed access records only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git add -- globe/access.json
+          if test -f globe/stripe-managed.json; then git add -- globe/stripe-managed.json; fi
+          if git diff --cached --quiet; then echo 'No access changes.'; exit 0; fi
+          git config user.name 'globe-access-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m 'Update Globe membership access'
+          git push -q origin HEAD:main
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
