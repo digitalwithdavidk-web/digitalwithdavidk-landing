@@ -1,0 +1,83 @@
+name: Globe membership tests
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  lifecycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install test dependencies
+        run: python -m pip install --quiet --only-binary=":all:" 'cryptography==43.0.3' 'PyYAML==6.0.2'
+      - name: Test all four prices with isolated plans and the website reader
+        shell: python
+        run: |
+          import base64, importlib.util, json, os, secrets, subprocess, tempfile, yaml
+          from pathlib import Path
+          spec=importlib.util.spec_from_file_location('globe','tools/add-access.py')
+          mod=importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(mod)
+          source=yaml.safe_load(Path('.github/workflows/globe-stripe.yml').read_text())
+          code=next(s['run'] for s in source['jobs']['reconcile']['steps'] if s.get('shell')=='python')
+          sync={'__name__':'fixture'}
+          exec(compile(code,'sync','exec'),sync)
+          assert len(sync['PLANS'])==4
+          tmp=tempfile.TemporaryDirectory()
+          root=Path(tmp.name)
+          mod.ACCESS=str(root/'access.json')
+          data=mod.load();owner={};keys={}
+          for k,file in [('p','premium-plans.enc'),('v','vip-plans.enc')]:
+              key=secrets.token_bytes(32)
+              keys[k]=base64.b64encode(key).decode()
+              (root/file).write_text(mod.seal(key,json.dumps({'fixture':k}).encode()))
+          (root/'vault.js').write_bytes(Path('globe/vault.js').read_bytes())
+          (root/'check.cjs').write_text('''
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          global.window=global;
+          global.fetch=async name=>new Response(fs.readFileSync(name));
+          require('./vault.js');
+          (async()=>{
+            const r=await window.DWDKVault.unlock(' QA@EXAMPLE.INVALID ','');
+            assert.equal(r.level,process.argv[2]);
+            assert.equal(r.premium?.fixture,['premium','first'].includes(r.level)?'p':undefined);
+            assert.equal(r.vip?.fixture,r.level==='first'?'v':undefined);
+            assert.equal((await window.DWDKVault.unlock('other@example.invalid','')).level,'none');
+          })().catch(e=>{console.error(e);process.exit(1)});
+          ''')
+          email='qa@example.invalid'
+          data['emails'].append(mod.h(email))
+          def check(rows,expected):
+              def feed(pid):
+                  tier,amount,period=sync['PLANS'][pid]
+                  for price,status in rows:
+                      if pid!=price:continue
+                      p=dict(id=pid,currency='usd',unit_amount=amount,recurring=dict(interval=period,interval_count=1))
+                      yield dict(livemode=True,items=dict(has_more=False,data=[dict(price=p)]),customer=dict(email=email),status=status,collection_method='charge_automatically',latest_invoice='fixture')
+              sync['reconcile'](mod,data,owner,sync['snapshot'](feed),keys)
+              mod.save(data)
+              subprocess.run(['node','check.cjs',expected],cwd=root,check=True)
+          for pid,(tier,cents,interval) in sync['PLANS'].items():
+              check([(pid,'incomplete')],'economy')
+              check([(pid,'active')],tier)
+              before=Path(mod.ACCESS).read_bytes()
+              check([(pid,'active')],tier)
+              assert before==Path(mod.ACCESS).read_bytes()
+              check([(pid,'past_due')],tier)
+              check([(pid,'canceled')],'economy')
+              assert not owner
+              print(tier,interval,'activation, renewal, grace and cancellation passed')
+          premium,_,first,_=sync['PLANS']
+          check([(premium,'active'),(first,'active')],'first')
+          check([(premium,'active'),(first,'canceled')],'premium')
+          owner.clear()
+          check([(premium,'canceled')],'premium')
+          print('Overlapping plans and legacy protection passed')
