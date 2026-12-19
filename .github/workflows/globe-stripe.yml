@@ -92,6 +92,9 @@ jobs:
                       print('Sync inactive until both secrets are configured.')
                       return
                   raise ValueError('Missing credentials')
+              token=os.environ['GLOBE_STRIPE_READ'].strip()
+              if not re.fullmatch(r'(?:rk|sk)_live_[A-Za-z0-9]{24,}',token):
+                  sys.exit('A complete live secret is required. Check for a key ID, test key, masked text or extra formatting.')
               print("Checking existing Globe access configuration")
               spec=importlib.util.spec_from_file_location('globe','tools/add-access.py')
               mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
@@ -110,6 +113,8 @@ jobs:
           if __name__=='__main__':
               try:run()
               except urllib.error.HTTPError as exc:
+                  if exc.code==401:
+                      sys.exit('Stripe rejected the live credential. Check for an expired or incorrect key.')
                   sys.exit('Stripe returned HTTP '+str(exc.code)+'. No changes published.')
               except Exception as exc:
                   sys.exit('Sync stopped: '+type(exc).__name__+'. No changes published.')
