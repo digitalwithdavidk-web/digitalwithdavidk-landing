@@ -578,11 +578,11 @@ html.vip-on .g-card.locked{background:rgba(255,255,255,.035);color:var(--vtext);
       <p class="hint">New here? Type your email and tap Start free. China and Japan open right away.</p>
       <label for="fname">First name <span class="opt">(optional)</span></label>
       <input id="fname" name="fname" type="text" autocomplete="given-name" autocapitalize="words" maxlength="20" placeholder="Your first name">
-      <p class="fine">Your name goes on your pass and on your free China plan email.</p>
+      <p class="fine">Your name appears on your free pass.</p>
       <label for="email">Your email</label>
       <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@email.com" required>
       <button class="btn btn-em" id="go" type="submit">Start free <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
-      <p class="fine mail">A new tab opens so we can email you the free China plan. Tap Send it to me there.</p>
+      <p class="fine mail">Your pass is saved in this browser. No card or subscription needed. <a href="https://58eda2e1.sibforms.com/serve/MUIFANT_tMllmmeIfiVVwIsvMNZPNuBP5S-PYqrSiXza0bq6Mr8o8kx2P3aJvtQwM3gQQl0G18JmHAJ6MPU0M7ejluv7whd93OJwYvd_0gGomEThJH0NM28w1Z1WinXgeea-PCBfBe3YH_DQ-dSMUzElsJe4P83ktmeLh2BY_DkQhZWlwVkaUDcKXynLn4imygn9LXb58KKKjIUqVw==" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Optional: get travel updates by email</a></p>
       <button class="btn btn-have" id="have" type="button">I already have a pass</button>
       <div class="err" id="err" role="alert" hidden></div>
       <div class="barcode" aria-hidden="true"></div>
@@ -1024,7 +1024,7 @@ var MLINKS=(window.DWDK_MEMBERS&&window.DWDK_MEMBERS.links)||{};
 var FREE=window.DWDK_FREE||{trips:{},tiers:{}};
 var FREEK={china:1,japan:1};/* Economy countries */
 /* ===== Content (edit words and places here) ===== */
-var STAN='https://stan.store/digitalwithdavidk/p/free-7-days-in-china-itinerary';
+
 var KEY='dwdk_globe_pass';
 var TRIPS={},VIPP=null,LEVEL='none';/* filled after the pass unlocks (vault.js). LEVEL: none, economy, premium, first */
 for(var fk in FREE.trips)TRIPS[fk]=FREE.trips[fk];
@@ -1116,13 +1116,10 @@ function readEmail(){
   if(!(window.crypto&&crypto.subtle)){showError('<p><b>This browser can\'t check your pass.</b> Try opening the link in Safari or Chrome.</p>');return null}
   return email;
 }
-/* Start free: Economy (China + Japan) opens right here, and Stan opens in a new tab with the email filled in,
-   so one tap on "Send it to me" adds them to David's list. Paid tiers still come only from access.json. */
+/* Free access opens here. Paid access still requires an existing entitlement. */
 $('passForm').addEventListener('submit',function(ev){
   ev.preventDefault();
   var email=readEmail();if(!email)return;
-  var nm=cleanName($('fname').value);
-  try{window.open(STAN+'?email='+encodeURIComponent(email)+(nm?'&name='+encodeURIComponent(nm):''),'_blank','noopener')}catch(e){}
   board(email,false,true);
 });
 $('have').addEventListener('click',function(){var email=readEmail();if(email)board(email,false,false)});
@@ -1162,7 +1159,7 @@ function board(email,auto,free){
     busy(false);
     if(r.level==='none'&&isFree)r={level:'economy',premium:null,vip:null};
     if(r.level==='none'){
-      if(auto){try{localStorage.removeItem(KEY)}catch(e){}showError('<p><b>This pass is not active anymore.</b> <a href="'+STAN+'" target="_blank" rel="noopener">Grab your free pass here</a>.</p>')}
+      if(auto){try{localStorage.removeItem(KEY)}catch(e){}showError('<p><b>This pass is not active anymore.</b> Enter your email and tap Start free for China and Japan.</p>')}
       else showError(NOPE);
       return;
     }
