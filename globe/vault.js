@@ -6,6 +6,8 @@
    so only that exact email can open the plans. Lists are re-read on every load,
    so a removed email loses access. Add or remove people with tools/add-access.py. */
 (function(){
+/* data files sit next to this script, so the page can live at /digitaldesto/ too */
+var B=((document.currentScript&&document.currentScript.src)||'').replace(/[^\/?#]*([?#].*)?$/,'');
 var enc=new TextEncoder(),dec=new TextDecoder();
 function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return('0'+b.toString(16)).slice(-2)}).join('')}
 function unb64(s){var bin=atob(s.trim()),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a}
@@ -25,7 +27,7 @@ function plans(file,b64key){
 /* unlock(email, key) -> {level:'none'|'economy'|'premium'|'first', premium, vip} ; rejects on network trouble */
 window.DWDKVault={unlock:function(email,key){
   email=(email||'').trim().toLowerCase();key=(key||'').trim();
-  return getJSON('access.json').then(function(acc){
+  return getJSON(B+'access.json').then(function(acc){
     return Promise.all([email?sha(email):Promise.resolve(''),key?sha(key):Promise.resolve('')]).then(function(H){
       var he=H[0],hk=H[1];
       var eco=(he&&has(acc.emails,he))||(hk&&has(acc.keys,hk));
@@ -35,7 +37,7 @@ window.DWDKVault={unlock:function(email,key){
       if(!w||!acc.kdf)return none;
       return kek(email,acc.kdf).then(function(k){return open(k,w)}).then(function(b){
         var p=JSON.parse(dec.decode(b));
-        return Promise.all([p.p?plans('premium-plans.enc',p.p):null,(paid==='first'&&p.v)?plans('vip-plans.enc',p.v):null]).then(function(x){
+        return Promise.all([p.p?plans(B+'premium-plans.enc',p.p):null,(paid==='first'&&p.v)?plans(B+'vip-plans.enc',p.v):null]).then(function(x){
           if(!x[0])return none;
           return{level:x[1]?'first':'premium',premium:x[0],vip:x[1]};
         });
