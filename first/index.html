@@ -39,6 +39,7 @@ h1.h1a b{font-weight:700;background:linear-gradient(transparent 58%,rgba(201,181
 .ch .first b{display:block;font:700 19px/1.3 M;color:var(--be);margin-bottom:2px}
 .what2{font:500 14.5px/1.55 M;color:#333;text-align:center;max-width:330px;margin:0 auto 24px}
 .card{position:relative;background:#fff;color:#111;border-radius:20px;padding:20px 18px 18px;margin:6px auto 0;max-width:440px;text-align:left;box-shadow:0 22px 50px rgba(0,0,0,.4);transform:translateY(34px)}
+.card label.l2{margin-top:14px}
 .card label{display:block;font:800 11px/1 M;letter-spacing:2px;color:var(--em);margin-bottom:8px}
 .card input{display:block;width:100%;height:52px;border:1.5px solid #D8CFC1;border-radius:14px;background:var(--bg);padding:0 16px;font:600 16px M,sans-serif;color:#111;outline:0;-webkit-appearance:none}
 .card input::placeholder{color:#9a958c;font-weight:500}
@@ -149,7 +150,9 @@ body.is-done .form{display:none}body.is-done .done{display:block}
 <p class="first"><b>Be first in line.</b></p>
 <p class="used">The plan I used to go from<b>50K → 410K followers in 20 days</b></p>
 <form class="card" id="wl" novalidate>
-<label for="em">YOUR EMAIL</label>
+<label for="fn">YOUR FIRST NAME</label>
+<input id="fn" type="text" autocomplete="given-name" autocapitalize="words" maxlength="40" placeholder="Your first name" aria-describedby="er">
+<label for="em" class="l2">YOUR EMAIL</label>
 <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="Your email address" aria-describedby="er">
 <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
 <div class="err" id="er" role="alert"></div>
@@ -209,19 +212,20 @@ body.is-done .form{display:none}body.is-done .done{display:block}
 /* Sign-ups post to a Zapier catch hook that adds the email to Brevo list 14 "Digital Plan + Challenge waitlist". No keys on this page. */
 (function(){
 var HOOK='https://hooks.zapier.com/hooks/catch/28789987/CocWrKUwPTymU9MXN/';
-var f=document.getElementById('wl'),em=document.getElementById('em'),er=document.getElementById('er'),go=f.querySelector('.go'),hp=document.getElementById('hp');
-function bad(m){er.textContent=m;er.classList.add('on');em.classList.add('bad');em.focus()}
+var f=document.getElementById('wl'),em=document.getElementById('em'),er=document.getElementById('er'),go=f.querySelector('.go'),hp=document.getElementById('hp'),fn=document.getElementById('fn');
+function bad(m,el){el=el||em;er.textContent=m;er.classList.add('on');el.classList.add('bad');el.focus()}
 function done(){document.body.classList.add('is-done');scrollTo(0,0)}
-f.addEventListener('submit',function(e){e.preventDefault();var v=em.value.trim();
+f.addEventListener('submit',function(e){e.preventDefault();var v=em.value.trim(),n=fn.value.trim();
+if(!n)return bad('Add your first name so I know who to email.',fn);
 if(!v)return bad('Add your email so I know where to send the link.');
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v))return bad("That email doesn't look right. Check it and try again.");
 if(hp.value)return done();
 go.disabled=true;go.textContent='Adding you...';
-fetch(HOOK,{method:'POST',mode:'no-cors',body:new URLSearchParams({email:v,source:'first'})})
-.then(function(){em.value='';done()})
+fetch(HOOK,{method:'POST',mode:'no-cors',body:new URLSearchParams({email:v,first_name:n,source:'first'})})
+.then(function(){em.value='';fn.value='';done()})
 .catch(function(){go.disabled=false;go.textContent='Put me on the list';bad('That did not go through. Check your connection and try again.')});
 });
-em.addEventListener('input',function(){er.classList.remove('on');em.classList.remove('bad')});
+[em,fn].forEach(function(x){x.addEventListener('input',function(){er.classList.remove('on');x.classList.remove('bad')})});
 })();
 </script>
 <script>
