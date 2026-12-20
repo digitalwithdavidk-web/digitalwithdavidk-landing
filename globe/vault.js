@@ -7,7 +7,7 @@
    so a removed email loses access. Add or remove people with tools/add-access.py. */
 (function(){
 /* data files sit next to this script, so the page can live at /digitaldesto/ too */
-var B=((document.currentScript&&document.currentScript.src)||'').replace(/[^\/?#]*([?#].*)?$/,'');
+var B=((typeof document!=='undefined'&&document.currentScript&&document.currentScript.src)||'').replace(/[^\/?#]*([?#].*)?$/,'');
 var enc=new TextEncoder(),dec=new TextDecoder();
 function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return('0'+b.toString(16)).slice(-2)}).join('')}
 function unb64(s){var bin=atob(s.trim()),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a}
