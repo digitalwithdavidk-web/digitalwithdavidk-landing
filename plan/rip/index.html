@@ -242,4 +242,5 @@ const pi=res.paymentIntent;if(pi&&(pi.status==='succeeded'||pi.status==='process
 }catch(e){fail()}}
 new MutationObserver(()=>{if(document.body.classList.contains('open'))start()}).observe(document.body,{attributes:true,attributeFilter:['class']});
 if(document.body.classList.contains('open'))start();})();
-</script></body></html>
+</script><script src="/assets/dk-checkout.js" defer></script>
+</body></html>

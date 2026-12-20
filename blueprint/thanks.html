@@ -341,12 +341,12 @@ function restoreAddons(){if(!sid)return;['photo','desto'].forEach(o=>{try{const 
   if(API)fetch(API+'/addon-status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid})}).then(r=>r.json()).then(j=>{if(j.photo)markDone('photo',j.photo);if(j.desto)markDone('desto',j.desto)}).catch(()=>{});}
 restoreAddons();window.addEventListener('pageshow',e=>{if(e.persisted)restoreAddons()});
 document.querySelectorAll('.one').forEach(b=>b.addEventListener('click',async e=>{
-  e.preventDefault(); if(!API||!sid){window.open(LINKS[b.dataset.offer],'_blank','noopener');return;} if(b.dataset.busy)return; b.dataset.busy=1;
+  e.preventDefault(); if(!API||!sid){((window.DKCheckout&&DKCheckout.open(b.dataset.offer))||window.open(LINKS[b.dataset.offer],'_blank','noopener'));return;} if(b.dataset.busy)return; b.dataset.busy=1;
   const t=b.querySelector('b'), was=t.textContent; t.textContent='Adding...';
   try{const r=await fetch(API+'/'+b.dataset.offer,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid})});
     const j=await r.json(); if(!r.ok)throw new Error(j.error||'failed');
     markDone(b.dataset.offer,b.dataset.offer==='photo'?j.download:j.guides,true);
-  }catch(err){if(['no saved card','offer expired','not eligible'].includes(err.message)){window.open(LINKS[b.dataset.offer],'_blank','noopener');t.textContent=was;delete b.dataset.busy;return;}t.textContent='Check your email before retrying. Contact us if you need help.';}
+  }catch(err){if(['no saved card','offer expired','not eligible'].includes(err.message)){((window.DKCheckout&&DKCheckout.open(b.dataset.offer))||window.open(LINKS[b.dataset.offer],'_blank','noopener'));t.textContent=was;delete b.dataset.busy;return;}t.textContent='Check your email before retrying. Contact us if you need help.';}
 }));
 </script>
 <style>.bp.done{filter:saturate(.6);pointer-events:none}.ctry{margin:12px auto 2px;font-size:13px;line-height:1.9;color:rgba(255,255,255,.85);font-weight:600}
@@ -388,4 +388,5 @@ function draw(t){const dt=Math.min(.05,(t-(last||t))/1000);last=t;if(!still)rot+
   x.beginPath();x.arc(a,b,3+2*z,0,7);x.fill();x.strokeStyle='rgba(226,201,143,'+(.25*z)+')';x.beginPath();x.arc(a,b,7+4*z,0,7);x.stroke()}
  requestAnimationFrame(draw)}requestAnimationFrame(draw)})();
 </script>
+<script src="/assets/dk-checkout.js" defer></script>
 </body></html>
