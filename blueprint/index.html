@@ -314,15 +314,57 @@ footer{background:#050606}
   h2{font-size:42px}.d-story,.d-seoul,#checkout,.links{column-gap:48px}
   .vs2 .strike{font-size:32px}.vs2 .paid{font-size:36px}.vs2 .col{padding:34px 14px}
 }
+
+/* ===== QUIET LUXURY (Dec 20) ===== */
+.ic{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+#i-star path{fill:currentColor;stroke:none}
+.icb{width:46px;height:46px;border-radius:50%;border:1px solid rgba(226,201,143,.38);display:flex;align-items:center;justify-content:center;flex:0 0 auto;background:radial-gradient(circle at 50% 30%,rgba(226,201,143,.08),transparent 70%)}
+.trust{display:flex;align-items:center;gap:9px;font-size:9.5px;letter-spacing:2.4px;text-transform:uppercase;color:rgba(232,223,208,.92);font-weight:500}
+.trust .st{display:flex;gap:2px;color:var(--gold)}.trust .st svg{width:10px;height:10px}
+.trust i{width:1px;height:12px;background:rgba(226,201,143,.4)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-weight:600;letter-spacing:3.4px}
+.eyebrow:before,.eyebrow:after{content:"";width:22px;height:1px;background:currentColor;opacity:.55}
+.who .for{display:flex;gap:16px;align-items:flex-start;text-align:left;padding:20px 20px}
+.who .for b{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:18.5px;letter-spacing:.1px}
+.unlock li{display:flex;gap:16px;align-items:center;text-align:left;font-weight:500;font-size:15.5px;line-height:1.5;padding:16px 18px}
+.unlock li .icb,.who .for .icb{display:flex;margin:0;font-size:0}
+.unlock li .n{display:block;font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--gold);font-size:13px;font-weight:500;margin:0 0 1px}
+.bp .main b{font-weight:700;letter-spacing:.2px}
+.bp .main small{letter-spacing:2.2px}
+.win .stars{letter-spacing:3px;font-size:10px}
+.chips span:before{font-size:8px;letter-spacing:2px}
+.secure{display:flex;align-items:center;justify-content:center;gap:7px}.secure .ic{width:14px;height:14px}
+.offer .top .mid{display:flex;align-items:center;gap:8px;padding:0 10px 8px}
+.offer .top .mid:before,.offer .top .mid:after{content:"";flex:1;border-top:1px dashed rgba(226,201,143,.45)}
+.offer .top .mid .ic{width:18px;height:18px;transform:rotate(90deg)}
+.offer .top .city{font-family:"Playfair Display",Georgia,serif;font-weight:500;letter-spacing:2px}
+.ctry{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:15px;letter-spacing:.3px}
+footer .tg{display:inline-flex;align-items:center;gap:8px;border-color:rgba(226,201,143,.35);font-weight:500;letter-spacing:.4px}footer .tg .ic{width:15px;height:15px}
+@media (max-width:899px){.nav .logo span{display:none}}
+@media (min-width:900px){.icb{width:56px;height:56px}.ic{width:26px;height:26px}.trust{font-size:11px}.who .for{flex-direction:column;gap:18px}.unlock li{flex-direction:column;align-items:flex-start;gap:16px}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="M2.5 14.2l7.3-3.1V5.4a1.6 1.6 0 013.2 0v5.7l7.3 3.1v1.9l-7.3-2v4.3l2.2 1.6v1.4L12 20.4l-3.2 1v-1.4L11 18.4v-4.3l-7.3 2z"/></symbol>
+<symbol id="i-flute" viewBox="0 0 24 24"><path d="M9 3h6l-.5 6.4a2.5 2.5 0 01-5 0zM9.2 6.5h5.6M12 12v8M9 20.5h6"/><circle cx="17.5" cy="4" r=".6"/><circle cx="18.6" cy="7" r=".5"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 16.5a7 7 0 0114 0zM3.5 16.5h17M3 19.5h18M12 9.5V7.6M10.3 7.3h3.4"/></symbol>
+<symbol id="i-columns" viewBox="0 0 24 24"><path d="M3 9h18L12 3.8zM5.5 11v7M9.8 11v7M14.2 11v7M18.5 11v7M4 18.5h16M3 21h18"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="3.8"/><path d="M11.3 12H21M18.2 12v3.2M15.4 12v2.2"/></symbol>
+<symbol id="i-chair" viewBox="0 0 24 24"><path d="M6.5 11V8a3 3 0 013-3h5a3 3 0 013 3v3M4 12.2a1.6 1.6 0 013.2 0V14h9.6v-1.8a1.6 1.6 0 013.2 0V17.5H4zM6 17.5v2.2M18 17.5v2.2"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7.5h18v3a1.8 1.8 0 000 3.4v3H3v-3a1.8 1.8 0 000-3.4z"/><path d="M15 7.5v9.4" stroke-dasharray="1.4 1.6"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 6v13M3 15h18v4M21 15v-2.5a3 3 0 00-3-3h-7.5V15"/><circle cx="6.8" cy="12" r="1.7"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 9.8h18M6.5 14.8h4"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.3 10.5V8a3.7 3.7 0 017.4 0v2.5M12 14.2v2.2"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3.5L3 10.8l7.2 2.7L13 20.5zM10.2 13.5L21 3.5"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.5 6 .9-4.35 4.25 1.03 6L12 17l-5.38 2.85 1.03-6L3.3 9.6l6-.9z"/></symbol>
+</defs></svg>
 <div class="page">
 
 <header class="hero">
   <nav class="nav">
     <a class="logo" href="https://digitalwithdavidk.com"><img src="assets/dk-silver.png" alt="DK"><span>DIGITAL<br>WITH DAVID K.</span></a>
-    <div class="stars"><b>★★★★★</b> Trusted by 40+ travellers</div>
+    <div class="trust"><span class="st"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><i></i>Followed by 410K+ on Instagram</div>
   </nav>
   <div class="img" role="img" aria-label="A quiet airport lounge at dusk, planes outside the window"></div>
   <div class="txt">
@@ -372,11 +414,11 @@ footer{background:#050606}
   <div class="eyebrow">Who this guide is for</div>
   <h2 class="serif">This is for you<span class="em">if you...</span></h2>
   <div class="fors">
-  <div class="for"><b>✈️ Want to travel for less</b><span>While still being comfortable. Without giving up the good parts of the trip.</span></div>
-  <div class="for"><b>🥂 Want the luxury experience</b><span>The lounge, the lie-flat seat, the champagne before takeoff.</span></div>
-  <div class="for"><b>🛎️ Want to feel important</b><span>Walked past the line, greeted by name, upgraded at the front desk.</span></div>
-  <div class="for"><b>🏛️ Want to be in the room</b><span>The opulent lounges and suites where the rich wait for their flights.</span></div>
-  <div class="for"><b>🧠 Would rather be smart than rich</b><span>They paid full price for that seat. You hacked your way into it.</span></div>
+  <div class="for"><span class="icb"><svg class="ic" aria-hidden="true"><use href="#i-plane"/></svg></span><div><b>Want to travel for less</b><span>While still being comfortable. Without giving up the good parts of the trip.</span></div></div>
+  <div class="for"><span class="icb"><svg class="ic" aria-hidden="true"><use href="#i-flute"/></svg></span><div><b>Want the luxury experience</b><span>The lounge, the lie-flat seat, the champagne before takeoff.</span></div></div>
+  <div class="for"><span class="icb"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span><div><b>Want to feel important</b><span>Walked past the line, greeted by name, upgraded at the front desk.</span></div></div>
+  <div class="for"><span class="icb"><svg class="ic" aria-hidden="true"><use href="#i-columns"/></svg></span><div><b>Want to be in the room</b><span>The opulent lounges and suites where the rich wait for their flights.</span></div></div>
+  <div class="for"><span class="icb"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></span><div><b>Would rather be smart than rich</b><span>They paid full price for that seat. You hacked your way into it.</span></div></div>
   </div>
   <span class="line serif">Sit next to them.<i style="display:block">Pay a fraction of what they did.</i></span>
   <a class="bp buy" href="https://buy.stripe.com/6oU28rfAX5kv37W91e04809"><div class="main"><b>That's me. Send me the Blueprint</b><small>GATE 19 · BOARDING NOW</small></div><div class="stub">→</div></a>
@@ -388,11 +430,11 @@ footer{background:#050606}
   <h2 class="serif">5 pages.<span class="em">5 hacks.</span></h2>
   <div class="quick">Only a 10-minute read.<b>Apply it on your next flight.</b></div>
   <ul class="unlock">
-    <li><span>🛋️</span>Enjoy the luxury of the business class lounge, not the gate with the crowd</li>
-    <li><span>✈️</span>Fly business class on points</li>
-    <li><span>🎟️</span>Bid your way into business and first</li>
-    <li><span>🏨</span>Get the better room<br>with my copy-paste scripts</li>
-    <li><span>💳</span>The cards and links I use, all in one place</li>
+    <li><span class="icb"><svg class="ic" aria-hidden="true"><use href="#i-chair"/></svg></span><div><span class="n">I.</span>Enjoy the luxury of the business class lounge, not the gate with the crowd</div></li>
+    <li><span class="icb"><svg class="ic" aria-hidden="true"><use href="#i-plane"/></svg></span><div><span class="n">II.</span>Fly business class on points</div></li>
+    <li><span class="icb"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg></span><div><span class="n">III.</span>Bid your way into business and first</div></li>
+    <li><span class="icb"><svg class="ic" aria-hidden="true"><use href="#i-bed"/></svg></span><div><span class="n">IV.</span>Get the better room<br>with my copy-paste scripts</div></li>
+    <li><span class="icb"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg></span><div><span class="n">V.</span>The cards and links I use, all in one place</div></li>
   </ul>
   <a class="bp buy" href="https://buy.stripe.com/6oU28rfAX5kv37W91e04809"><div class="main"><b>Yes! Send me the Blueprint</b><small>GATE 19 · BOARDING NOW</small></div><div class="stub">→</div></a>
   <div class="meta"><span>US$19 special</span><span>Instant download</span><span>60-day money-back guarantee</span></div>
@@ -413,13 +455,13 @@ footer{background:#050606}
   <h2 class="serif">One trip pays for it<span class="em">many times over.</span></h2>
   </div>
   <div class="offer">
-    <div class="top"><div><div class="from">FROM</div><div class="city">ECO</div></div><div class="mid">- - - ✈ - - -</div><div style="text-align:right"><div class="from">TO</div><div class="city">BIZ</div></div></div>
+    <div class="top"><div><div class="from">FROM</div><div class="city">ECO</div></div><div class="mid"><svg class="ic" aria-hidden="true"><use href="#i-plane"/></svg></div><div style="text-align:right"><div class="from">TO</div><div class="city">BIZ</div></div></div>
     <div class="body">
       <div class="row"><span>The Travel Hacking Blueprint (5 pages)</span><b>US$19</b></div>
       <div class="row"><span>Delivery</span><b>Instant download + email</b></div>
       <div class="total"><span>Total</span><span id="tot">US$19</span></div>
       <a class="bp buy" href="https://buy.stripe.com/6oU28rfAX5kv37W91e04809"><div class="main"><b>Complete my order</b><small>SECURE CHECKOUT · STRIPE</small></div><div class="stub">→</div></a>
-      <div class="secure">🔒 Secure payment by Stripe · Apple Pay and Google Pay</div>
+      <div class="secure"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Secure payment by Stripe · Apple Pay and Google Pay</div>
       <div class="guar" style="color:rgba(237,230,220,.85);margin-top:16px;padding:14px 16px;border:1px solid rgba(201,181,156,.45);border-radius:14px;text-align:left;font-size:13.5px;line-height:1.5"><b style="display:block;font-size:15px;margin-bottom:4px;color:#C9B59C">Try it for 60 days, risk-free.</b>Use the steps in the Blueprint. If it hasn't saved you at least US$19 within 60 days, email me a screenshot of one step you tried, like an upgrade email you sent or a card you looked up. I'll refund your US$19 in full, and you can keep the guide. Email <a href="mailto:team@digitalwithdavidk.com" style="color:inherit">team@digitalwithdavidk.com</a>.</div>
     </div>
   </div>
@@ -453,7 +495,7 @@ footer{background:#050606}
     <small>DIGITAL DESTO</small>
     <h3 class="serif">Going somewhere?<br>Get the guide for that country.</h3>
     <p>The best stops in any country, picked for you.<b class="trial">Try it free for 7 days.</b></p>
-    <span class="ctry-h">YOUR FREE WEEK UNLOCKS 9 COUNTRIES</span><div class="ctry">🇯🇵 Japan · 🇰🇷 Korea · 🇹🇭 Thailand<br>🇫🇷 France · 🇮🇹 Italy · 🇪🇸 Spain<br>🇺🇸 USA · 🇨🇦 Canada · 🇦🇪 Dubai</div>
+    <span class="ctry-h">YOUR FREE WEEK UNLOCKS 9 COUNTRIES</span><div class="ctry">Japan · Korea · Thailand<br>France · Italy · Spain<br>USA · Canada · Dubai</div>
     <a href="https://buy.stripe.com/6oU7sL4Wj28jaAocdq0480a">Try free for 7 days →</a>
     <span class="fine">Then US$5/mo. Cancel anytime.</span>
   </div>
@@ -462,7 +504,7 @@ footer{background:#050606}
 <footer>
   <img src="assets/dk-silver.png" alt="DK"><br>
   Not ready yet? Get my travel deals in the Telegram.<br>
-  <a class="tg" href="https://t.me/+3RcIAGHPyXUxYjUx">✈️ Join the Telegram</a><br>
+  <a class="tg" href="https://t.me/+3RcIAGHPyXUxYjUx"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Join the Telegram</a><br>
   <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/refunds">Refunds</a><br>
   © Digital with David K · Futureline Estate Ltd.
 </footer>
