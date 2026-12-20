@@ -31,6 +31,12 @@ button:disabled{opacity:.5;cursor:default}
 .big{font-size:20px;font-weight:800;margin:0}
 .center{text-align:center}
 a.btn{display:block;text-align:center;margin-top:18px;padding:16px;border-radius:14px;background:var(--em);color:#fff;font-weight:700;text-decoration:none}
+.gd{margin-top:20px;padding-top:16px;border-top:1px solid var(--stone);display:flex;flex-direction:column;gap:8px;text-align:left}
+.gd p{margin:0 0 2px;font-weight:800;font-size:15px;text-align:center}
+.gd a{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:12px 14px;border:1px solid #DDD6CA;border-radius:12px;color:var(--em);font-weight:700;text-decoration:none}
+.gd a::after{content:"\2192";color:var(--beige);font-weight:700}
+button.ghost{background:#fff;color:var(--em);border:1px solid var(--em);margin-top:10px}
+input.lnk{margin-top:10px;font-size:13px;text-align:center}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -63,7 +69,7 @@ a.btn{display:block;text-align:center;margin-top:18px;padding:16px;border-radius
     <input id="vibe" maxlength="120" placeholder="e.g. calm, funny, luxury">
     <label for="extra">Anything else? <i>(optional)</i></label>
     <textarea id="extra" maxlength="600" placeholder="Where you live, trips coming up, what you never want to post"></textarea>
-    <label for="pics">Screenshots of your profile or best posts <i>(optional, up to 4)</i></label>
+    <label for="pics">Screenshots of your profile or best posts <i>(optional, up to 4. If you reload this page, add them again.)</i></label>
     <input id="pics" type="file" accept="image/png,image/jpeg,image/webp" multiple>
     <div class="shots" id="thumbs"></div>
     <button id="go" type="submit">Build my plan</button>
@@ -74,7 +80,7 @@ a.btn{display:block;text-align:center;margin-top:18px;padding:16px;border-radius
     <p class="big">Building your plan…</p>
     <div class="bar"><b id="fill"></b></div>
     <p id="count">Studying your answers</p>
-    <p class="note">This takes about 5 to 8 minutes. Keep this tab open.</p>
+    <p class="note">This takes about 5 to 8 minutes. Keep this page open and your screen on.</p>
   </div>
 
   <div class="card center" id="msg" hidden></div>
@@ -88,22 +94,41 @@ const appUrl='/plan/app/?session_id='+encodeURIComponent(sid);
 const show=id=>['load','form','work','msg'].forEach(x=>$(x).hidden=x!==id);
 function say(html){$('msg').innerHTML=html;show('msg')}
 const help='Questions? Write to <a href="mailto:team@digitalwithdavidk.com">team@digitalwithdavidk.com</a>.';
-const done=()=>say('<p class="big">Your plan is ready</p><p>Save this page so you can come back to it.</p><a class="btn" href="'+appUrl+'">Open my plan</a><p class="note"><a href="/plan/thanks/">Next: join the free community</a></p>');
+const AK='dp.answers.'+sid.slice(-16);
+const F=['niche','handle','audience','sell','followers','days','colors','vibe','extra'];
+const keep=()=>{try{const o={};F.forEach(k=>o[k]=$(k).value);localStorage.setItem(AK,JSON.stringify(o))}catch(e){}};
+const fill=()=>{try{const o=JSON.parse(localStorage.getItem(AK)||'null');if(o)F.forEach(k=>{if(typeof o[k]==='string'&&o[k])$(k).value=o[k]})}catch(e){}};
+let wl=null,building=false;
+const lock=async()=>{try{if(!('wakeLock' in navigator)||document.visibilityState!=='visible'||(wl&&!wl.released))return;const s=await navigator.wakeLock.request('screen');if(building)wl=s;else s.release()}catch(e){}};
+const unlock=()=>{building=false;try{if(wl)wl.release()}catch(e){}wl=null};
+document.addEventListener('visibilitychange',()=>{if(building&&document.visibilityState==='visible')lock()});
+const g=k=>API+'/api/guide?session_id='+encodeURIComponent(sid)+'&g='+k;
+const guides='<div class="gd"><p>Your 3 guides</p><a href="'+g('hooks')+'">The Hook Library</a><a href="'+g('captions')+'">The Caption + CTA Kit</a><a href="'+g('trials')+'">The Trial Reels Library</a></div>';
+const done=()=>{
+  unlock();try{localStorage.removeItem(AK)}catch(e){}
+  say('<p class="big">Your plan is ready</p><p>Keep your plan link so you can come back to it.</p><a class="btn" href="'+appUrl+'">Open my plan</a><button class="ghost" type="button" id="cp">Copy my plan link</button>'+guides+'<p class="note"><a href="/plan/thanks/?session_id='+encodeURIComponent(sid)+'">Next: join the free community</a></p>');
+  $('cp').addEventListener('click',async()=>{
+    const u=location.origin+appUrl;
+    try{await navigator.clipboard.writeText(u);$('cp').textContent='Link copied \u2713'}
+    catch(e){const i=document.createElement('input');i.className='lnk';i.readOnly=true;i.value=u;i.setAttribute('aria-label','Your plan link');const n=document.createElement('p');n.className='note';n.textContent='Press and hold the link to copy it.';$('cp').replaceWith(i,n);i.focus();try{i.setSelectionRange(0,u.length)}catch(_){i.select()}}
+  });
+};
 
 async function check(){
-  if(!sid){say('<p>We could not find your order. Open the link from your receipt email.</p><p>'+help+'</p>');return}
+  if(!sid){say('<p>We could not find your order. Check that you opened your full link.</p><p>'+help+'</p>');return}
   try{
     const r=await fetch(API+'/api/order?session_id='+encodeURIComponent(sid));
     const j=await r.json();
     if(!j.ok){say('<p>We could not confirm this order.</p><p>'+help+'</p>');return}
     if(j.status==='done')return done();
     if(j.status==='running'){show('work');$('count').textContent='Your plan is still being built. Check back in a few minutes.';setTimeout(check,30000);return}
-    if(!j.canRetry){say('<p>Something went wrong building your plan. We will fix it for you.</p><p>'+help+'</p>');return}
-    show('form');
+    if(!j.canRetry){say('<p>Something went wrong building your plan. Write to <a href="mailto:team@digitalwithdavidk.com">team@digitalwithdavidk.com</a> and we will fix it for you.</p>'+guides);return}
+    fill();$('go').disabled=false;show('form');
   }catch(e){say('<p>We could not reach the plan builder. Please refresh in a minute.</p><p>'+help+'</p>')}
 }
 
 let imgs=[];
+$('form').addEventListener('input',keep);
 $('pics').addEventListener('change',async e=>{
   imgs=[];$('thumbs').innerHTML='';
   for(const f of [...e.target.files].slice(0,4)){
@@ -117,9 +142,9 @@ $('pics').addEventListener('change',async e=>{
 });
 
 $('form').addEventListener('submit',async e=>{
-  e.preventDefault();$('go').disabled=true;
+  e.preventDefault();$('go').disabled=true;keep();building=true;lock();
   const about={};['niche','handle','audience','sell','followers','days','colors','vibe','extra'].forEach(k=>about[k]=$(k).value.trim());
-  show('work');
+  $('count').textContent='Studying your answers';$('fill').style.width='';show('work');
   try{
     const r=await fetch(API+'/api/build',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({session_id:sid,about,images:imgs})});
     if(r.status===409){const j=await r.json();if(j.reason==='used')return done();return check()}
@@ -133,11 +158,11 @@ $('form').addEventListener('submit',async e=>{
         const m=JSON.parse(line);
         if(m.t==='progress'&&m.posts){$('count').textContent=m.posts+' posts written';$('fill').style.width=Math.min(96,3+m.posts*1.2)+'%'}
         if(m.t==='done'){$('fill').style.width='100%';return done()}
-        if(m.t==='error'){say('<p>Something went wrong building your plan.</p>'+(m.retry?'<a class="btn" href="">Try again</a>':'<p>'+help+'</p>'));return}
+        if(m.t==='error'){unlock();say('<p>Something went wrong building your plan.</p>'+(m.retry?'<a class="btn" href="">Try again</a>':'<p>'+help+'</p>'+guides));return}
       }
     }
     check();
-  }catch(err){$('count').textContent='Connection lost. Checking your plan…';setTimeout(check,20000)}
+  }catch(err){$('count').textContent='Connection lost. Checking your plan…';setTimeout(check,20000)}finally{unlock()}
 });
 check();
 })();
