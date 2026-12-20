@@ -122,7 +122,8 @@ footer{padding:24px 20px;text-align:center;font-size:12px;color:var(--sa)}
 .pbtn[disabled]{opacity:.55;cursor:default}
 .perr{font:500 12px M;color:#b3261e;text-align:center;min-height:0;margin-top:8px}
 .palt{display:block;text-align:center;font:500 11px M;color:#888;margin-top:10px}
-.stot{margin-top:10px}</style></head><body>
+.stot{margin-top:10px}.pg.last .cbtn{background:#0E2F24;color:#EDE6DC;margin-top:22px;position:relative;z-index:3;box-shadow:0 8px 20px rgba(14,47,36,.25)}.pg.last .cprice{color:#5E6B5E;position:relative;z-index:3}
+</style></head><body>
 <div class="nav"><span>@digitalwithdavidk</span><a class="cta" href="#buy">Get the plan</a></div>
 
 <div class="ch"><svg class="chlogo" viewBox="26 14 238 125"><defs><linearGradient id="sv3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f2"/><stop offset=".5" stop-color="#a9a9a6"/><stop offset="1" stop-color="#e2e2df"/></linearGradient><mask id="ch3" maskUnits="userSpaceOnUse" x="26" y="14" width="238" height="125"><rect x="26" y="14" width="238" height="125" fill="#fff"/><g stroke="#000" stroke-width="1.7" fill="none"><line x1="58.4" y1="46" x2="58.4" y2="107"/><line x1="85" y1="46" x2="85" y2="107"/><line x1="30" y1="66" x2="58.4" y2="66"/><line x1="85" y1="66" x2="115" y2="66"/><line x1="30" y1="84.6" x2="115" y2="84.6"/></g></mask></defs><g fill="url(#sv3)"><path d="M34.5 18.2H126C141.5 18.2 152 30 152 46V106C152 121.5 140.5 133.6 121 133.6H34Q30 133.6 30 129.6V113Q30 109.2 33.8 109.2H104.5C115.5 109.2 122.2 101 122.2 90V60C122.2 51 116.5 44 107 44H34Q30.5 44 30.5 40.5V22Q30.5 18.2 34.5 18.2Z"/><path mask="url(#ch3)" d="M35.5 46.6H104.5C111 46.6 114.6 52.5 114.6 60V93C114.6 101 110.5 106.6 103.5 106.6H35.5Q30.5 106.6 30.5 101.6V51.6Q30.5 46.6 35.5 46.6Z"/><path d="M157 19H179.5Q182.5 19 182.5 22V59L224 20.8H259.2L203.8 76.5L258.2 134.2H219.8L183.8 97.2V131Q183.8 134.5 180.3 134.5H157.5Q154 134.5 154 131V22.5Q154 19 157 19Z"/></g></svg><div class="t1">THE</div><div class="h1a">DIGITAL PLAN</div><div class="csub">WITH DAVID K.</div>
@@ -189,7 +190,7 @@ const $=id=>document.getElementById(id);
 const PAGES=[["DAY 1","50K","followers","I started posting trial reels first."],["DAY 7","100K","followers","Doubled in one week."],["DAY 10","192K","followers","Same plan. Every single day."],["DAY 20","410K","followers","50K to 410K in 20 days."],["YOUR TURN","","THE PLAN I USED","Every day planned for 2 months.<br>Built for your niche in minutes.<br>Just film and post."]];
 const pad=$('pad');
 PAGES.slice().reverse().forEach((p,i)=>{const d=document.createElement('div');d.className='pg'+(i===0?' last':'');d.innerHTML=`<div class="cd">${p[0]}</div><div class="cn">${p[1]}</div><div class="cf">${p[2].toUpperCase()}</div><div class="ct">${p[3]}</div>`;pad.appendChild(d);});
-PAGES.forEach(()=>$('dots').appendChild(document.createElement('i')));
+PAGES.forEach(()=>$('dots').appendChild(document.createElement('i')));pad.querySelector('.pg.last').append($('btnA'),$('prA'));
 const dots=$('dots').children;let ai=0;dots[0].classList.add('on');
 function tear(){const pgs=[...pad.querySelectorAll('.pg:not(.gone)')];if(pgs.length<=1)return;pgs[pgs.length-1].classList.add('gone');ai++;[...dots].forEach((d,i)=>d.classList.toggle('on',i===ai));if(pgs.length===2){$('btnA').classList.add('show');$('prA').classList.add('show');}}
 let playing=false;function play(gap){if(playing)return;playing=true;gap=gap||750;$('tap').style.display='none';const n=pad.querySelectorAll('.pg:not(.gone)').length-1;for(let i=0;i<n;i++)setTimeout(tear,150+i*gap);return 150+n*gap;}
@@ -207,7 +208,7 @@ if(fx===4){pgs.forEach((g,i)=>A(g,[{transform:'none'},{transform:'rotateX(-175de
 if(fx===5){pgs.forEach((g,i)=>{const a=R()*6.28,d=90+R()*40;A(g,[{transform:'none'},{transform:`translate(${Math.cos(a)*d}vw,${Math.sin(a)*d}vh) rotate(${(R()*2-1)*360}deg) scale(${2.4+R()})`,opacity:0}],{duration:1000,delay:120+i*45,easing:'cubic-bezier(.2,.6,.4,1)'})});
 for(let k=0;k<26;k++){const b=document.createElement('i');b.className='scrap';b.style.background=k%3?'#EDE6DC':k%2?'#C9B59C':'#1c4a3a';pad.appendChild(b);const a=R()*6.28,d=40+R()*70;A(b,[{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*d}vw,${Math.sin(a)*d}vh) rotate(${R()*720}deg)`,opacity:0}],{duration:1100+R()*500,delay:120,easing:'cubic-bezier(.2,.7,.4,1)'})}end=1300;}
 setTimeout(()=>{[...dots].forEach((d,i)=>d.classList.toggle('on',i===dots.length-1));$('btnA').classList.add('show');$('prA').classList.add('show');document.querySelector('.ch').classList.add('land')},end);
-setTimeout(()=>{if(scrollY<40&&!/rip=/.test(location.search)){const nx=document.querySelector('.ch').nextElementSibling;scrollTo({top:nx.getBoundingClientRect().top+scrollY-56,behavior:'smooth'})}},end+1800);};
+};
 pad.addEventListener('click',go);pad.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')go()});$('tap').style.display='none';setTimeout(go,1850);return;}
 if(calm)return;pad.classList.add('drop','fast');$('tap').style.display='none';
 setTimeout(()=>{const t=play(380);setTimeout(()=>{document.querySelector('.ch').classList.add('land');pad.classList.remove('fast');
