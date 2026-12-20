@@ -148,7 +148,7 @@ body.is-done .form{display:none}body.is-done .done{display:block}
 </style>
 <style>
 /* failsafe: if the script never runs, the overlay hides itself after 5.055s (the old 4s plus the 1055 ms the run grew by). The script switches this off (cc-js) and takes over with its own timers */
-#intro{position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;overflow:hidden;contain:layout paint style;font-family:M,Montserrat,"Avenir Next",Helvetica,sans-serif;color:#EDE6DC;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;--f:clamp(24px,7.6vw,36px);--s:calc(var(--f)*.9);--g:calc(var(--s)*.13);--tf:clamp(16px,5.4vw,23px);--k:180ms;--zd:520ms;--td:600ms;--tw:396ms;animation:ccSafe .01s linear 5.055s forwards}
+#intro{position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;overflow:hidden;contain:layout paint style;font-family:M,Montserrat,"Avenir Next",Helvetica,sans-serif;color:#EDE6DC;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;--f:clamp(24px,7.6vw,36px);--s:calc(var(--f)*.9);--g:calc(var(--s)*.13);--tf:clamp(16.4px,5.2vw,21px);--k:180ms;--zd:520ms;--td:600ms;--tw:396ms;animation:ccSafe .01s linear 5.055s forwards}
 #intro.cc-js{animation:none}
 #intro *{box-sizing:border-box;margin:0;padding:0}
 #intro i,#intro b{font-style:normal}
@@ -164,7 +164,7 @@ body.is-done .form{display:none}body.is-done .done{display:block}
 /* start gate. The falling code is drawn with a soft clearing around these two lines, so they always read */
 #intro .cc-gate{position:absolute;left:0;right:0;top:40%;transform:translateY(-50%);text-align:center;transition:opacity .1s ease}
 #intro .cc-tap{font:600 14px/20px M,Montserrat,sans-serif;letter-spacing:.32em;padding-left:.32em;color:#EDE6DC;white-space:nowrap;animation:ccPulse 1.9s ease-in-out infinite}
-#intro .cc-snd{display:inline-flex;align-items:center;margin-top:20px;color:#C9B59C;opacity:.9;font:600 10px/15px M,Montserrat,sans-serif;letter-spacing:.3em}
+#intro .cc-snd{display:inline-flex;align-items:center;margin-top:20px;padding-left:.3em;color:#C9B59C;opacity:.9;font:600 10px/15px M,Montserrat,sans-serif;letter-spacing:.3em}
 #intro .cc-snd svg{display:block;width:15px;height:15px;margin-right:9px;flex:none}
 #intro.cc-mute .cc-snd{visibility:hidden}
 #intro.cc-auto .cc-gate{display:none}
@@ -220,7 +220,7 @@ body.is-done .form{display:none}body.is-done .done{display:block}
 
 /* state: on (the code field is in). The two lines rise and sit just above the code row as its caption, the first one dimmed */
 #intro.cc-on .cc-stage{opacity:1}
-#intro.cc-on .cc-term{transform:translate(-50%,-50%) translateY(calc(var(--s)*-1.6 - var(--tf)*1.3)) scale(.84)}
+#intro.cc-on .cc-term{transform:translate(-50%,-50%) translateY(calc(var(--s)*-1.6 - var(--tf)*1.3)) scale(.92)}
 #intro.cc-on .cc-tl.cc-t1{opacity:.45}
 #intro.cc-on .cc-blk{opacity:0}
 
@@ -232,7 +232,7 @@ body.is-done .form{display:none}body.is-done .done{display:block}
 #intro.cc-ok .cc-car{opacity:0;animation:none}
 #intro.cc-ok .cc-sl:after{background:#C9B59C;opacity:.85}
 #intro.cc-ok .cc-bar i{background:#C9B59C}
-#intro.cc-ok .cc-term{opacity:0;transform:translate(-50%,-50%) translateY(calc(var(--s)*-1.6 - var(--tf)*1.3 - 6px)) scale(.84)}
+#intro.cc-ok .cc-term{opacity:0;transform:translate(-50%,-50%) translateY(calc(var(--s)*-1.6 - var(--tf)*1.3 - 6px)) scale(.92)}
 
 /* state: go (the camera flies forward through the code) */
 #intro.cc-go .cc-pill{opacity:0;transform:scale(2.2);transition:opacity .26s ease,transform .5s cubic-bezier(.7,0,.9,.4)}
@@ -266,8 +266,9 @@ body.is-done .form{display:none}body.is-done .done{display:block}
    The code row is gone before its depth copy is readable, and a depth layer stays unseen while it is still tiny */
 @keyframes ccFly{0%{transform:scale(1.06);opacity:1}40%{opacity:1;animation-timing-function:linear}78%{opacity:0}100%{transform:scale(11);opacity:0}}
 @keyframes ccZ{0%{transform:translate(-50%,-50%) scale(var(--a));opacity:0}30%{opacity:0;animation-timing-function:linear}52%{opacity:var(--o);animation-timing-function:linear}74%{opacity:var(--o);animation-timing-function:linear}100%{transform:translate(-50%,-50%) scale(var(--b));opacity:0}}
-/* 84% is TL.titleHit: the title reaches 1.016 (under 2% overshoot) on the landing, then settles to 1 */
-@keyframes ccLand{0%{transform:scale(.04);opacity:0}36%{opacity:1}84%{transform:scale(1.016);opacity:1;animation-timing-function:cubic-bezier(.3,0,.3,1)}100%{transform:scale(1);opacity:1}}
+/* 84% is TL.titleHit: the title reaches 1.016 (under 2% overshoot) on the landing, then settles to 1.
+   It stays unseen for the first 22% and fades in by 46%, so it crosses with the depth copy of the code instead of sitting on it */
+@keyframes ccLand{0%{transform:scale(.04);opacity:0}22%{opacity:0;animation-timing-function:linear}46%{opacity:1}84%{transform:scale(1.016);opacity:1;animation-timing-function:cubic-bezier(.3,0,.3,1)}100%{transform:scale(1);opacity:1}}
 
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
 
@@ -350,6 +351,7 @@ body.is-done .form{display:none}body.is-done .done{display:block}
 <div class="ww">
 <h2>WHILE YOU WAIT</h2>
 <a href="https://t.me/+3RcIAGHPyXUxYjUx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="8" r="2.4"/><path d="M16.5 13.3c2.4.2 4 1.7 4.5 4.2"/></svg><div><b>Join my free community group</b><span>Over 1,000 creators are in it.</span></div><em>&rsaquo;</em></a>
+<a href="/first/gatekept-viral-strategy.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M14 3.5v4h4M9 12.5h6M9 16h4"/></svg><div><b>Get The Gatekept Viral Strategy</b><span>My free guide. 13 pages.</span></div><em>&rsaquo;</em></a>
 </div>
 </div>
 </div></div>
@@ -387,6 +389,7 @@ body.is-done .form{display:none}body.is-done .done{display:block}
 <div class="ww">
 <h2>WHILE YOU WAIT</h2>
 <a href="https://t.me/+3RcIAGHPyXUxYjUx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="8" r="2.4"/><path d="M16.5 13.3c2.4.2 4 1.7 4.5 4.2"/></svg><div><b>Join my free community group</b><span>Over 1,000 creators are in it.</span></div><em>&rsaquo;</em></a>
+<a href="/first/gatekept-viral-strategy.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M14 3.5v4h4M9 12.5h6M9 16h4"/></svg><div><b>Get The Gatekept Viral Strategy</b><span>My free guide. 13 pages.</span></div><em>&rsaquo;</em></a>
 </div>
 </div></section>
 <p class="hon">Results are not promised. This is a plan and a daily push. You do the work.</p>
@@ -484,10 +487,10 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e)
     titleHit:.84,                                       /* share of titleDur at which it lands (matches ccLand 84%) */
     land:B+3400,                                        /* 4455 title lands, impact */
     settle:B+3500,                                      /* 4555 overshoot settled, depth layers removed */
-    reveal:B+3600,                                      /* 4655 backdrop starts to fade */
-    revealMs:420,                                       /* backdrop gone at 5075 */
-    titleOut:B+4040,                                    /* 5095 overlay title hands over to the real one */
-    titleOutMs:160,                                     /* page fully revealed at 5255 */
+    reveal:B+3600,                                      /* 4655 the whole overlay starts to fade as one group (backdrop and title copy together) */
+    revealMs:600,                                       /* overlay gone, page fully revealed at 5255 */
+    titleOut:B+4040,                                    /* 5095 the overlay stops catching taps: the page under the last of the fade is live */
+    titleOutMs:160,                                     /* tail of the group fade after titleOut (5095 + 160 = 5255) */
     end:B+4400,                                         /* 5455 overlay removed, sound closed */
     t1:null,t2:null                                     /* one time per character of each line, filled just below */
   };
@@ -536,12 +539,12 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e)
   /* falling code on the start screen. Only these eight characters, beige and stone on the dark emerald, kept dim */
   var FALL={ch:'DK01245-',dim:1.3,rush:240,max:26,min:14};
   /* the same characters as depth in the zoom: n columns, glyph size g at scale 1, camera gain and curve, start scales, start radii, peak alpha, fade-in scales, fade-out window (share of the flight) */
-  var FLY={n:18,g:15,gain:5,pow:1.7,s0:[.05,.5],r0:[40,150],a:.5,inA:.18,inB:.45,out:[.74,.98]};
+  var FLY={n:18,g:15,gain:5,pow:1.7,s0:[.05,.5],r0:[40,150],a:.4,inA:.18,inB:.45,out:[.6,.86]};
   /* depth layers between the code (first) and the title (last): 6 in all, one copy of the code. a/b = start and end scale, o = peak opacity */
   var Z=[
     {k:'ring', a:.10,b:7,  o:.5},
-    {k:'frame',a:.06,b:5.5,o:.4},
-    {k:'code', a:.05,b:7,  o:.85},
+    {k:'frame',a:.06,b:5.5,o:.25},
+    {k:'code', a:.05,b:7,  o:.55},
     {k:'ring', a:.05,b:7,  o:.4}
   ];
 
@@ -553,7 +556,7 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e)
 
   var dead=false,skipping=false,started=false,startedAt=0,timers=[],raf=0,guard=0,gateTimer=0,t0=0,tBoot=0,cur=0;
   var W=0,H=0,dpr=1,slotR=[],fieldR=null,fx=0,fy=0,slots=[],chars=[];
-  var sparks=[],dust=[],chk=[],okAt=-1,zoomAt=-1,landAt=-1,zBuilt=false,titleOK=false,AU=null;
+  var sparks=[],dust=[],chk=[],okAt=-1,zoomAt=-1,landAt=-1,zBuilt=false,titleOK=false,opening=false,AU=null;
   var tsp=[[],[]],tAll=[],tpos=[],tn=0,typing=false;                         /* terminal lines */
   var cols=[],fallOn=true,drainAt=-1,cellW=0,cellH=0,rows=0,mrx=200,mry=84;  /* falling code */
   var AS=null,AB=null,AG=null,fly=[];                                                /* glyph sheets (small, large) and the fly-through columns */
@@ -710,31 +713,13 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e)
     }
     return {ctx:ctx,out:out};
   }
-  var TRK=null;
-  (function(){ /* the track is decoded while the start screen waits, so the tap can play it at once */
-    var OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,el=document.getElementById('ccTrk'),s,n,u,i,oc,p;
-    if(MUTE||!OC||!el)return;
-    try{
-      s=atob(el.textContent.replace(/\s+/g,''));n=s.length;u=new Uint8Array(n);
-      for(i=0;i<n;i++)u[i]=s.charCodeAt(i);
-      oc=new OC(2,2,44100);
-      p=oc.decodeAudioData(u.buffer,function(b){TRK=b},function(){});
-      if(p&&p['catch'])p['catch'](function(){});
-    }catch(err){}
-  })();
-  function trackPlay(ctx,at){
-    var out=ctx.createGain(),src=ctx.createBufferSource();
-    out.gain.value=1;out.connect(ctx.destination);
-    src.buffer=TRK;src.connect(out);src.start(at);
-    return {ctx:ctx,out:out};
-  }
   function audioStart(unsure){ /* called inside the tap handler, so phones allow it */
     var AC=window.AudioContext||window.webkitAudioContext,ctx=null,p;
     if(MUTE||!AC||AU)return;
     try{
       ctx=new AC();
       if(ctx.resume){p=ctx.resume();if(p&&p['catch'])p['catch'](function(){})}
-      AU=TRK?trackPlay(ctx,ctx.currentTime+.02):score(ctx,ctx.currentTime+.02);
+      AU=score(ctx,ctx.currentTime+.02);
       /* no tap behind this start: if the browser keeps the context asleep, let it go so it can never play late */
       if(unsure)setTimeout(function(){if(AU&&AU.ctx.state!=='running')audioStop()},200);
     }catch(err){
@@ -1113,15 +1098,17 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e)
     layer.classList.remove('cc-run');                  /* back to a plain, unscaled, crisp layer */
     layer.style.transformOrigin='';
   }
-  function reveal(){ /* the overlay still catches taps while the backdrop fades, so a tap here skips and never lands on the unseen form */
+  /* the whole overlay fades as one group. Its title copy sits exactly on the real title, so this is a plain crossfade:
+     the highlight bars and the small lines are never stacked twice and never brighten on the way out.
+     The overlay still catches taps for most of the fade, so a tap here skips and never lands on the unseen form */
+  function reveal(){
+    opening=true;
     intro.classList.add('cc-open');
-    back.style.transition='opacity '+TL.revealMs+'ms ease';
-    back.style.opacity='0';
+    intro.style.transition='opacity '+TL.revealMs+'ms ease';
+    intro.style.opacity='0';
   }
   function titleOut(){
-    intro.style.pointerEvents='none';              /* backdrop is gone: the page underneath is live */
-    layer.style.transition='opacity '+TL.titleOutMs+'ms linear';
-    layer.style.opacity='0';
+    intro.style.pointerEvents='none';              /* nearly clear: the page underneath is live */
   }
 
   /* ---------- canvas ---------- */
@@ -1273,11 +1260,14 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e)
     drop();
   }
   function skip(){
-    var i;
+    var i,o;
     if(dead||skipping)return;
     skipping=true;
     for(i=0;i<timers.length;i++)clearTimeout(timers[i]);
     audioStop();
+    if(opening){ /* the group fade is under way: hold it where it is, then finish it in the same short fade */
+      try{o=window.getComputedStyle(intro).opacity;intro.style.transition='none';intro.style.opacity=o;o=intro.offsetWidth}catch(err){}
+    }
     /* the overlay keeps catching touches while it fades, so the tap that skips can never land on the form underneath */
     intro.style.transition='opacity .22s ease';
     intro.style.opacity='0';
@@ -1293,13 +1283,20 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e)
 
   /* ---------- start: first tap (with sound), ?auto=1 or ?auto=<ms>, or the 6 second wait (silent) ---------- */
   function start(tapped){
-    var i;
+    var i,lag=0;
     if(dead||started)return;
     clearTimeout(gateTimer);
     if(tapped)audioStart(false);       /* created and resumed inside the tap */
     else if(AUTO)audioStart(true);     /* recording switch: plays only where the browser allows sound without a tap */
     started=true;
-    t0=startedAt=drainAt=performance.now();  /* the falling code starts to drain on this frame */
+    /* a real tap with sound: the picture waits for the sound (its 20 ms lead plus what the device reports as output delay), never more than 120 ms.
+       The gate still fades at once. Silent and recording starts are not shifted */
+    if(tapped&&AU){
+      try{lag=20+1000*((AU.ctx.outputLatency||0)+(AU.ctx.baseLatency||0))}catch(err){lag=20}
+      lag=lag>0?Math.min(120,lag):0;
+    }
+    startedAt=performance.now();
+    t0=drainAt=startedAt+lag;          /* the falling code starts to drain here */
     guard=setTimeout(kill,TL.end+1200); /* whatever happens, the page is never left covered */
     try{
       intro.classList.add('cc-run');
@@ -1342,12 +1339,12 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e)
     if(e.type==='touchend')stop(e);
     if(!started)start(true);else audioNudge();
   }
-  function onKey(e){ /* Enter, Space or Escape only, and they never scroll the page under the overlay */
+  function onKey(e){ /* Enter or Space start and skip, Escape only skips (it cannot wake the sound). None of them scrolls the page under the overlay */
     var k=e&&e.key;
     if(!e||e.repeat)return;
     if(k!=='Enter'&&k!==' '&&k!=='Spacebar'&&k!=='Escape')return;
     if(e.cancelable)e.preventDefault();
-    if(!started)start(true);
+    if(!started){if(k!=='Escape')start(true)}
     else if(live())skip();
   }
 
@@ -1383,7 +1380,10 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e)
     }
     intro.classList.add('cc-js'); /* the script is alive: its own timers now guard the page */
     if(AUTO===1)start(false);
-    else gateTimer=setTimeout(function(){start(false)},AUTO>1?AUTO:GATE_MS);
+    else gateTimer=setTimeout(function gateGo(){ /* tab not on screen: wait, so the run is never played unseen (the recording switch is not held back) */
+      if(document.hidden&&!AUTO){gateTimer=setTimeout(gateGo,400);return}
+      start(false);
+    },AUTO>1?AUTO:GATE_MS);
   }catch(err){kill()}
 })();
 </script>
