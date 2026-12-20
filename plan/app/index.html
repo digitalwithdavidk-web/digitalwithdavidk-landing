@@ -67,6 +67,9 @@ h2{font-family:Georgia,'Times New Roman',serif;font-size:22px;margin:0 0 4px;fon
 
 @media(max-width:700px){main{padding:12px}.panel{padding:12px}.cal{display:flex;flex-direction:column;gap:10px}.dow{display:none}.day{min-height:0;border:0;padding:0;background:transparent}.dn{font-size:12px;text-transform:uppercase;letter-spacing:.4px;margin-top:4px}.day.out,.day.empty{display:none}.chip{font-size:15px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);border-left-width:4px}.chip small{font-size:11px}.stats{gap:14px}.stat b{font-size:24px}header{padding:18px 16px 20px}}
 .side{display:flex;flex-direction:column;gap:16px}
+.gd{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;background:var(--chipbg);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.gd b{font-weight:700;color:#0E2F24;margin-right:4px}
+.gd a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--em);color:#fff;font-weight:700;font-size:13px;text-decoration:none}
 .bar{margin:8px 0}
 .bar .row{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
 .track{height:8px;border-radius:4px;background:var(--line);position:relative;margin-top:4px}
@@ -119,6 +122,7 @@ a{color:inherit}
 </div></header>
 
 <main class="wrap">
+  <nav class="gd" id="gd" aria-label="Your 3 guides" hidden><b>Your 3 guides</b><a data-g="hooks">Hook Library</a><a data-g="captions">Caption + CTA Kit</a><a data-g="trials">Trial Reels Library</a></nav>
   <section class="panel">
     <h2>Post by post</h2>
     <p class="sub">Drag a post to move it. Tap a post for its caption, approve it, or say what to change. Green = filmed or posted.</p>
@@ -152,7 +156,7 @@ a{color:inherit}
       <h2>Your Instagram grid</h2>
       <p class="sub">Striped = planned carousels, solid = posted.</p>
       <div class="grid" id="grid"></div>
-      <div class="legend"><span style="--c:var(--L)"><b></b>Lifestyle / travel</span><span style="--c:var(--E)"><b></b>Educational</span><span style="--c:var(--S)"><b></b>Story / authority</span><span style="--c:var(--P)"><b></b>Promo</span><span style="--c:var(--done)"><b></b>Filmed or posted</span></div>
+      <div class="legend"><span style="--c:var(--L)"><b></b>Lifestyle</span><span style="--c:var(--E)"><b></b>Educational</span><span style="--c:var(--S)"><b></b>Story / authority</span><span style="--c:var(--P)"><b></b>Promo</span><span style="--c:var(--done)"><b></b>Filmed or posted</span></div>
     </section>
   </aside>
 </main>
@@ -170,7 +174,7 @@ a{color:inherit}
     <div><label for="dDate">Post date</label><br><input type="date" id="dDate"></div>
     <div><label for="dChg">What to change (optional)</label><textarea id="dChg" rows="2" placeholder="e.g. swap the hook, move to a selling post"></textarea></div>
     <div class="acts"><button class="btn" id="dFilm">Mark filmed</button><button class="btn" id="dPost">Mark posted</button><button class="btn" id="dBack" hidden>Put it back</button><button class="btn del" id="dDel">Delete post</button></div>
-    <div class="acts"><button class="btn go" id="dOk">Approve</button><button class="btn" id="dSend">Send change note</button><button class="btn" id="dClose">Close</button></div>
+    <div class="acts"><button class="btn go" id="dOk">Approve</button><button class="btn" id="dSend">Save change note</button><button class="btn" id="dClose">Close</button></div>
     <div class="msg" id="dMsg" role="status"></div>
   </div>
 </dialog>
@@ -204,15 +208,20 @@ function toStore(plan){
   return st;
 }
 let store=null,brand=null;
+const fail=m=>{window.__planErr=1;document.getElementById('next').textContent=m;store={}};
 const ready=(async()=>{
   try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.posts){store=s.posts;brand=s.brand}}catch(e){}
   if(!store){
-    const r=await fetch(API+'/api/plan?session_id='+encodeURIComponent(sid));
-    if(!r.ok){document.getElementById('next').textContent='We could not find your plan. Open the link from your email, or write to team@digitalwithdavidk.com.';store={};return}
-    const plan=await r.json();store=toStore(plan);brand=plan.brand;
-    localStorage.setItem(K,JSON.stringify({posts:store,brand}));
+    let r,plan;
+    try{r=await fetch(API+'/api/plan?session_id='+encodeURIComponent(sid))}catch(e){fail('We could not load your plan. Check your connection, then reload.');return}
+    if(!r.ok){fail(r.status>=500?'We could not load your plan. Reload to try again.':'We could not find your plan. Check that you opened your full plan link, or write to team@digitalwithdavidk.com.');return}
+    try{plan=await r.json()}catch(e){fail('We could not load your plan. Reload to try again.');return}
+    store=toStore(plan);brand=plan.brand;
+    try{localStorage.setItem(K,JSON.stringify({posts:store,brand}))}catch(e){}
   }
   paint(brand);
+  const gd=document.getElementById('gd');
+  if(gd&&sid){gd.querySelectorAll('a').forEach(a=>{a.href=API+'/api/guide?session_id='+encodeURIComponent(sid)+'&g='+a.dataset.g});gd.hidden=false}
 })();
 const save=()=>localStorage.setItem(K,JSON.stringify({posts:store,brand}));
 const subs=[];const emit=()=>{const docs=Object.entries(store).map(([id,d])=>({id,data:()=>d}));subs.forEach(cb=>cb({docs}))};
@@ -222,7 +231,7 @@ window.claude={use:async()=>{await ready;return{doc:p=>({set:async d=>{store[p.s
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PIL={L:'Lifestyle / travel',E:'Educational',S:'Story / authority',P:'Promo'};
+const PIL={L:'Lifestyle',E:'Educational',S:'Story / authority',P:'Promo'};
 const TGT={L:40,E:30,S:20,P:10};
 const STAT={posted:'Posted',written:'Script written',filmed:'Filmed','needs script':'Needs script',idea:'Idea'};
 const TPL={G:'Golden dark 2x2',Q:'Quiet luxury'};
@@ -281,7 +290,7 @@ function render(){
     rev?`<li>☐ <span><b>${rev} posts</b> waiting for your approval. <button data-go="review">Show them</button></span></li>`:'<li>✓ Every post is approved.</li>',
     wr.length?`<li>🎥 <span><b>${wr.length} reels</b> have scripts ready to film. Next: <button data-open="${esc(firstFilm.id)}">${esc(firstFilm.title)}</button></span></li>`:'',
     ns.length?`<li>✍️ <span><b>${ns.length} reels</b> need a script.</span></li>`:'',
-    chg.length?`<li>↺ <span><b>${chg.length} change notes</b> sent to the team.</span></li>`:''
+    chg.length?`<li>↺ <span><b>${chg.length} change notes</b> saved on your posts.</span></li>`:''
   ].join('');
   $('next').innerHTML=rev?`<b>Next:</b> approve ${rev} posts, then film <b>${esc(firstFilm?firstFilm.title:'the next reel')}</b>.`:`<b>Next:</b> film <b>${esc(firstFilm?firstFilm.title:'the next reel')}</b>.`;
   // grid: newest first, planned carousels this month + posted carousels
@@ -313,7 +322,7 @@ function show(id){
 
 async function save(id,patch,msg){
   const r=rows.get(id);if(!r)return;Object.assign(r,patch);render();
-  if(!db){$('dMsg').textContent='Not saved: sign in to save.';return}
+  if(!db){$('dMsg').textContent='Not saved. Reload the page and try again.';return}
   try{const {id:_,...data}=r;await db.doc('posts/'+id).set(data);if(msg)$('dMsg').textContent=msg}
   catch(e){$('dMsg').textContent='Could not save. Try again.'}
 }
@@ -359,18 +368,18 @@ $('dClose').addEventListener('click',()=>$('dlg').close());
 $('dCap').addEventListener('change',()=>open&&save(open,{caption:$('dCap').value},'Caption saved.'));
 $('dDate').addEventListener('change',()=>{const v=$('dDate').value;if(open&&/^\d{4}-\d\d-\d\d$/.test(v)){move(open,v);if(v.slice(0,7)!==cur){cur=v.slice(0,7);months();render()}show(open)}});
 $('dOk').addEventListener('click',()=>{if(!open)return;const r=rows.get(open);save(open,{approved:!r.approved,change:r.approved?r.change:''},r.approved?'Approval removed.':'Approved ✓');$('dOk').textContent=r.approved?'Undo approval':'Approve'});
-$('dSend').addEventListener('click',()=>{if(!open)return;const t=$('dChg').value.trim();if(!t){$('dMsg').textContent='Write what to change first.';return}save(open,{change:t,approved:false},'Change note saved for the team.')});
+$('dSend').addEventListener('click',()=>{if(!open)return;const t=$('dChg').value.trim();if(!t){$('dMsg').textContent='Write what to change first.';return}save(open,{change:t,approved:false},'Change note saved.')});
 $('dCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('dCap').value);$('dMsg').textContent='Caption copied.'}catch(e){$('dCap').select();$('dMsg').textContent='Select all and copy.'}});
 
 // data
 (async()=>{
-  const t=setTimeout(()=>{if(!rows.size)$('next').textContent='Still loading. Check that you are signed in.'},10000);
+  const t=setTimeout(()=>{if(!rows.size)$('next').textContent='Still loading. Check your connection, then reload.'},10000);
   db=await window.claude?.use?.('db');
-  if(!db){clearTimeout(t);$('next').textContent='Your plan could not load. Open this file in Chrome or Safari.';return}
+  if(!db){clearTimeout(t);$('next').textContent='Your plan could not load. Reload to try again.';return}
   db.collection('posts').onSnapshot(s=>{
     clearTimeout(t);
     rows=new Map(s.docs.map(d=>[d.id,{id:d.id,...d.data()}]));
-    if(!rows.size){$('next').textContent='No posts planned yet.';return}
+    if(!rows.size){if(!window.__planErr)$('next').textContent='No posts planned yet.';return}
     months();render();
     if(open&&$('dlg').open&&document.activeElement?.tagName!=='TEXTAREA')show(open);
   },()=>{clearTimeout(t);$('next').textContent='Could not load the plan. Reload to try again.'});
