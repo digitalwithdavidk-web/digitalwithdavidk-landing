@@ -1,0 +1,34 @@
+# Keeps /globe as a redirect to /digitaldesto (David, Dec 20 2026: the Globe moved to /digitaldesto).
+# If any task or person overwrites globe/index.html, this puts the redirect back within a minute.
+# Globe page edits belong in digitaldesto/index.html. Data files (globe/*.json, *.js, *.enc) stay in globe/.
+name: Globe redirect guard
+on:
+  push:
+    branches: [main]
+    paths: ['globe/index.html']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: globe-redirect-guard
+  cancel-in-progress: false
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Put the redirect back if it changed
+        run: |
+          if cmp -s globe/index.html tools/globe-redirect.html; then
+            echo "Redirect is intact."; exit 0
+          fi
+          cp tools/globe-redirect.html globe/index.html
+          git config user.name "globe-redirect-guard"
+          git config user.email "actions@users.noreply.github.com"
+          git add globe/index.html
+          git commit -m "Globe redirect guard: restore /globe -> /digitaldesto (edit digitaldesto/index.html instead)"
+          git pull --rebase origin main
+          git push origin HEAD:main
