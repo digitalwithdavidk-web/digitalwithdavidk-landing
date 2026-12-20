@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Digital Plan</title>
+<meta name="claude:search" content="A monthly social media plan for an Instagram account: a month calendar of reels and carousels you can drag to new days, an Instagram grid preview, and an approve or ask-for-changes button with a ready caption on every post. Deep green and stone colours. Also known as a content calendar or posting schedule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FFFFFF;--card:#FFFFFF;--ink:#111111;--mute:#5E6B5E;--line:#E7E2D9;--chipbg:#F7F5F1;--done:#2F8F5B;--donebg:#E4F2E8;--em:#0E2F24;--beige:#C9B59C;--acc:#0E2F24;--L:#0E2F24;--E:#8a7350;--S:#5E6B5E;--P:#b0463a}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+button,select,textarea,input{font:inherit;color:inherit}
+header{background:var(--em);color:#EDE6DC;padding:22px 20px 26px}
+.wrap{max-width:1300px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,5vw,46px);line-height:1.05;margin:4px 0 0;font-weight:400;letter-spacing:-.3px}
+.who{color:var(--beige);font-weight:600;font-size:14px}
+.stats{display:flex;gap:22px;flex-wrap:wrap}
+.stat b{display:block;font-size:30px;line-height:1;font-weight:800}
+.stat span{font-size:13px;color:#c9d2c7}
+select{background:#EDE6DC;color:#0E2F24;border:0;border-radius:22px;padding:10px 16px;font-weight:700;min-height:44px}
+.next{margin-top:16px;background:rgba(237,230,220,.1);border-radius:12px;padding:12px 14px;font-size:14px}
+.next b{color:var(--beige)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;padding:20px}
+[hidden]{display:none!important}
+.bar2{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 12px}
+.wk{display:flex;gap:6px;align-items:center;font-weight:700;font-size:13px}
+.wk button,.addb{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.addb{background:var(--em);color:#fff;border-color:var(--em)}
+.cal.week{display:flex;flex-direction:column;gap:10px}.cal.week .dow{display:none}.cal.week .day{min-height:0}.cal.week .day.out{display:none}.cal.week .chip{font-size:14px;padding:9px 11px}
+.chip .mv{display:block;font-size:10.5px;color:#8a7350;font-weight:600;margin-top:2px}
+.shots{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.shots li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.35}
+.shots li.x span{text-decoration:line-through;color:var(--mute)}
+.shots input[type=checkbox]{margin-top:3px;width:16px;height:16px;accent-color:var(--done);flex:none}
+.shots li button{margin-left:auto;border:0;background:none;color:var(--mute);cursor:pointer;font-size:15px}
+.addshot{display:flex;gap:6px;margin-top:6px}.addshot input{flex:1}
+.nav{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mute);font-weight:700}
+.nav button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font:inherit;cursor:pointer;color:var(--ink)}
+.how{margin:0;padding-left:18px;font-size:13.5px;line-height:1.5}.how li{margin-bottom:4px}
+#dTitle{width:100%;font:inherit;font-size:15px;font-weight:700;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.del{color:#b0463a!important}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+h2{font-family:Georgia,'Times New Roman',serif;font-size:22px;margin:0 0 4px;font-weight:400;color:#0E2F24}
+.sub{color:var(--mute);font-size:13px;margin:0 0 12px}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:transparent;border-radius:20px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow{font-size:12px;color:var(--mute);font-weight:700;text-align:center;padding-bottom:2px}
+.day{min-height:120px;border:1px solid var(--line);border-radius:10px;padding:5px;background:#fff;display:flex;flex-direction:column;gap:4px}
+.day.out{opacity:.35;background:transparent}
+.day.over{outline:2px dashed var(--acc)}
+.day.today{border-color:var(--acc);border-width:2px}
+.dn{font-size:12px;font-weight:700;color:var(--mute)}
+.chip{border:0;text-align:left;border-radius:7px;padding:5px 6px;font-size:12px;line-height:1.25;cursor:grab;background:var(--chipbg);border-left:4px solid var(--c);width:100%}
+.chip.done{background:var(--donebg);border-left-color:var(--done);box-shadow:inset 0 0 0 1px #bfe0c9}
+.chip.done small{color:var(--done)}
+.chip.ok{box-shadow:inset 0 0 0 1px #3f8a5c}
+.chip.ok::after{content:" ✓";color:#3f8a5c;font-weight:800}
+.chip.chg{box-shadow:inset 0 0 0 1px var(--P)}
+.chip small{display:block;color:var(--mute);font-size:11px;font-weight:600}
+
+@media(max-width:700px){main{padding:12px}.panel{padding:12px}.cal{display:flex;flex-direction:column;gap:10px}.dow{display:none}.day{min-height:0;border:0;padding:0;background:transparent}.dn{font-size:12px;text-transform:uppercase;letter-spacing:.4px;margin-top:4px}.day.out,.day.empty{display:none}.chip{font-size:15px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);border-left-width:4px}.chip small{font-size:11px}.stats{gap:14px}.stat b{font-size:24px}header{padding:18px 16px 20px}}
+.side{display:flex;flex-direction:column;gap:16px}
+.bar{margin:8px 0}
+.bar .row{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.track{height:8px;border-radius:4px;background:var(--line);position:relative;margin-top:4px}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--c)}
+.track em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.todo li:last-child{border:0}
+.todo button{background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;border-radius:8px;overflow:hidden}
+.tile{aspect-ratio:4/5;padding:8px;display:flex;flex-direction:column;justify-content:space-between;color:#EDE6DC;font-size:11px;font-weight:700;line-height:1.2;border:0;text-align:left;cursor:pointer;background:var(--c)}
+.tile span{font-size:10px;font-weight:600;opacity:.8}
+.tile.plan{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 6px,transparent 6px 12px)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mute);margin-top:10px}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:4px;vertical-align:-1px}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dh{background:var(--em);color:#EDE6DC;padding:16px 18px}
+.dh h3{margin:2px 0 0;font-size:21px;line-height:1.2}
+.dh small{color:var(--beige);font-weight:600}
+.db{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:700;border-radius:20px;padding:4px 10px;background:var(--line)}
+label{font-size:13px;font-weight:700;color:var(--mute)}
+textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;font-size:16px;resize:vertical}
+input[type=date]{border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff;font-size:16px;min-height:44px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:24px;padding:10px 18px;min-height:44px;font-weight:700;cursor:pointer;background:var(--line)}
+.btn.go{background:#0E2F24;color:#EDE6DC}
+.note{white-space:pre-wrap;font-size:13px;background:var(--chipbg);border-radius:10px;padding:8px 10px}
+.msg{font-size:13px;color:var(--mute);min-height:1em}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--beige);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div><div class="who">Your plan</div><h1 id="title">Digital plan</h1></div>
+    <div class="stats">
+      <div class="stat"><b id="sTotal">0</b><span>posts this month</span></div>
+      <div class="stat"><b id="sOk">0</b><span>approved</span></div>
+      <div class="stat"><b id="sRev">0</b><span>to review</span></div>
+      <div class="stat"><b id="sFilm">0</b><span>scripts ready to film</span></div>
+    </div>
+    <select id="month" aria-label="Month"></select>
+  </div>
+  <div class="next" id="next">Loading your plan…</div>
+</div></header>
+
+<main class="wrap">
+  <section class="panel">
+    <h2>Post by post</h2>
+    <p class="sub">Drag a post to move it. Tap a post for its caption, approve it, or say what to change. Green = filmed or posted.</p>
+    <div class="tabs" id="tabs">
+      <button data-k="all" aria-pressed="true">All</button>
+      <button data-k="reel" aria-pressed="false">Main reels</button>
+      <button data-k="carousel" aria-pressed="false">Carousels</button>
+      <button data-k="review" aria-pressed="false">To review</button>
+    </div>
+    <div class="bar2"><div class="tabs" id="view"><button data-v="month" aria-pressed="true">Month</button><button data-v="week" aria-pressed="false">Week list</button></div>
+      <div class="wk" id="wk" hidden><button id="wPrev" aria-label="Previous week">‹</button><span id="wLbl"></span><button id="wNext" aria-label="Next week">›</button></div>
+      <button class="addb" id="add">+ Add post</button></div>
+    <div class="cal" id="cal"></div>
+  </section>
+
+  <aside class="side">
+    <section class="panel">
+      <h2>To do this month</h2>
+      <ul class="todo" id="todo"></ul>
+    </section>
+    <section class="panel">
+      <h2>How this page works</h2>
+      <ol class="how"><li>Tap a post to read the caption and the shot list.</li><li>Approve it, or write what to change. Your note is saved on the post.</li><li>Drag a post to a new day. "Put it back" undoes a move.</li><li>Tick shots as you film. Mark filmed, then Mark posted. Green = done.</li><li>"+ Add post" adds your own idea. Delete hides a post you don't want.</li></ol>
+    </section>
+    <section class="panel">
+      <h2>Content mix</h2>
+      <p class="sub">Line = target (40 / 30 / 20 / 10). Selling target: 1 in 5.</p>
+      <div id="mix"></div>
+    </section>
+    <section class="panel">
+      <h2>Your Instagram grid</h2>
+      <p class="sub">Striped = planned carousels, solid = posted.</p>
+      <div class="grid" id="grid"></div>
+      <div class="legend"><span style="--c:var(--L)"><b></b>Lifestyle / travel</span><span style="--c:var(--E)"><b></b>Educational</span><span style="--c:var(--S)"><b></b>Story / authority</span><span style="--c:var(--P)"><b></b>Promo</span><span style="--c:var(--done)"><b></b>Filmed or posted</span></div>
+    </section>
+  </aside>
+</main>
+
+<dialog id="dlg" aria-labelledby="dT">
+  <div class="dh"><small id="dK"></small><h3 id="dT"></h3></div>
+  <div class="db">
+    <div class="nav"><button id="dPrev">‹ Prev</button><span id="dPos"></span><button id="dNext">Next ›</button></div>
+    <div class="tags" id="dTags"></div>
+    <div class="note" id="dNote" hidden></div>
+    <div id="dEdit"><label for="dTitle">Title</label><input id="dTitle"><div style="margin-top:8px"><label for="dKind">Type</label> <select id="dKind"><option value="reel">Main reel</option><option value="carousel">Carousel</option></select></div></div>
+    <div id="dShotW"><label>Shot list</label><ul class="shots" id="dShots"></ul><div class="addshot"><input id="dShotIn" placeholder="Add a shot or line to film"><button class="btn" id="dShotAdd">Add</button></div></div>
+    <div><label for="dCap">Caption</label><textarea id="dCap" rows="7"></textarea></div>
+    <div class="acts"><button class="btn" id="dCopy">Copy caption</button><a class="btn" id="dLink" target="_blank" rel="noopener" hidden>Open on Instagram</a></div>
+    <div><label for="dDate">Post date</label><br><input type="date" id="dDate"></div>
+    <div><label for="dChg">What to change (optional)</label><textarea id="dChg" rows="2" placeholder="e.g. swap the hook, move to a selling post"></textarea></div>
+    <div class="acts"><button class="btn" id="dFilm">Mark filmed</button><button class="btn" id="dPost">Mark posted</button><button class="btn" id="dBack" hidden>Put it back</button><button class="btn del" id="dDel">Delete post</button></div>
+    <div class="acts"><button class="btn go" id="dOk">Approve</button><button class="btn" id="dSend">Send change note</button><button class="btn" id="dClose">Close</button></div>
+    <div class="msg" id="dMsg" role="status"></div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+const API='https://digital-plan.digitalwithdavidk.workers.dev';
+const sid=new URLSearchParams(location.search).get('session_id')||'';
+const K='digitalplan.'+sid.slice(-16);
+const hex=v=>/^#[0-9a-fA-F]{6}$/.test(v||'')?v:null;
+const lum=h=>{const n=parseInt(h.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+function paint(b){
+  const r=document.documentElement.style,c=(b&&b.colors)||{};
+  const m=hex(c.main),a=hex(c.accent),bg=hex(c.background);
+  if(m&&lum(m)<.25){r.setProperty('--em',m);r.setProperty('--acc',m);r.setProperty('--L',m)}
+  if(a)r.setProperty('--beige',a);
+  if(bg&&lum(bg)>.75){r.setProperty('--bg',bg);r.setProperty('--chipbg',bg)}
+  const w=document.querySelector('.who');
+  if(w&&b)w.textContent=[b.handle,b.niche].filter(Boolean).join(' · ');
+}
+function toStore(plan){
+  const st={},d0=new Date((plan.start||new Date().toISOString().slice(0,10))+'T12:00:00');
+  (plan.posts||[]).forEach((p,i)=>{
+    const d=new Date(d0);d.setDate(d.getDate()+Math.max(0,(p.day|0)-1));
+    const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    let note='';
+    if(p.hooks&&p.hooks.length)note+=(p.kind==='carousel'?'Cover titles to test:\n':'5 hooks to test as trial reels:\n')+p.hooks.map((h,j)=>(j+1)+'. '+h).join('\n');
+    if(p.slides&&p.slides.length)note+=(note?'\n\n':'')+'Slides:\n'+p.slides.map((h,j)=>(j+1)+'. '+h).join('\n');
+    st['p'+i]={date:iso,kind:p.kind==='carousel'?'carousel':'reel',title:p.title||'',pillar:'LESP'.includes(p.pillar)?p.pillar:'L',sell:p.sell?'your offer':'',status:'written',template:'',caption:p.caption||'',note,src:'plan',approved:false,change:'',link:'',views:0,shots:(p.shots||[]).map(t=>({t,done:false}))};
+  });
+  return st;
+}
+let store=null,brand=null;
+const ready=(async()=>{
+  try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.posts){store=s.posts;brand=s.brand}}catch(e){}
+  if(!store){
+    const r=await fetch(API+'/api/plan?session_id='+encodeURIComponent(sid));
+    if(!r.ok){document.getElementById('next').textContent='We could not find your plan. Open the link from your email, or write to team@digitalwithdavidk.com.';store={};return}
+    const plan=await r.json();store=toStore(plan);brand=plan.brand;
+    localStorage.setItem(K,JSON.stringify({posts:store,brand}));
+  }
+  paint(brand);
+})();
+const save=()=>localStorage.setItem(K,JSON.stringify({posts:store,brand}));
+const subs=[];const emit=()=>{const docs=Object.entries(store).map(([id,d])=>({id,data:()=>d}));subs.forEach(cb=>cb({docs}))};
+window.claude={use:async()=>{await ready;return{doc:p=>({set:async d=>{store[p.split('/').pop()]=d;save();emit()}}),collection:()=>({onSnapshot:cb=>{subs.push(cb);setTimeout(emit,0)}})}}};
+})();
+</script><script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PIL={L:'Lifestyle / travel',E:'Educational',S:'Story / authority',P:'Promo'};
+const TGT={L:40,E:30,S:20,P:10};
+const STAT={posted:'Posted',written:'Script written',filmed:'Filmed','needs script':'Needs script',idea:'Idea'};
+const TPL={G:'Golden dark 2x2',Q:'Quiet luxury'};
+const isDone=r=>r.status==='posted'||r.status==='filmed';
+let db=null,rows=new Map(),filter='all',cur=null,open=null,view='month',wk=0,navList=[];
+const now=new Date(),pad=n=>String(n).padStart(2,'0');
+const today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+const fd=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const mName=m=>{const [y,mo]=m.split('-').map(Number);return new Date(y,mo-1,1).toLocaleString('en-US',{month:'long',year:'numeric'})};
+
+function months(){
+  const s=new Set(live().map(r=>r.date.slice(0,7)));for(let i=0;i<12;i++){const x=new Date(now.getFullYear(),now.getMonth()+i,1);s.add(`${x.getFullYear()}-${pad(x.getMonth()+1)}`)}
+  const list=[...s].sort();
+  if(!cur){const nm=new Date(now.getFullYear(),now.getMonth()+1,1);const want=`${now.getFullYear()}-${pad(now.getMonth()+1)}`;cur=list.includes(location.hash.slice(1))?location.hash.slice(1):list.includes(want)?want:list[list.length-1]}
+  $('month').innerHTML=list.map(m=>`<option value="${m}" ${m===cur?'selected':''}>${esc(mName(m))}</option>`).join('');
+}
+const live=()=>[...rows.values()].filter(r=>!r.deleted);
+const inMonth=()=>live().filter(r=>r.date.startsWith(cur)).sort((a,b)=>a.date.localeCompare(b.date)||a.kind.localeCompare(b.kind));
+const shows=r=>filter==='all'||r.kind===filter||(filter==='review'&&!r.approved&&r.status!=='posted');
+
+function render(){
+  if(!cur)return;
+  $('title').textContent=mName(cur).split(' ')[0]+' digital plan';
+  const list=inMonth();
+  const plan=list.filter(r=>r.status!=='posted');
+  const ok=plan.filter(r=>r.approved).length;
+  const film=plan.filter(r=>r.kind==='reel'&&r.status==='written').length;
+  $('sTotal').textContent=list.length;$('sOk').textContent=ok;$('sRev').textContent=plan.length-ok;$('sFilm').textContent=film;
+  // calendar
+  const [y,m]=cur.split('-').map(Number);const first=new Date(y,m-1,1).getDay();const days=new Date(y,m,0).getDate();
+  let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="dow">${d}</div>`).join('');
+  const weeks=Math.ceil((first+days)/7);if(wk>=weeks)wk=weeks-1;if(wk<0)wk=0;
+  const wFrom=Math.max(1,wk*7-first+1),wTo=Math.min(days,wk*7-first+7);
+  $('wLbl').textContent=`${mName(cur).split(' ')[0].slice(0,3)} ${wFrom} to ${wTo}`;
+  for(let i=0;i<first;i++)h+='<div class="day out"></div>';
+  for(let d=1;d<=days;d++){
+    if(view==='week'&&(d<wFrom||d>wTo))continue;
+    const ds=`${cur}-${pad(d)}`;const items=list.filter(r=>r.date===ds&&shows(r));
+    const wd=new Date(y,m-1,d).toLocaleString('en-US',{weekday:'short'});
+    h+=`<div class="day${ds===today?' today':''}${items.length?'':' empty'}" data-d="${ds}"><div class="dn">${wd} ${d}</div>`+
+      items.map(r=>`<button class="chip${r.approved&&!isDone(r)?' ok':''}${r.change?' chg':''}${r.status==='posted'?' posted':''}${isDone(r)?' done':''}" draggable="${r.status!=='posted'}" data-id="${esc(r.id)}" style="--c:var(--${esc(r.pillar)})"><small>${r.kind==='reel'?'Reel':'Carousel'}${r.sell?' · '+esc(r.sell):''}${r.status==='posted'?' · posted ✓':r.status==='filmed'?' · filmed ✓':''}</small>${esc(r.title)}${r.from&&r.from!==r.date?`<span class="mv">moved from ${esc(fd(r.from))}</span>`:''}</button>`).join('')+'</div>';
+  }
+  $('cal').innerHTML=h;$('cal').classList.toggle('week',view==='week');$('wk').hidden=view!=='week';
+  navList=list.filter(r=>shows(r)&&(view!=='week'||(+r.date.slice(8)>=wFrom&&+r.date.slice(8)<=wTo))).map(r=>r.id);
+  // mix
+  const mixOf=k=>{const a=plan.filter(r=>k==='all'||r.kind===k);return a};
+  const a=mixOf('all');const n=a.length||1;
+  let mx=Object.keys(TGT).map(p=>{const c=a.filter(r=>r.pillar===p).length;const pc=Math.round(c/n*100);return `<div class="bar" style="--c:var(--${p})"><div class="row"><span>${PIL[p]}</span><span>${pc}% (${c})</span></div><div class="track"><i style="width:${pc}%"></i><em style="left:${TGT[p]}%"></em></div></div>`}).join('');
+  for(const k of ['reel','carousel']){const b=plan.filter(r=>r.kind===k);if(!b.length)continue;const s=b.filter(r=>r.sell).length;const pc=Math.round(s/b.length*100);
+    mx+=`<div class="bar" style="--c:${pc>25?'var(--P)':'#3f8a5c'}"><div class="row"><span>Selling ${k==='reel'?'reels':'carousels'}</span><span>${pc}% (${s} of ${b.length})</span></div><div class="track"><i style="width:${pc}%"></i><em style="left:20%"></em></div></div>`}
+  $('mix').innerHTML=mx;
+  // to do
+  const rev=plan.filter(r=>!r.approved).length,chg=plan.filter(r=>r.change),ns=plan.filter(r=>r.kind==='reel'&&r.status==='needs script'),wr=plan.filter(r=>r.kind==='reel'&&r.status==='written');
+  const firstFilm=wr.filter(r=>r.date>=today)[0]||wr[0];
+  $('todo').innerHTML=[
+    rev?`<li>☐ <span><b>${rev} posts</b> waiting for your approval. <button data-go="review">Show them</button></span></li>`:'<li>✓ Every post is approved.</li>',
+    wr.length?`<li>🎥 <span><b>${wr.length} reels</b> have scripts ready to film. Next: <button data-open="${esc(firstFilm.id)}">${esc(firstFilm.title)}</button></span></li>`:'',
+    ns.length?`<li>✍️ <span><b>${ns.length} reels</b> need a script.</span></li>`:'',
+    chg.length?`<li>↺ <span><b>${chg.length} change notes</b> sent to the team.</span></li>`:''
+  ].join('');
+  $('next').innerHTML=rev?`<b>Next:</b> approve ${rev} posts, then film <b>${esc(firstFilm?firstFilm.title:'the next reel')}</b>.`:`<b>Next:</b> film <b>${esc(firstFilm?firstFilm.title:'the next reel')}</b>.`;
+  // grid: newest first, planned carousels this month + posted carousels
+  const g=live().filter(r=>r.kind==='carousel'&&(r.date<=`${cur}-31`)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,24);
+  $('grid').innerHTML=g.map(r=>`<button class="tile${r.status==='posted'?'':' plan'}" data-id="${esc(r.id)}" style="--c:var(--${esc(r.pillar)})">${esc(r.title)}<span>${esc(r.date.slice(5).replace('-','/'))}${r.views?' · '+Math.round(r.views/1000)+'K views':''}</span></button>`).join('');
+}
+
+function show(id){
+  const r=rows.get(id);if(!r)return;open=id;
+  $('dK').textContent=`${r.kind==='reel'?'Main reel':'Carousel'} · ${new Date(r.date+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}`;
+  $('dT').textContent=r.title;
+  $('dTags').innerHTML=[PIL[r.pillar],STAT[r.status]||r.status,r.sell?'Sells: '+r.sell:'No sales CTA',r.template?TPL[r.template]:'',r.src==='suggested'?'Suggested':'' ,r.approved&&r.status!=='posted'?'Approved ✓':''].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join('');
+  $('dNote').hidden=!r.note;$('dNote').textContent=r.note||'';
+  $('dCap').value=r.caption||'';$('dChg').value=r.change||'';$('dDate').value=r.date;$('dMsg').textContent='';
+  const l=$('dLink');if(r.link&&r.link.startsWith('https://')){l.href=r.link;l.hidden=false}else l.hidden=true;
+  const posted=r.status==='posted';for(const b of ['dOk','dSend','dDate','dChg'])$(b).disabled=posted;
+  $('dOk').textContent=r.approved?'Undo approval':'Approve';
+  $('dFilm').hidden=posted||r.kind!=='reel';$('dFilm').textContent=r.status==='filmed'?'Not filmed yet':'Mark filmed';
+  $('dPost').textContent=posted?'Not posted yet':'Mark posted';
+  const i=navList.indexOf(id);$('dPos').textContent=i>=0?`${i+1} of ${navList.length}`:'';$('dPrev').disabled=i<=0;$('dNext').disabled=i<0||i>=navList.length-1;
+  $('dTitle').value=r.title;$('dKind').value=r.kind;$('dEdit').hidden=posted;
+  $('dBack').hidden=!(r.from&&r.from!==r.date&&!posted);$('dBack').textContent=`Put it back (${r.from?fd(r.from):''})`;
+  $('dDel').hidden=posted;
+  $('dShotW').hidden=r.kind!=='reel';
+  const sh=r.shots||[];$('dShots').innerHTML=sh.length?sh.map((x,k)=>`<li class="${x.done?'x':''}"><input type="checkbox" data-k="${k}" ${x.done?'checked':''} aria-label="Filmed"><span>${esc(x.t)}</span><button data-rm="${k}" aria-label="Remove shot">×</button></li>`).join(''):'<li><span style="color:var(--mute)">No shots yet. Add the lines or clips to film.</span></li>';
+  const done=sh.filter(x=>x.done).length;if(sh.length)$('dShotW').querySelector('label').textContent=`Shot list · ${done} of ${sh.length} filmed`;else $('dShotW').querySelector('label').textContent='Shot list';
+  if(!$('dlg').open)$('dlg').showModal();
+}
+
+async function save(id,patch,msg){
+  const r=rows.get(id);if(!r)return;Object.assign(r,patch);render();
+  if(!db){$('dMsg').textContent='Not saved: sign in to save.';return}
+  try{const {id:_,...data}=r;await db.doc('posts/'+id).set(data);if(msg)$('dMsg').textContent=msg}
+  catch(e){$('dMsg').textContent='Could not save. Try again.'}
+}
+async function move(id,date){
+  const r=rows.get(id);if(!r||r.date===date||r.status==='posted')return;
+  // keep the doc id stable, only the date field changes
+  await save(id,{date,from:r.from||r.date},'Moved. Tap Put it back to undo.');
+}
+
+// events
+$('month').addEventListener('change',e=>{cur=e.target.value;location.hash=cur;render()});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==cur&&[...rows.values()].some(r=>r.date.startsWith(h))){cur=h;months();render()}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.k;for(const x of $('tabs').children)x.setAttribute('aria-pressed',x===b);render()});
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.chip,.tile');if(c){show(c.dataset.id);return}
+  const o=e.target.closest('[data-open]');if(o){show(o.dataset.open);return}
+  const g=e.target.closest('[data-go]');if(g){$('tabs').querySelector(`[data-k=${g.dataset.go}]`).click();$('cal').scrollIntoView({behavior:'smooth'})}
+});
+$('cal').addEventListener('dragstart',e=>{const c=e.target.closest('.chip');if(c)e.dataTransfer.setData('text/plain',c.dataset.id)});
+$('cal').addEventListener('dragover',e=>{const d=e.target.closest('.day[data-d]');if(d){e.preventDefault();d.classList.add('over')}});
+$('cal').addEventListener('dragleave',e=>{const d=e.target.closest('.day');if(d)d.classList.remove('over')});
+$('cal').addEventListener('drop',e=>{const d=e.target.closest('.day[data-d]');if(!d)return;e.preventDefault();d.classList.remove('over');move(e.dataTransfer.getData('text/plain'),d.dataset.d)});
+$('dFilm').addEventListener('click',()=>{if(!open)return;const r=rows.get(open);const back=r.prev&&r.prev!=='filmed'?r.prev:'written';save(open,r.status==='filmed'?{status:back}:{status:'filmed',prev:r.status},r.status==='filmed'?'Marked not filmed.':'Marked filmed ✓');show(open)});
+$('dPost').addEventListener('click',()=>{if(!open)return;const r=rows.get(open);const back=r.prev&&r.prev!=='posted'?r.prev:'written';save(open,r.status==='posted'?{status:back}:{status:'posted',prev:r.status},r.status==='posted'?'Marked not posted.':'Marked posted ✓');show(open)});
+$('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;for(const x of $('view').children)x.setAttribute('aria-pressed',x===b);
+  if(view==='week'&&cur===today.slice(0,7)){const [y,m]=cur.split('-').map(Number);wk=Math.floor((new Date(y,m-1,1).getDay()+now.getDate()-1)/7)}render()});
+$('wPrev').addEventListener('click',()=>{wk--;render()});$('wNext').addEventListener('click',()=>{wk++;render()});
+$('dPrev').addEventListener('click',()=>{const i=navList.indexOf(open);if(i>0)show(navList[i-1])});
+$('dNext').addEventListener('click',()=>{const i=navList.indexOf(open);if(i>=0&&i<navList.length-1)show(navList[i+1])});
+$('dBack').addEventListener('click',async()=>{if(!open)return;const r=rows.get(open);if(!r.from)return;const d=r.from;await save(open,{date:d,from:''},'Put back.');if(d.slice(0,7)!==cur){cur=d.slice(0,7);months();render()}show(open)});
+$('dDel').addEventListener('click',async()=>{if(!open)return;if(!confirm('Delete this post from the plan?'))return;const id=open;await save(id,{deleted:true},'');$('dlg').close();open=null});
+$('dTitle').addEventListener('change',()=>{const v=$('dTitle').value.trim();if(open&&v){save(open,{title:v},'Title saved.');$('dT').textContent=v}});
+$('dKind').addEventListener('change',()=>{if(open){save(open,{kind:$('dKind').value},'Type saved.');show(open)}});
+$('dShots').addEventListener('click',e=>{if(!open)return;const r=rows.get(open);const sh=[...(r.shots||[])];
+  const c=e.target.closest('input[data-k]');if(c){sh[c.dataset.k]={...sh[c.dataset.k],done:c.checked};save(open,{shots:sh},'Shot list saved.');show(open);return}
+  const x=e.target.closest('[data-rm]');if(x){sh.splice(+x.dataset.rm,1);save(open,{shots:sh},'Shot removed.');show(open)}});
+const addShot=()=>{const v=$('dShotIn').value.trim();if(!open||!v)return;const r=rows.get(open);save(open,{shots:[...(r.shots||[]),{t:v,done:false}]},'Shot added.');$('dShotIn').value='';show(open)};
+$('dShotAdd').addEventListener('click',addShot);$('dShotIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addShot()}});
+$('add').addEventListener('click',async()=>{if(!cur)return;const d=cur===today.slice(0,7)?today:`${cur}-01`;const id=`${d}-new-${Date.now().toString(36)}`;
+  rows.set(id,{id,date:d,kind:'reel',title:'New post',pillar:'L',sell:'',status:'idea',template:'',caption:'',note:'Added by you.',src:'added',approved:false,change:'',link:'',views:0,shots:[]});
+  render();await save(id,{},'Added. Give it a title and drag it to a day.');show(id);$('dTitle').select()});
+$('dClose').addEventListener('click',()=>$('dlg').close());
+$('dCap').addEventListener('change',()=>open&&save(open,{caption:$('dCap').value},'Caption saved.'));
+$('dDate').addEventListener('change',()=>{const v=$('dDate').value;if(open&&/^\d{4}-\d\d-\d\d$/.test(v)){move(open,v);if(v.slice(0,7)!==cur){cur=v.slice(0,7);months();render()}show(open)}});
+$('dOk').addEventListener('click',()=>{if(!open)return;const r=rows.get(open);save(open,{approved:!r.approved,change:r.approved?r.change:''},r.approved?'Approval removed.':'Approved ✓');$('dOk').textContent=r.approved?'Undo approval':'Approve'});
+$('dSend').addEventListener('click',()=>{if(!open)return;const t=$('dChg').value.trim();if(!t){$('dMsg').textContent='Write what to change first.';return}save(open,{change:t,approved:false},'Change note saved for the team.')});
+$('dCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('dCap').value);$('dMsg').textContent='Caption copied.'}catch(e){$('dCap').select();$('dMsg').textContent='Select all and copy.'}});
+
+// data
+(async()=>{
+  const t=setTimeout(()=>{if(!rows.size)$('next').textContent='Still loading. Check that you are signed in.'},10000);
+  db=await window.claude?.use?.('db');
+  if(!db){clearTimeout(t);$('next').textContent='Your plan could not load. Open this file in Chrome or Safari.';return}
+  db.collection('posts').onSnapshot(s=>{
+    clearTimeout(t);
+    rows=new Map(s.docs.map(d=>[d.id,{id:d.id,...d.data()}]));
+    if(!rows.size){$('next').textContent='No posts planned yet.';return}
+    months();render();
+    if(open&&$('dlg').open&&document.activeElement?.tagName!=='TEXTAREA')show(open);
+  },()=>{clearTimeout(t);$('next').textContent='Could not load the plan. Reload to try again.'});
+})();
+}
+</script>
+</body>
+</html>
