@@ -98,6 +98,9 @@ footer{padding:24px 20px;text-align:center;font-size:12px;color:var(--sa)}
 .ch.land .pad{animation:land .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes land{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.pad.drop,.ch.land .pad{animation:none!important}}
+.pg.fly{z-index:40;transition:transform 1.3s cubic-bezier(.35,.1,.6,1),opacity .3s ease-in 1.05s!important;opacity:0;pointer-events:none;transform-origin:50% 0;box-shadow:0 40px 70px rgba(0,0,0,.6)}
+.pad.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translate(-4px,3px) rotate(-1deg)}50%{transform:translate(4px,-2px) rotate(1deg)}75%{transform:translate(-2px,1px)}}
 </style></head><body>
 <div class="nav"><span>@digitalwithdavidk</span><a class="cta" href="#buy">Get the plan</a></div>
 
@@ -171,6 +174,13 @@ function tear(){const pgs=[...pad.querySelectorAll('.pg:not(.gone)')];if(pgs.len
 let playing=false;function play(gap){if(playing)return;playing=true;gap=gap||750;$('tap').style.display='none';const n=pad.querySelectorAll('.pg:not(.gone)').length-1;for(let i=0;i<n;i++)setTimeout(tear,150+i*gap);return 150+n*gap;}
 // drop in, flip fast on its own, then move into the page
 (function(){const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let touched=false;['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,()=>{touched=true},{once:true,passive:true}));
+if(!calm){pad.classList.add('drop');pad.onclick=pad.onkeydown=null;
+const go=()=>{if(playing)return;playing=true;$('tap').style.display='none';const pgs=[...pad.querySelectorAll('.pg')].slice(1).reverse();
+pad.classList.remove('drop');pad.classList.add('shake');
+pgs.forEach((g,i)=>setTimeout(()=>{const side=i%2?1:-1,x=side*(70+Math.random()*60),y=-(110+Math.random()*50),r=side*(200+Math.random()*260),rx=8+Math.random()*14;g.style.transform=`translate3d(${x}vw,${y}vh,0) rotate(${r}deg) rotateX(${rx}deg) scale(1.5)`;g.classList.add('fly');},120+i*140));
+const end=120+pgs.length*140+700;setTimeout(()=>{[...dots].forEach((d,i)=>d.classList.toggle('on',i===dots.length-1));$('btnA').classList.add('show');$('prA').classList.add('show');document.querySelector('.ch').classList.add('land')},end);
+setTimeout(()=>{if(scrollY<40){const nx=document.querySelector('.ch').nextElementSibling;scrollTo({top:nx.getBoundingClientRect().top+scrollY-56,behavior:'smooth'})}},end+1800);};
+pad.addEventListener('click',go);pad.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')go()});$('tap').style.display='none';setTimeout(go,1150);return;}
 if(calm)return;pad.classList.add('drop','fast');$('tap').style.display='none';
 setTimeout(()=>{const t=play(380);setTimeout(()=>{document.querySelector('.ch').classList.add('land');pad.classList.remove('fast');
 setTimeout(()=>{if(!touched&&scrollY<40){const nx=document.querySelector('.ch').nextElementSibling;const y=nx.getBoundingClientRect().top+scrollY-56;scrollTo({top:y,behavior:'smooth'})}},1600)},t+250)},950);})();
