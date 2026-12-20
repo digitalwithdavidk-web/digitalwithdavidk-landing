@@ -82,7 +82,7 @@ a.btn{display:block;text-align:center;margin-top:18px;padding:16px;border-radius
 <script>
 (function(){
 const API='https://digital-plan.digitalwithdavidk.workers.dev';
-const sid=new URLSearchParams(location.search).get('session_id')||'';
+const sid=(new URLSearchParams(location.search).get('session_id')||new URLSearchParams(location.search).get('payment_intent')||'');
 const $=id=>document.getElementById(id);
 const appUrl='/plan/app/?session_id='+encodeURIComponent(sid);
 const show=id=>['load','form','work','msg'].forEach(x=>$(x).hidden=x!==id);
