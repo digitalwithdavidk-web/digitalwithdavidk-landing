@@ -91,6 +91,35 @@ h1.h1a b{font-weight:700;background:linear-gradient(transparent 58%,rgba(201,181
 .ph li{display:flex;gap:12px;align-items:baseline;font:700 14px/1.3 M;color:#111;padding:9px 0;border-top:1px solid #EFE9E0}
 .ph i{flex:0 0 96px;font:600 11.5px/1.3 M;font-style:normal;color:var(--sa)}
 .go2{display:block;text-align:center;max-width:440px;margin:18px auto 0;background:var(--em);color:var(--st)}
+.stage{position:relative;height:400px;margin-top:12px;border-radius:14px;overflow:hidden;background:#0a1712;display:grid;place-items:center;perspective:1100px;cursor:pointer;transition:background .6s;-webkit-tap-highlight-color:transparent}
+.stage.c{background:var(--st)}
+.stage>*{grid-area:1/1}
+.phone{width:168px;aspect-ratio:.49;border-radius:28px;background:#000;padding:7px;box-shadow:0 0 0 2px #2a3b33,0 24px 50px rgba(0,0,0,.6);transition:transform .8s cubic-bezier(.7,0,.3,1),opacity .6s}
+.phone.out{transform:scale(5);opacity:0}
+.scr{height:100%;border-radius:22px;background:#fff;overflow:hidden;text-align:left}
+.bar{padding:11px 10px 5px;font:800 11px M;color:#111;display:flex;justify-content:space-between;align-items:center}
+.bar i{font:700 9.5px M;font-style:normal;color:var(--sa)}
+.ct{padding:0 10px 7px;font:500 9.5px M;color:var(--sa)}
+.pk .ct b{display:block;font:800 19px/1.2 M;color:var(--em);font-variant-numeric:tabular-nums}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:0 2px}
+.pg span{aspect-ratio:1;transform:scale(0);border-radius:2px}
+.pg span.in{animation:pop2 .35s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes pop2{to{transform:scale(1)}}
+.cal{width:86%;background:#fff;border-radius:16px;box-shadow:0 24px 50px rgba(14,47,36,.18);padding:13px;transform-origin:50% 0;transition:transform .7s cubic-bezier(.7,0,.3,1),opacity .6s;opacity:0;text-align:left}
+.cal.show{opacity:1}
+.cal.turn{transform:rotateX(-100deg);opacity:0}
+.cal h3{display:flex;justify-content:space-between;align-items:baseline;font:900 17px M;color:var(--em);margin:0 0 9px}
+.cal h3 i{font:700 11px M;font-style:normal;color:var(--sa)}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.days div{aspect-ratio:1.15;border-radius:6px;background:#F4F0EA;position:relative;font:500 8px M;color:#9a9a9a;padding:3px}
+.days em{position:absolute;left:3px;right:3px;bottom:3px;height:42%;border-radius:3px;transform:scale(1.6);opacity:0;transition:transform .25s cubic-bezier(.3,1.5,.5,1),opacity .15s}
+.days .on em{transform:scale(1);opacity:1}
+.fin{font:900 38px/1 M;color:var(--em);opacity:0;transform:scale(.8);transition:all .5s cubic-bezier(.2,.8,.2,1);text-align:center}
+.fin span{display:block;color:#a8916f}
+.fin.on{opacity:1;transform:none}
+.stage .tap{position:absolute;place-self:end center;margin-bottom:10px;font:600 9.5px M;letter-spacing:3px;color:rgba(255,255,255,.5)}
+.stage.c .tap{color:var(--sa)}
+@media(prefers-reduced-motion:reduce){.pg span{transform:none}}
 .done{display:none}
 body.is-done .form{display:none}body.is-done .done{display:block}
 .tick{width:58px;height:58px;border-radius:50%;background:var(--be);display:flex;align-items:center;justify-content:center;margin:6px auto 14px;animation:pop .45s cubic-bezier(.2,.8,.2,1) both}
@@ -155,6 +184,7 @@ body.is-done .form{display:none}body.is-done .done{display:block}
 <h2>A SNEAK PEEK</h2>
 <p class="what2">Your own content plan.<br>Then one short lesson and one small task a day, for 60 days.</p>
 <div class="pk"><b>The Digital Plan</b><p>Your own 2-month content plan, built for you from your answers.</p>
+<div class="stage" id="stage" role="img" aria-label="60 days of posts fill a phone grid, then 2 months of a calendar"><div class="phone" id="sp"><div class="scr"><div class="bar">@you <i>Planned</i></div><div class="ct"><b id="bn">0</b>days planned</div><div class="pg" id="bg"></div></div></div><div class="cal" id="cal"><h3><span id="cm">Month 1</span><i id="cc">0 days</i></h3><div class="days" id="cd"></div></div><div class="fin" id="fin">2 months.<span>Done.</span></div><span class="tap">TAP TO REPLAY ↻</span></div>
 <img src="/plan/inside.jpg" alt="The Digital Plan, month view" width="720" height="565" loading="lazy">
 <div class="chips"><span>The Hook Library</span><span>The Trial Reels Library</span><span>The Caption + CTA Kit</span></div></div>
 <div class="pk"><b>The 60-Day Digital Challenge</b><p>60 short lessons in 6 phases, plus 2 labs. Each day has a short video, a real example and one task.</p>
@@ -207,6 +237,24 @@ for(var d=1;d<=20;d++)t.push(setTimeout(step,400+d*420,d))}
 $('replay').onclick=run;
 setFlaps(fDay,'01');setFlaps(fNum,' 50,000');
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();run()}},{threshold:.45});io.observe($('proof'))}else run();
+})();
+</script>
+<script>
+/* Sneak peek stage: 60 days fill a phone grid, then 2 calendar months. Tap to replay. */
+(function(){
+var $=function(i){return document.getElementById(i)},st=$('stage'),ph=$('sp'),g=$('bg'),n=$('bn'),cal=$('cal'),d=$('cd'),fin=$('fin'),tm=[],i;
+var cols=['#0E2F24','#C9B59C','#5E6B5E','#EDE6DC','#8a7350','#163f31','#b59d80','#2f4a3f'];
+function T(f,ms){tm.push(setTimeout(f,ms))}
+function month(name,base,delay){T(function(){cal.classList.remove('turn');cal.classList.add('show');$('cm').textContent=name;$('cc').textContent=base+' days';d.innerHTML='';
+for(var k=1;k<=30;k++){var x=document.createElement('div');x.innerHTML=(base+k)+'<em style="background:'+cols[k%4]+'"></em>';d.appendChild(x)}
+[].forEach.call(d.children,function(x,k){T(function(){x.classList.add('on');$('cc').textContent=(base+k+1)+' days'},80+k*42)})},delay)}
+function run(){tm.forEach(clearTimeout);tm=[];st.classList.remove('c');ph.classList.remove('out');cal.className='cal';fin.classList.remove('on');n.textContent='0';g.innerHTML='';
+for(i=0;i<24;i++){var s=document.createElement('span');s.style.background=cols[i%cols.length];g.appendChild(s)}
+[].forEach.call(g.children,function(s,k){T(function(){s.classList.add('in');n.textContent=Math.round((k+1)/24*60)},300+k*85)});
+T(function(){ph.classList.add('out');st.classList.add('c')},3000);
+month('Month 1',0,3500);T(function(){cal.classList.add('turn')},5300);month('Month 2',30,5950);T(function(){cal.classList.add('turn')},7750);T(function(){fin.classList.add('on')},8450)}
+st.onclick=run;
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();run()}},{threshold:.5});io.observe(st)}else run();
 })();
 </script>
 </body>
