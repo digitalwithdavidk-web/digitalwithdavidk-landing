@@ -178,7 +178,7 @@ a{color:inherit}
 <script>
 (function(){
 const API='https://digital-plan.digitalwithdavidk.workers.dev';
-const sid=new URLSearchParams(location.search).get('session_id')||'';
+const sid=(new URLSearchParams(location.search).get('session_id')||new URLSearchParams(location.search).get('payment_intent')||'');
 const K='digitalplan.'+sid.slice(-16);
 const hex=v=>/^#[0-9a-fA-F]{6}$/.test(v||'')?v:null;
 const lum=h=>{const n=parseInt(h.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
