@@ -343,6 +343,28 @@ footer .tg{display:inline-flex;align-items:center;gap:8px;border-color:rgba(226,
 @media (max-width:899px){.nav .logo span{display:none}}
 @media (min-width:900px){.icb{width:56px;height:56px}.ic{width:26px;height:26px}.trust{font-size:11px}.who .for{flex-direction:column;gap:18px}.unlock li{flex-direction:column;align-items:flex-start;gap:16px}}
 @media (min-width:900px){.unlock li,.who .for{align-items:center;justify-content:flex-start;text-align:center;gap:14px;padding:32px 28px}.unlock li .n{margin-bottom:4px}}
+
+/* ===== SUSHI BELT REVIEWS (Dec 20) ===== */
+.belt{position:relative;margin:26px -26px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.belt .ticker{margin:0;padding:26px 0 30px;-webkit-mask-image:none;mask-image:none;
+  background:repeating-linear-gradient(90deg,rgba(226,201,143,.07) 0 1px,transparent 1px 46px),linear-gradient(180deg,#070908 0%,#111714 45%,#0d1210 100%);
+  box-shadow:inset 0 10px 18px rgba(0,0,0,.55),inset 0 -10px 18px rgba(0,0,0,.55);animation:slats 1.333s linear infinite}
+@keyframes slats{to{background-position:-46px 0,0 0}}
+.belt .rail{height:9px;background:repeating-linear-gradient(90deg,rgba(226,201,143,.6) 0 2px,rgba(226,201,143,.1) 2px 12px),#0a0c0b;border-top:1px solid rgba(226,201,143,.35);border-bottom:1px solid rgba(226,201,143,.18);animation:rail .348s linear infinite}
+@keyframes rail{to{background-position:-12px 0,0 0}}
+.belt .win{position:relative;box-shadow:0 18px 26px -10px rgba(0,0,0,.75),0 0 0 1px rgba(226,201,143,.08);background:linear-gradient(180deg,#18201c,#131a17)}
+.belt .win:after{content:"";position:absolute;left:18%;right:18%;bottom:-13px;height:10px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
+.belt .win small{display:block;margin-top:6px;letter-spacing:1.6px;text-transform:uppercase;font-size:10.5px}
+.belt .win small:before{content:"";display:inline-block;width:14px;height:1px;background:currentColor;vertical-align:middle;margin-right:8px;opacity:.7}
+.belt:hover .ticker,.belt:hover .rail{animation-play-state:paused}
+.belt:hover .track{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.belt .ticker,.belt .rail{animation:none}}
+@media (min-width:900px){.belt{margin:34px calc(-1 * var(--gut)) 0}.belt .ticker{padding:34px 0 38px}}
+
+.belt .ticker{overflow:hidden!important;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.belt .ticker.drag{cursor:grabbing}
+.belt .ticker .track{animation:none!important;will-change:transform}
+.belt .win{pointer-events:none}
 </style>
 </head>
 <body>
@@ -445,7 +467,7 @@ footer .tg{display:inline-flex;align-items:center;gap:8px;border-color:rgba(226,
 <section class="wins reveal">
   <div class="eyebrow">Here's what readers are saying</div>
   <h2 class="serif">Don't just take<span class="em">my word for it.</span></h2>
-  <div class="ticker"><div class="track"><div class="win"><div class="stars">★★★★★</div><q>Honestly, I would say I underpaid. You could actually raise your price.</q><small>Michael</small></div><div class="win"><div class="stars">★★★★★</div><q>I saved more than what I paid with my Europe trip.</q><small>Michael</small></div><div class="win"><div class="stars">★★★★★</div><q>All the knowledge, how I booked the flights, the cards I need. All there. I'm very confident now.</q><small>Florian</small></div><div class="win"><div class="stars">★★★★★</div><q>You genuinely care. The effort you put into your craft? You put 100%.</q><small>AB</small></div><div class="win"><div class="stars">★★★★★</div><q>You listen to your buyers, and you explain everything really well.</q><small>Kenny</small></div><div class="win"><div class="stars">★★★★★</div><q>His guidance is actually really helping me.</q><small>AJ</small></div><div class="win"><div class="stars">★★★★★</div><q>Appreciate you listening to buyers' feedback!</q><small>Vinh</small></div><div class="win"><div class="stars">★★★★★</div><q>Honestly, I would say I underpaid. You could actually raise your price.</q><small>Michael</small></div><div class="win"><div class="stars">★★★★★</div><q>I saved more than what I paid with my Europe trip.</q><small>Michael</small></div><div class="win"><div class="stars">★★★★★</div><q>All the knowledge, how I booked the flights, the cards I need. All there. I'm very confident now.</q><small>Florian</small></div><div class="win"><div class="stars">★★★★★</div><q>You genuinely care. The effort you put into your craft? You put 100%.</q><small>AB</small></div><div class="win"><div class="stars">★★★★★</div><q>You listen to your buyers, and you explain everything really well.</q><small>Kenny</small></div><div class="win"><div class="stars">★★★★★</div><q>His guidance is actually really helping me.</q><small>AJ</small></div><div class="win"><div class="stars">★★★★★</div><q>Appreciate you listening to buyers' feedback!</q><small>Vinh</small></div></div></div>
+  <div class="belt"><div class="rail"></div><div class="ticker"><div class="track"><div class="win"><div class="stars">★★★★★</div><q>Honestly, I would say I underpaid. You could actually raise your price.</q><small>Michael</small></div><div class="win"><div class="stars">★★★★★</div><q>I saved more than what I paid with my Europe trip.</q><small>Michael</small></div><div class="win"><div class="stars">★★★★★</div><q>All the knowledge, how I booked the flights, the cards I need. All there. I'm very confident now.</q><small>Florian</small></div><div class="win"><div class="stars">★★★★★</div><q>You genuinely care. The effort you put into your craft? You put 100%.</q><small>AB</small></div><div class="win"><div class="stars">★★★★★</div><q>You listen to your buyers, and you explain everything really well.</q><small>Kenny</small></div><div class="win"><div class="stars">★★★★★</div><q>His guidance is actually really helping me.</q><small>AJ</small></div><div class="win"><div class="stars">★★★★★</div><q>Appreciate you listening to buyers' feedback!</q><small>Vinh</small></div><div class="win"><div class="stars">★★★★★</div><q>Honestly, I would say I underpaid. You could actually raise your price.</q><small>Michael</small></div><div class="win"><div class="stars">★★★★★</div><q>I saved more than what I paid with my Europe trip.</q><small>Michael</small></div><div class="win"><div class="stars">★★★★★</div><q>All the knowledge, how I booked the flights, the cards I need. All there. I'm very confident now.</q><small>Florian</small></div><div class="win"><div class="stars">★★★★★</div><q>You genuinely care. The effort you put into your craft? You put 100%.</q><small>AB</small></div><div class="win"><div class="stars">★★★★★</div><q>You listen to your buyers, and you explain everything really well.</q><small>Kenny</small></div><div class="win"><div class="stars">★★★★★</div><q>His guidance is actually really helping me.</q><small>AJ</small></div><div class="win"><div class="stars">★★★★★</div><q>Appreciate you listening to buyers' feedback!</q><small>Vinh</small></div></div></div><div class="rail"></div></div>
   <div class="results"><div><b class="serif">48K</b>points for business class, Frankfurt to New York<small>Florian</small></div><div><b class="serif">90K</b>points for Qatar Airways business class<small>AB</small></div><div><b class="serif">W</b>hotel suite upgrade<small>Trevor</small></div></div>
   <a class="bp buy" href="https://buy.stripe.com/6oU28rfAX5kv37W91e04809"><div class="main"><b>I want the cheat codes</b><small>GATE 19 · BOARDING NOW</small></div><div class="stub">→</div></a>
   <div class="meta"><span>US$19 special</span><span>Instant download</span><span>60-day money-back guarantee</span></div>
@@ -519,6 +541,25 @@ const st=document.getElementById('sticky');
 addEventListener('scroll',()=>{const co=document.getElementById('checkout').getBoundingClientRect();st.classList.toggle('on',scrollY>620&&(co.top>innerHeight||co.bottom<0))},{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+<script>
+/* Sushi belt: auto-glide left, grab and drag on desktop or swipe on phone */
+(function(){const t=document.querySelector('.belt .ticker'),tr=t&&t.querySelector('.track');if(!t||!tr)return;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,speed=still?0:38;
+let x=0,last=0,down=false,sx=0,sp=0,v=0,hover=false,lx=0,lt=0;
+const half=()=>(tr.scrollWidth+12)/2;
+const wrap=()=>{const w=half();if(x<=-w)x+=w;if(x>0)x-=w};
+function f(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+ if(!down){if(Math.abs(v)>5){x+=v*dt;v*=Math.pow(.05,dt)}else{v=0;if(!hover)x-=speed*dt}}
+ wrap();tr.style.transform='translate3d('+x+'px,0,0)';requestAnimationFrame(f)}
+requestAnimationFrame(f);
+t.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
+t.addEventListener('pointerleave',()=>{hover=false});
+t.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sp=x;lx=e.clientX;lt=performance.now();v=0;t.classList.add('drag');t.setPointerCapture(e.pointerId)});
+t.addEventListener('pointermove',e=>{if(!down)return;x=sp+(e.clientX-sx);const n=performance.now(),d=n-lt;if(d>0){v=(e.clientX-lx)/d*1000;lx=e.clientX;lt=n}});
+const up=()=>{if(!down)return;down=false;t.classList.remove('drag');v=Math.max(-1600,Math.min(1600,v))};
+t.addEventListener('pointerup',up);t.addEventListener('pointercancel',up);})();
 </script>
 </body>
 </html>
