@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Digital Plan</title>
+<style>
+:root{--em:#0E2F24;--be:#C9B59C;--st:#EDE6DC;--sa:#5E6B5E;--bg:#F7F4EF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{overflow-x:hidden;max-width:100%}img,video{max-width:100%}body{margin:0;font-family:Montserrat,"Avenir Next",Helvetica,sans-serif;background:var(--bg);color:#111}
+a{color:inherit}.serif{font-family:Didot,"Bodoni 72",Georgia,serif;font-weight:400}
+.nav{position:sticky;top:0;z-index:9;background:rgba(14,47,36,.96);color:var(--st);display:flex;justify-content:space-between;align-items:center;padding:12px 20px;font-weight:700;font-size:14px}
+.nav a.cta{background:var(--be);color:var(--em);text-decoration:none;border-radius:999px;padding:8px 16px}
+.hero{background:radial-gradient(120% 80% at 30% 0%,#15412f,#0b241b 60%,#081a14);color:var(--st);padding:46px 20px 56px}
+.in{max-width:1040px;margin:0 auto}
+.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.k{letter-spacing:5px;font-weight:700;color:var(--be);font-size:12px}
+h1{font-size:56px;line-height:1.02;margin:12px 0 18px}h1 i{font-family:"Bodoni 72",Georgia,serif;color:var(--be)}
+.proof{display:inline-block;background:var(--st);color:var(--em);border-radius:16px;padding:12px 20px;font-weight:800;font-size:28px;line-height:1.1}
+.proofs{display:flex;gap:10px;flex-wrap:wrap}.proof.p2{background:transparent;color:var(--st);border:1.5px solid var(--be)}.proof.p2 span{color:var(--be)}
+.proof span{display:block;font-size:15px;font-weight:700;margin-top:4px}
+.lead{font-size:17px;line-height:1.55;color:#d9d2c6;max-width:460px;margin:20px 0}
+.btn{display:inline-block;background:var(--be);color:var(--em);border:0;border-radius:999px;padding:15px 26px;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none}
+.phone{justify-self:center;width:300px;border-radius:40px;border:10px solid #111;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55);background:#000}
+.phone video{width:100%;display:block}
+section{padding:56px 20px}h2{font-size:38px;color:var(--em);margin:0 0 10px}.sub{color:var(--sa);font-size:16px;margin:0 0 26px;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:#fff;border:1px solid #E5DED3;border-radius:18px;padding:20px}.stat b{display:block;font-size:30px;color:var(--em)}.stat span{font-size:13px;color:var(--sa)}
+.shot{width:100%;border-radius:18px;border:6px solid #fff;box-shadow:0 20px 50px rgba(0,0,0,.15);display:block}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.f{background:#fff;border:1px solid #E5DED3;border-radius:18px;padding:20px}.f b{color:var(--em);display:block;margin-bottom:6px;font-size:16px}.f p{margin:0;font-size:14px;line-height:1.5;color:#333}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.st{background:var(--em);color:var(--st);border-radius:18px;padding:20px}.st:before{counter-increment:s;content:counter(s);display:block;font-family:Didot,Georgia,serif;font-size:40px;color:var(--be)}.st p{margin:6px 0 0;font-size:14px;line-height:1.5}
+.bundle{max-width:560px;margin:0 auto}
+.item{background:#fff;border:1.5px solid #E5DED3;border-radius:16px;padding:16px;margin:10px 0;display:flex;gap:14px;align-items:flex-start;cursor:pointer}
+.item.on{border-color:var(--em);background:#F1F6F2}
+.item input{width:22px;height:22px;accent-color:var(--em);flex:none;margin-top:2px}
+.item b{display:block;color:var(--em);font-size:16px}.item p{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:#333}
+.price{margin-left:auto;font-weight:800;color:var(--em);white-space:nowrap}s{color:#999;font-weight:700}
+.free{display:inline-block;background:var(--be);color:var(--em);border-radius:999px;padding:2px 9px;font-size:11px;letter-spacing:1px;margin-left:4px;vertical-align:2px}
+.tot{background:var(--em);color:var(--st);border-radius:18px;padding:16px 18px;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tot b{font-size:28px}.tot small{display:block;font-size:12px;color:var(--be)}
+#msg{display:none;background:#fff;border:1.5px solid var(--em);border-radius:16px;padding:16px;margin-top:12px;font-size:15px;line-height:1.5}
+.faq details{background:#fff;border:1px solid #E5DED3;border-radius:14px;padding:16px 18px;margin:10px 0}.faq summary{font-weight:700;color:var(--em);cursor:pointer}.faq p{font-size:14px;line-height:1.55;margin:10px 0 0}
+.end{background:radial-gradient(120% 80% at 30% 0%,#15412f,#0b241b 60%,#081a14);color:var(--st);text-align:center}
+.end h2{color:var(--st)}
+.rg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.rc{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:9/16;background:#111;text-decoration:none}.rc img{width:100%;height:100%;object-fit:cover;display:block}.rc span{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:5px 10px}
+.code{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 22px}.code .f b{font-size:15px}
+.follow{display:block;margin:0;line-height:0}.follow img{width:100%;display:block}
+@media(max-width:760px){.rg{grid-template-columns:1fr 1fr}.code{grid-template-columns:1fr}}
+.rg{grid-template-columns:repeat(3,1fr)!important;gap:16px!important}.rcard{display:block;background:#fff;border:1px solid #E5DED3;border-radius:16px;overflow:hidden;text-decoration:none;color:#111}.rcard .rc{border-radius:0}.rs{padding:12px 14px}.rs b{display:block;color:var(--em);font-size:14px;line-height:1.3;margin-bottom:8px}.sg{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-weight:800;font-size:14px;color:var(--em)}.sg i{display:block;font-style:normal;font-weight:600;font-size:11px;color:var(--sa)}.fo{margin-top:10px;background:var(--em);color:var(--st);border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;display:inline-block}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:stretch}.fl{background:#fff;border:1px solid #E5DED3;border-radius:16px;padding:16px;position:relative}.fl.win{background:var(--em);color:var(--st);border-color:var(--em)}.fl.win b{color:var(--be)}.fl b{display:block;color:var(--em);font-size:15px;margin-bottom:6px}.fl p{margin:0;font-size:13.5px;line-height:1.45}.fl small{display:block;font-weight:800;letter-spacing:2px;font-size:11px;color:var(--sa);margin-bottom:6px}.fl.win small{color:var(--be)}
+.fl:not(:last-child):after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--be);font-size:18px;z-index:2}
+.hk{display:flex;flex-direction:column;gap:5px;margin-top:8px}.hk span{font-size:12px;background:var(--st);border-radius:8px;padding:4px 8px}.hk span.w{background:var(--be);color:var(--em);font-weight:800}
+@media(max-width:760px){.rg{grid-template-columns:1fr 1fr!important}.flow{grid-template-columns:1fr}.fl:not(:last-child):after{content:"↓";right:50%;top:auto;bottom:-16px;transform:none}}
+footer{padding:24px 20px;text-align:center;font-size:12px;color:var(--sa)}
+@media(max-width:760px){.stat b{font-size:21px;white-space:nowrap}.stat{padding:16px 12px}.hg{grid-template-columns:1fr}h1{font-size:42px}.stats{grid-template-columns:1fr 1fr}.feat,.steps{grid-template-columns:1fr}.phone{width:260px}h2{font-size:30px}}
+
+@font-face{font-family:M;src:url(/larpmas-gift-guide/Montserrat.ttf);font-weight:100 900}
+.ch{--em:#0E2F24;--be:#C9B59C;--st:#EDE6DC;--ease:cubic-bezier(.2,.8,.2,1);background:radial-gradient(120% 80% at 50% 20%,#174a37,#0d2a20 55%,#07150f);color:var(--st);font-family:M,Helvetica,sans-serif;display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 20px 46px}
+.chlogo{width:92px;margin-bottom:18px}
+.ch .t1{font:300 13px M;letter-spacing:10px;color:#cfc8bb;margin-bottom:4px}
+.ch .h1a{font:200 30px M;letter-spacing:7px;line-height:1.2}
+.ch .csub{font:400 11px M;letter-spacing:6px;color:#cfc8bb;margin-top:10px}
+.pad{position:relative;width:280px;height:340px;margin-top:34px;perspective:1600px;cursor:pointer;touch-action:pan-y}
+.pad .bind{position:absolute;top:-14px;left:22px;right:22px;height:28px;z-index:30;display:flex;justify-content:space-between;pointer-events:none}
+.pad .bind i{width:9px;height:28px;border-radius:5px;background:linear-gradient(90deg,#8a8a8a,#f0f0ee 45%,#7a7a7a);box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.pad:before{content:'';position:absolute;inset:6px 4px -8px 4px;border-radius:14px;background:#d9cfc0;box-shadow:0 4px 0 #bfb3a2,0 8px 0 #a99d8c}
+.pg{position:absolute;inset:0;border-radius:14px;background:linear-gradient(160deg,#1c4a3a,#0f3326);border:1px solid rgba(237,230,220,.14);box-shadow:0 18px 40px rgba(0,0,0,.45);transform-origin:50% 0;transition:transform .42s cubic-bezier(.4,.1,.3,1),opacity .15s .3s;backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px 20px}
+.pg.gone{transform:rotateX(170deg);opacity:0;pointer-events:none}
+.pg:after{content:'';position:absolute;right:0;bottom:0;width:46px;height:46px;border-radius:0 0 14px 0;background:linear-gradient(135deg,transparent 50%,rgba(237,230,220,.22) 50%)}
+.pg .cd{position:absolute;top:0;left:0;right:0;height:62px;padding-top:28px;background:var(--be);color:var(--em);font:700 14px M;letter-spacing:6px}
+.pg .cd:before{content:'';position:absolute;top:8px;left:22px;right:22px;height:8px;background:radial-gradient(circle,#0d2a20 3.5px,transparent 4px) 0 0/calc((100% - 9px)/6) 8px repeat-x}
+.pg .cn{font:200 76px M;letter-spacing:-1px;margin:6px 0 4px}
+.pg .cf{font:500 11px M;letter-spacing:4px;color:#cfc8bb}
+.pg .ct{font:400 14px M;line-height:1.5;margin-top:20px}
+.pg.last{background:linear-gradient(160deg,#EDE6DC,#d9cfc0);color:var(--em)}.pg.last .cf{color:var(--em)}
+.tap{position:absolute;left:0;right:46px;bottom:20px;text-align:center;font:600 10px M;letter-spacing:4px;color:var(--be);animation:nudge 1.4s ease-in-out infinite;z-index:31;pointer-events:none}
+@keyframes nudge{0%,100%{opacity:.55;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.cdots{display:flex;gap:6px;margin-top:22px}.cdots i{width:7px;height:7px;border-radius:50%;background:rgba(237,230,220,.25);transition:.3s}.cdots i.on{background:var(--be);transform:scale(1.3)}
+.cbtn{display:inline-block;margin-top:26px;background:var(--st);color:var(--em);font:700 15px M;text-decoration:none;padding:16px 28px;border-radius:40px;opacity:0;transform:translateY(10px);transition:.5s var(--ease);pointer-events:none}
+.cbtn.show{opacity:1;transform:none;pointer-events:auto}
+.cprice{font:400 12px M;color:#cfc8bb;margin-top:10px;opacity:0;transition:.5s}.cprice.show{opacity:1}.cprice s{opacity:.6;margin-right:6px;color:inherit;font-weight:400}
+/* bundle pop-up */
+.sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.3s;z-index:50}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;background:#F5F1EA;color:#111;border-radius:22px 22px 0 0;padding:14px 18px 22px;transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);max-width:520px;margin:0 auto;text-align:left;font-family:M,Helvetica,sans-serif;max-height:92vh;overflow:auto}
+.open .sheetbg{opacity:1;pointer-events:auto}.open .sheet{transform:none}
+.grab{width:40px;height:4px;border-radius:4px;background:#cfc6b8;margin:0 auto 14px}
+.sheet h3{font:400 24px Didot,Georgia,serif;margin:0 0 12px;color:#111}
+.it{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e6dfd3;border-radius:14px;padding:12px 14px;margin-bottom:8px;opacity:0;transform:translateY(8px);transition:.35s cubic-bezier(.2,.8,.2,1)}
+.open .it{opacity:1;transform:none}
+.it .ck{flex:0 0 22px;height:22px;border-radius:6px;background:#0E2F24;color:#fff;font:700 13px M;display:flex;align-items:center;justify-content:center;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.open .it .ck{transform:scale(1)}
+.it b{display:block;font:700 14px M;color:#111}.it span{font:400 12px M;color:#555;line-height:1.4}
+.it .pr{margin-left:auto;text-align:right;font:700 12px M;color:#0E2F24;white-space:nowrap}.it .pr s{display:block;font-weight:400;color:#999}
+.stot{display:flex;align-items:center;justify-content:space-between;background:#0E2F24;color:#fff;border-radius:16px;padding:14px 16px;margin-top:6px}
+.stot small{display:block;font:400 11px M;opacity:.7}.stot strong{font:700 24px M}.stot s{font:400 13px M;opacity:.6;margin-right:6px;color:#fff}
+.stot a{background:#C9B59C;color:#0E2F24;font:700 14px M;text-decoration:none;padding:14px 18px;border-radius:30px}
+.fine{font:400 10px M;color:#888;margin-top:10px;text-align:center}
+@media (prefers-reduced-motion:reduce){.pg,.sheet,.it,.cbtn,.tap{transition:none!important;animation:none!important}}
+</style></head><body>
+<div class="nav"><span>@digitalwithdavidk</span><a class="cta" href="#buy">Get the plan</a></div>
+
+<div class="ch"><svg class="chlogo" viewBox="26 14 238 125"><defs><linearGradient id="sv3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f2"/><stop offset=".5" stop-color="#a9a9a6"/><stop offset="1" stop-color="#e2e2df"/></linearGradient><mask id="ch3" maskUnits="userSpaceOnUse" x="26" y="14" width="238" height="125"><rect x="26" y="14" width="238" height="125" fill="#fff"/><g stroke="#000" stroke-width="1.7" fill="none"><line x1="58.4" y1="46" x2="58.4" y2="107"/><line x1="85" y1="46" x2="85" y2="107"/><line x1="30" y1="66" x2="58.4" y2="66"/><line x1="85" y1="66" x2="115" y2="66"/><line x1="30" y1="84.6" x2="115" y2="84.6"/></g></mask></defs><g fill="url(#sv3)"><path d="M34.5 18.2H126C141.5 18.2 152 30 152 46V106C152 121.5 140.5 133.6 121 133.6H34Q30 133.6 30 129.6V113Q30 109.2 33.8 109.2H104.5C115.5 109.2 122.2 101 122.2 90V60C122.2 51 116.5 44 107 44H34Q30.5 44 30.5 40.5V22Q30.5 18.2 34.5 18.2Z"/><path mask="url(#ch3)" d="M35.5 46.6H104.5C111 46.6 114.6 52.5 114.6 60V93C114.6 101 110.5 106.6 103.5 106.6H35.5Q30.5 106.6 30.5 101.6V51.6Q30.5 46.6 35.5 46.6Z"/><path d="M157 19H179.5Q182.5 19 182.5 22V59L224 20.8H259.2L203.8 76.5L258.2 134.2H219.8L183.8 97.2V131Q183.8 134.5 180.3 134.5H157.5Q154 134.5 154 131V22.5Q154 19 157 19Z"/></g></svg><div class="t1">THE</div><div class="h1a">DIGITAL PLAN</div><div class="csub">WITH DAVID K.</div>
+<div class="pad" id="pad" role="button" aria-label="Flip the calendar"><div class="bind"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tap" id="tap">TAP TO SEE DAY 20 →</div></div>
+<div class="cdots" id="dots"></div>
+<a class="cbtn open-sheet" id="btnA" href="https://buy.stripe.com/eVqbJ14WjaEPgYM0uI0480h">Claim yours for US$37</a><div class="cprice" id="prA"><s>US$118</s>everything included</div></div>
+
+<section><div class="in">
+ <h2 class="serif">The numbers</h2><p class="sub">From my own Instagram. Same plan you get here.</p>
+ <div class="stats">
+  <div class="stat"><b>50K → 410K</b><span>in 20 days</span></div>
+  <div class="stat"><b>+177,888</b><span>followers in 14 days</span></div>
+  <div class="stat"><b>100K → 192K</b><span>in the next 3 days</span></div>
+  <div class="stat"><b>65,839</b><span>follows from one reel</span></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="in">
+ <h2 class="serif">What's inside</h2><p class="sub">One page. Works on your phone and laptop. Open it, plan, film, post.</p>
+ <img class="shot" src="inside.jpg" alt="The Digital Plan month view">
+ <div class="feat">
+  <div class="f"><b>Month view + week list</b><p>See every reel and carousel for the month. Switch to a week list on your phone.</p></div>
+  <div class="f"><b>Drag to reschedule</b><p>Move a post to a new day. "Put it back" undoes it.</p></div>
+  <div class="f"><b>Shot lists</b><p>Tick each shot as you film. Mark filmed, then posted. Done posts turn green.</p></div>
+  <div class="f"><b>Approve or change</b><p>Approve a post, or write what to change. Your note stays on the post.</p></div>
+  <div class="f"><b>Content mix tracker</b><p>Keeps 4 in 5 posts growing your page and 1 in 5 selling.</p></div>
+  <div class="f"><b>Next step, always</b><p>The top bar tells you the next thing to film. No guessing.</p></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="in">
+ <h2 class="serif">My top reels</h2><p class="sub">Real views, likes, shares, saves and follows from my Instagram. All made with this plan.</p>
+ <div class="rg"><a class="rcard" href="https://www.instagram.com/reel/DgIIikjFSUI/" target="_blank" rel="noopener"><div class="rc"><img src="r1.jpg" alt="How to make your travel Instagram look expensive"><span>▶ 4.5M</span></div><div class="rs"><b>How to make your travel Instagram look expensive</b><div class="sg"><div><i>Views</i>4,462,348</div><div><i>Likes</i>157.8K</div><div><i>Shares</i>79.1K</div><div><i>Saves</i>158.5K</div></div><div class="fo">+65,839 follows</div></div></a><a class="rcard" href="https://www.instagram.com/reel/DeBCaq_xddU/" target="_blank" rel="noopener"><div class="rc"><img src="r9.jpg" alt="10/10 male trip, Japan edition"><span>▶ 2.1M</span></div><div class="rs"><b>10/10 male trip, Japan edition</b><div class="sg"><div><i>Views</i>2,117,536</div><div><i>Likes</i>137.2K</div><div><i>Shares</i>115.7K</div><div><i>Saves</i>86.7K</div></div><div class="fo">+13,304 follows</div></div></a><a class="rcard" href="https://www.instagram.com/reel/DfgPJLpRrkM/" target="_blank" rel="noopener"><div class="rc"><img src="r3.jpg" alt="10/10 week of Chinamaxxing"><span>▶ 1.1M</span></div><div class="rs"><b>10/10 week of Chinamaxxing</b><div class="sg"><div><i>Views</i>1,075,100</div><div><i>Likes</i>74.2K</div><div><i>Shares</i>36.8K</div><div><i>Saves</i>35.6K</div></div><div class="fo">+13,769 follows</div></div></a><a class="rcard" href="https://www.instagram.com/reel/DeaxkvSRdmZ/" target="_blank" rel="noopener"><div class="rc"><img src="r12.jpg" alt="5 S-tier men"><span>▶ 947.8K</span></div><div class="rs"><b>5 S-tier men</b><div class="sg"><div><i>Views</i>947,844</div><div><i>Likes</i>77.6K</div><div><i>Shares</i>20.7K</div><div><i>Saves</i>47K</div></div><div class="fo">+10,057 follows</div></div></a></div>
+ <p class="sub" style="margin-top:16px">Built for Claude: paste one prompt, add your niche, get your own 2-month plan. Step by step guide in the booklet.</p>
+</div></section>
+
+<section id="buy" style="padding-top:0"><div class="bundle">
+ <h2 class="serif" style="text-align:center">Everything for US$37</h2><p class="sub" style="text-align:center">The plan plus all 3 guides. One price, all of it.</p>
+ <label class="item on"><input type="checkbox" checked disabled><div><b>The Digital Plan</b><p>My planning page plus the Claude prompt that builds your own 2-month plan for any niche.</p></div><span class="price">US$37</span></label>
+ <label class="item on"><input type="checkbox" checked disabled><div><b>+ The Trial Reels Library <span class="free">INCLUDED</span></b><p>How to master trial reels for the end of 2026. What I actually did: testing 5 hooks per video with trial reels and pushing the winners to my main feed.</p></div><span class="price"><s>US$27</s></span></label>
+ <label class="item on"><input type="checkbox" checked disabled><div><b>+ The Hook Library <span class="free">INCLUDED</span></b><p>The real titles behind my biggest reels (up to 4.4M views), 10 hook styles and 30 fill-in-the-blank hooks.</p></div><span class="price"><s>US$27</s></span></label>
+ <label class="item on"><input type="checkbox" checked disabled><div><b>+ The Caption + CTA Kit <span class="free">INCLUDED</span></b><p>My caption format, 25 send-to-a-friend lines and the calls to action that get DMs.</p></div><span class="price"><s>US$27</s></span></label>
+ <div class="tot"><div><small>Your total</small><b><s style="opacity:.45;font-size:.6em;margin-right:8px">US$118</s>US$37</b></div><a class="btn" href="https://buy.stripe.com/eVqbJ14WjaEPgYM0uI0480h" target="_blank" rel="noopener">Get it all</a></div>
+</div></section>
+
+<section class="faq" style="padding-top:0"><div class="in" style="max-width:720px">
+ <h2 class="serif">Questions</h2>
+ <details><summary>What do I actually get?</summary><p>Everything, for US$37: my planning page, the Claude prompt that builds your own plan for any niche, the Trial Reels Library, the Hook Library and the Caption + CTA Kit (PDFs).</p></details>
+ <details><summary>Do I need any apps or accounts?</summary><p>Just a Claude account at claude.ai to run the prompt. My planning page opens in Chrome or Safari.</p></details>
+ <details><summary>Does it work for my niche?</summary><p>Yes. The prompt builds the plan around your niche: travel, fitness, beauty, business, food, anything.</p></details>
+ <details><summary>Will I get the same results?</summary><p>Results depend on your niche, your content and how consistent you are. This is the system I used, not a promise of numbers.</p></details>
+ <details><summary>Questions before you buy?</summary><p>Email team@digitalwithdavidk.com or DM me on Instagram.</p></details>
+</div></section>
+
+<section class="end"><div class="in">
+ <h2 class="serif">Stop guessing what to post</h2><p class="sub" style="color:#d9d2c6">Plan the month. Film the list. Post the winners.</p>
+ <a class="btn" href="#buy">Claim yours for US$37</a>
+</div></section>
+<a class="follow" href="https://www.instagram.com/digitalwithdavidk/" target="_blank" rel="noopener"><img src="follow.jpg" alt="Follow David K"></a>
+<footer>© Digital with David K · Futureline Estate Ltd. · Digital product, delivered by link.</footer>
+<div class="sheetbg" id="sbg"></div><div class="sheet" role="dialog" aria-label="Your bundle"><div class="grab"></div><h3>Your bundle</h3><div class="it" style="transition-delay:120ms"><div class="ck" style="transition-delay:250ms">✓</div><div><b>The Digital Plan</b><span>My planning page plus the Claude prompt booklet.</span></div><div class="pr">US$37</div></div><div class="it" style="transition-delay:210ms"><div class="ck" style="transition-delay:340ms">✓</div><div><b>The Hook Library</b><span>The real titles behind my biggest reels, 10 hook styles and 30 fill-in-the-blank hooks.</span></div><div class="pr"><s>US$27</s>INCLUDED</div></div><div class="it" style="transition-delay:300ms"><div class="ck" style="transition-delay:430ms">✓</div><div><b>The Trial Reels Library</b><span>How I test 5 hooks per video with trial reels and push the winners to my main feed.</span></div><div class="pr"><s>US$27</s>INCLUDED</div></div><div class="it" style="transition-delay:390ms"><div class="ck" style="transition-delay:520ms">✓</div><div><b>The Caption + CTA Kit</b><span>My caption format, 25 send-to-a-friend lines and the calls to action that get DMs.</span></div><div class="pr"><s>US$27</s>INCLUDED</div></div><div class="stot"><div><small>Your total</small><s>US$118</s><strong>US$37</strong></div><a href="https://buy.stripe.com/eVqbJ14WjaEPgYM0uI0480h">Checkout</a></div><div class="fine">Digital products, delivered by link. Results depend on your niche, content and consistency.</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const PAGES=[["DAY 1","50K","followers","I started posting trial reels first."],["DAY 7","100K","followers","Doubled in one week."],["DAY 10","192K","followers","Same plan. Every single day."],["DAY 20","410K","followers","50K to 410K in 20 days."],["YOUR TURN","","THE PLAN I USED","Every day planned for 2 months.<br>One prompt into Claude.<br>Any niche."]];
+const pad=$('pad');
+PAGES.slice().reverse().forEach((p,i)=>{const d=document.createElement('div');d.className='pg'+(i===0?' last':'');d.innerHTML=`<div class="cd">${p[0]}</div><div class="cn">${p[1]}</div><div class="cf">${p[2].toUpperCase()}</div><div class="ct">${p[3]}</div>`;pad.appendChild(d);});
+PAGES.forEach(()=>$('dots').appendChild(document.createElement('i')));
+const dots=$('dots').children;let ai=0;dots[0].classList.add('on');
+function tear(){const pgs=[...pad.querySelectorAll('.pg:not(.gone)')];if(pgs.length<=1)return;pgs[pgs.length-1].classList.add('gone');ai++;[...dots].forEach((d,i)=>d.classList.toggle('on',i===ai));if(pgs.length===2){$('btnA').classList.add('show');$('prA').classList.add('show');}}
+let playing=false;function play(){if(playing)return;playing=true;$('tap').style.display='none';const n=pad.querySelectorAll('.pg:not(.gone)').length-1;for(let i=0;i<n;i++)setTimeout(tear,150+i*750);}
+pad.onclick=play;pad.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')play();};pad.tabIndex=0;
+// every buy button opens the bundle pop-up; Checkout inside goes to Stripe
+document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(a=>{if(a.closest('.sheet'))return;a.addEventListener('click',e=>{e.preventDefault();document.body.classList.add('open');});});
+$('sbg').onclick=()=>document.body.classList.remove('open');
+if(location.hash==='#bundle')document.body.classList.add('open');
+</script>
+</body></html>
