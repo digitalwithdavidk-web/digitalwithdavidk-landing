@@ -220,8 +220,8 @@ if(location.hash==='#bundle')document.body.classList.add('open');
 const btn=document.querySelector('.stot a');if(!btn)return;const link=btn.href;
 function loadStripe(){return window.Stripe?Promise.resolve():new Promise((ok,no)=>{const t=document.createElement('script');t.src='https://js.stripe.com/v3/';t.onload=ok;t.onerror=no;document.head.appendChild(t)})}
 btn.addEventListener('click',async e=>{e.preventDefault();document.body.classList.add('paying');document.querySelector('.sheet').scrollTop=0;
-try{await loadStripe();const stripe=Stripe(PK);if(ec){ec.destroy();ec=null}$('ec').innerHTML='';
-ec=await stripe.initEmbeddedCheckout({fetchClientSecret:async()=>{const r=await fetch(API+'/api/checkout',{method:'POST'});const j=await r.json();if(!j.ok)throw new Error('no session');return j.clientSecret}});ec.mount('#ec');}
+try{await loadStripe();const stripe=Stripe(PK);if(ec){ec.destroy();ec=null}
+const r=await fetch(API+'/api/checkout',{method:'POST'});const j=await r.json();if(!j.ok||!j.clientSecret)throw new Error('no session');$('ec').innerHTML='';ec=await stripe.initEmbeddedCheckout({fetchClientSecret:async()=>j.clientSecret});ec.mount('#ec');}
 catch(err){location.href=link}});
 $('ecback').onclick=()=>{document.body.classList.remove('paying');if(ec){ec.destroy();ec=null}$('ec').innerHTML='<div class="ld">Loading secure checkout…</div>'};
 $('sbg').addEventListener('click',()=>$('ecback').onclick());})();
