@@ -123,6 +123,12 @@ footer{padding:24px 20px;text-align:center;font-size:12px;color:var(--sa)}
 .perr{font:500 12px M;color:#b3261e;text-align:center;min-height:0;margin-top:8px}
 .palt{display:block;text-align:center;font:500 11px M;color:#888;margin-top:10px}
 .stot{margin-top:10px}.pg.last .cbtn{background:#0E2F24;color:#EDE6DC;margin-top:22px;position:relative;z-index:3;box-shadow:0 8px 20px rgba(14,47,36,.25)}.pg.last .cprice{color:#5E6B5E;position:relative;z-index:3}
+/* rings: each loop drops into its own punched hole */
+.pg .cd:before{display:none!important}
+.pad .bind{top:-16px;left:26px;right:26px;height:34px}
+.pad .bind i{position:relative;width:10px;height:34px;background:none;box-shadow:none;border-radius:0}
+.pad .bind i:after{content:'';position:absolute;left:-3px;top:23px;width:16px;height:9px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#0a2219 55%,#173d30 100%);box-shadow:inset 0 2px 2px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.35)}
+.pad .bind i:before{content:'';position:absolute;left:0;top:0;width:10px;height:28px;z-index:1;border-radius:6px 6px 4px 4px;background:linear-gradient(90deg,#6f7173 0%,#c9cbcd 28%,#ffffff 46%,#b7b9bb 64%,#5d5f61 100%);box-shadow:0 3px 5px rgba(0,0,0,.35),inset 0 -6px 5px -2px rgba(0,0,0,.45)}
 </style></head><body>
 <div class="nav"><span>@digitalwithdavidk</span><a class="cta" href="#buy">Get the plan</a></div>
 
