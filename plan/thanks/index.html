@@ -29,7 +29,7 @@ body{min-height:100vh;background:radial-gradient(120% 80% at 50% 20%,#174a37,#0d
 <section class="tyw">
  <div class="okc"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
  <div class="ty">YOU'RE IN</div>
- <div class="tys">Thank you! Your Digital Plan files are on the way to your email.</div>
+ <div class="tys">Thank you! Your plan and your 3 guides are on your plan page.</div>
  <div class="steps">
   <a class="step" style="animation-delay:.5s" href="https://t.me/+3RcIAGHPyXUxYjUx"><div class="no">1</div><div><b>Join the community</b><span>Free. Daily tips and wins.</span></div><div class="ar">→</div></a>
   <a class="step" style="animation-delay:.7s" href="https://digitalwithdavidk.com/blueprint"><div class="no">2</div><div><b>Tap to shop</b><span>My Travel Hacking Blueprint and more.</span></div><div class="ar">→</div></a>
@@ -43,5 +43,6 @@ body{min-height:100vh;background:radial-gradient(120% 80% at 50% 20%,#174a37,#0d
  </div>
 </section>
 <div class="tyf">Questions? <a href="mailto:team@digitalwithdavidk.com">team@digitalwithdavidk.com</a><br>© Digital with David K · Second Sparc (10286424 Manitoba Ltd.)</div>
-<script>document.getElementById('lw').onclick=()=>document.getElementById('lw').classList.add('open');</script><script src="/assets/dk-checkout.js" defer></script>
+<script>document.getElementById('lw').onclick=()=>document.getElementById('lw').classList.add('open');
+(function(){var q=new URLSearchParams(location.search),s=q.get('session_id')||q.get('payment_intent')||'';if(!/^(cs_(live|test)_[A-Za-z0-9]{10,200}|pi_[A-Za-z0-9]{10,60})$/.test(s))return;var st=document.querySelector('.steps');if(!st)return;var a=document.createElement('a');a.className='step';a.style.animationDelay='.3s';a.href='/plan/app/?session_id='+encodeURIComponent(s);a.innerHTML='<div class="no">1</div><div><b>Open my plan</b><span>Your plan and your 3 guides.</span></div><div class="ar">\u2192</div>';st.insertBefore(a,st.firstChild);st.querySelectorAll('.no').forEach(function(n,i){n.textContent=i+1})})();</script><script src="/assets/dk-checkout.js" defer></script>
 </body></html>
