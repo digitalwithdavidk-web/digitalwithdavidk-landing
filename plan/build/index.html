@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Build your Digital Plan</title>
+<style>
+@font-face{font-family:Montserrat;src:url(/larpmas-gift-guide/Montserrat.ttf);font-weight:100 900}
+:root{--em:#0E2F24;--sage:#5E6B5E;--beige:#C9B59C;--stone:#EDE6DC;--ink:#111}
+*{box-sizing:border-box}
+body{margin:0;background:#F7F4EF;color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif}
+header{background:var(--em);color:#fff;padding:28px 20px 34px;text-align:center}
+header small{color:var(--beige);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+header h1{margin:6px 0 4px;font-size:28px;line-height:1.15}
+header p{margin:0;color:#dfe6df;font-size:14px}
+main{max-width:560px;margin:-18px auto 40px;padding:0 16px}
+.card{background:#fff;border-radius:18px;padding:22px 18px;box-shadow:0 6px 24px rgba(14,47,36,.08)}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
+label i{font-style:normal;font-weight:500;color:var(--sage)}
+input,textarea,select{width:100%;font:inherit;padding:12px;border:1px solid #DDD6CA;border-radius:12px;background:#fff}
+textarea{min-height:70px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shots{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.shots img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+button{width:100%;margin-top:22px;padding:16px;border:0;border-radius:14px;background:var(--em);color:#fff;font:700 17px Montserrat,system-ui,sans-serif;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.note{font-size:13px;color:var(--sage);margin-top:10px;text-align:center}
+.bar{height:12px;background:var(--stone);border-radius:99px;overflow:hidden;margin:18px 0 8px}
+.bar b{display:block;height:100%;width:3%;background:var(--em);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.big{font-size:20px;font-weight:800;margin:0}
+.center{text-align:center}
+a.btn{display:block;text-align:center;margin-top:18px;padding:16px;border-radius:14px;background:var(--em);color:#fff;font-weight:700;text-decoration:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <small>Digital with David K</small>
+  <h1>Build your Digital Plan</h1>
+  <p>Answer a few questions. Your 2 month plan is built for you.</p>
+</header>
+<main>
+  <div class="card" id="load"><p class="center">Checking your order…</p></div>
+
+  <form class="card" id="form" hidden>
+    <label for="niche">What is your niche? <i>(what you post about)</i></label>
+    <input id="niche" required maxlength="200" placeholder="e.g. budget travel, home workouts, skincare">
+    <div class="row">
+      <div><label for="handle">Your @handle</label><input id="handle" maxlength="60" placeholder="@yourname"></div>
+      <div><label for="followers">Followers now</label><input id="followers" maxlength="30" inputmode="numeric" placeholder="e.g. 850"></div>
+    </div>
+    <label for="audience">Who do you want to reach?</label>
+    <input id="audience" maxlength="300" placeholder="e.g. women 25 to 35 who want to travel more">
+    <label for="sell">What do you sell, or want to sell? <i>(optional)</i></label>
+    <input id="sell" maxlength="300" placeholder="e.g. coaching, a guide, nothing yet">
+    <div class="row">
+      <div><label for="days">Days a week you can post</label>
+        <select id="days"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></div>
+      <div><label for="colors">Brand colors <i>(optional)</i></label><input id="colors" maxlength="120" placeholder="e.g. black, gold"></div>
+    </div>
+    <label for="vibe">Your vibe in 3 words</label>
+    <input id="vibe" maxlength="120" placeholder="e.g. calm, funny, luxury">
+    <label for="extra">Anything else? <i>(optional)</i></label>
+    <textarea id="extra" maxlength="600" placeholder="Where you live, trips coming up, what you never want to post"></textarea>
+    <label for="pics">Screenshots of your profile or best posts <i>(optional, up to 4)</i></label>
+    <input id="pics" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+    <div class="shots" id="thumbs"></div>
+    <button id="go" type="submit">Build my plan</button>
+    <p class="note">This uses your one plan for this order. Check your answers first.</p>
+  </form>
+
+  <div class="card center" id="work" hidden>
+    <p class="big">Building your plan…</p>
+    <div class="bar"><b id="fill"></b></div>
+    <p id="count">Studying your answers</p>
+    <p class="note">This takes about 5 to 8 minutes. Keep this tab open.</p>
+  </div>
+
+  <div class="card center" id="msg" hidden></div>
+</main>
+<script>
+(function(){
+const API='https://digital-plan.digitalwithdavidk.workers.dev';
+const sid=new URLSearchParams(location.search).get('session_id')||'';
+const $=id=>document.getElementById(id);
+const appUrl='/plan/app/?session_id='+encodeURIComponent(sid);
+const show=id=>['load','form','work','msg'].forEach(x=>$(x).hidden=x!==id);
+function say(html){$('msg').innerHTML=html;show('msg')}
+const help='Questions? Write to <a href="mailto:team@digitalwithdavidk.com">team@digitalwithdavidk.com</a>.';
+const done=()=>say('<p class="big">Your plan is ready</p><p>Save this page so you can come back to it.</p><a class="btn" href="'+appUrl+'">Open my plan</a><p class="note"><a href="/plan/thanks/">Next: join the free community</a></p>');
+
+async function check(){
+  if(!sid){say('<p>We could not find your order. Open the link from your receipt email.</p><p>'+help+'</p>');return}
+  try{
+    const r=await fetch(API+'/api/order?session_id='+encodeURIComponent(sid));
+    const j=await r.json();
+    if(!j.ok){say('<p>We could not confirm this order.</p><p>'+help+'</p>');return}
+    if(j.status==='done')return done();
+    if(j.status==='running'){show('work');$('count').textContent='Your plan is still being built. Check back in a few minutes.';setTimeout(check,30000);return}
+    if(!j.canRetry){say('<p>Something went wrong building your plan. We will fix it for you.</p><p>'+help+'</p>');return}
+    show('form');
+  }catch(e){say('<p>We could not reach the plan builder. Please refresh in a minute.</p><p>'+help+'</p>')}
+}
+
+let imgs=[];
+$('pics').addEventListener('change',async e=>{
+  imgs=[];$('thumbs').innerHTML='';
+  for(const f of [...e.target.files].slice(0,4)){
+    const url=URL.createObjectURL(f);const im=new Image();im.src=url;await im.decode().catch(()=>{});
+    const s=Math.min(1,1200/Math.max(im.naturalWidth||1,im.naturalHeight||1));
+    const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    imgs.push({media_type:'image/jpeg',data:c.toDataURL('image/jpeg',.82).split(',')[1]});
+    const t=document.createElement('img');t.src=url;t.alt='';$('thumbs').appendChild(t);
+  }
+});
+
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();$('go').disabled=true;
+  const about={};['niche','handle','audience','sell','followers','days','colors','vibe','extra'].forEach(k=>about[k]=$(k).value.trim());
+  show('work');
+  try{
+    const r=await fetch(API+'/api/build',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({session_id:sid,about,images:imgs})});
+    if(r.status===409){const j=await r.json();if(j.reason==='used')return done();return check()}
+    if(!r.ok||!r.body)throw new Error('start');
+    const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+    for(;;){
+      const {value,done:end}=await rd.read();if(end)break;
+      buf+=dec.decode(value,{stream:true});
+      let i;while((i=buf.indexOf('\n'))>=0){
+        const line=buf.slice(0,i);buf=buf.slice(i+1);if(!line)continue;
+        const m=JSON.parse(line);
+        if(m.t==='progress'&&m.posts){$('count').textContent=m.posts+' posts written';$('fill').style.width=Math.min(96,3+m.posts*1.2)+'%'}
+        if(m.t==='done'){$('fill').style.width='100%';return done()}
+        if(m.t==='error'){say('<p>Something went wrong building your plan.</p>'+(m.retry?'<a class="btn" href="">Try again</a>':'<p>'+help+'</p>'));return}
+      }
+    }
+    check();
+  }catch(err){$('count').textContent='Connection lost. Checking your plan…';setTimeout(check,20000)}
+});
+check();
+})();
+</script>
+</body>
+</html>
