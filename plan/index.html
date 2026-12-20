@@ -92,6 +92,12 @@ footer{padding:24px 20px;text-align:center;font-size:12px;color:var(--sa)}
 .stot a{background:#C9B59C;color:#0E2F24;font:700 14px M;text-decoration:none;padding:14px 18px;border-radius:30px}
 .fine{font:400 10px M;color:#888;margin-top:10px;text-align:center}
 @media (prefers-reduced-motion:reduce){.pg,.sheet,.it,.cbtn,.tap{transition:none!important;animation:none!important}}
+.pad.drop{animation:drop .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drop{0%{transform:translateY(-115vh) rotate(-9deg)}62%{transform:translateY(14px) rotate(1.5deg)}80%{transform:translateY(-6px) rotate(-.5deg)}100%{transform:none}}
+.pad.fast .pg{transition-duration:.24s}
+.ch.land .pad{animation:land .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes land{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.pad.drop,.ch.land .pad{animation:none!important}}
 </style></head><body>
 <div class="nav"><span>@digitalwithdavidk</span><a class="cta" href="#buy">Get the plan</a></div>
 
@@ -162,7 +168,12 @@ PAGES.slice().reverse().forEach((p,i)=>{const d=document.createElement('div');d.
 PAGES.forEach(()=>$('dots').appendChild(document.createElement('i')));
 const dots=$('dots').children;let ai=0;dots[0].classList.add('on');
 function tear(){const pgs=[...pad.querySelectorAll('.pg:not(.gone)')];if(pgs.length<=1)return;pgs[pgs.length-1].classList.add('gone');ai++;[...dots].forEach((d,i)=>d.classList.toggle('on',i===ai));if(pgs.length===2){$('btnA').classList.add('show');$('prA').classList.add('show');}}
-let playing=false;function play(){if(playing)return;playing=true;$('tap').style.display='none';const n=pad.querySelectorAll('.pg:not(.gone)').length-1;for(let i=0;i<n;i++)setTimeout(tear,150+i*750);}
+let playing=false;function play(gap){if(playing)return;playing=true;gap=gap||750;$('tap').style.display='none';const n=pad.querySelectorAll('.pg:not(.gone)').length-1;for(let i=0;i<n;i++)setTimeout(tear,150+i*gap);return 150+n*gap;}
+// drop in, flip fast on its own, then move into the page
+(function(){const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let touched=false;['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,()=>{touched=true},{once:true,passive:true}));
+if(calm)return;pad.classList.add('drop','fast');$('tap').style.display='none';
+setTimeout(()=>{const t=play(380);setTimeout(()=>{document.querySelector('.ch').classList.add('land');pad.classList.remove('fast');
+setTimeout(()=>{if(!touched&&scrollY<40){const nx=document.querySelector('.ch').nextElementSibling;const y=nx.getBoundingClientRect().top+scrollY-56;scrollTo({top:y,behavior:'smooth'})}},1600)},t+250)},950);})();
 pad.onclick=play;pad.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')play();};pad.tabIndex=0;
 // every buy button opens the bundle pop-up; Checkout inside goes to Stripe
 document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(a=>{if(a.closest('.sheet'))return;a.addEventListener('click',e=>{e.preventDefault();document.body.classList.add('open');});});
