@@ -567,6 +567,19 @@ body{background:var(--ink)}
 .trustbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;border:1px solid rgba(226,201,143,.14);border-radius:14px;padding:16px 18px;margin-bottom:14px;background:#0f1211}
 .trustbar .t1 b{display:block;font:600 13px Montserrat,sans-serif;color:var(--stone)}.trustbar .t1 span{font-size:12px;color:rgba(232,223,208,.55)}
 .trustbar .pays{margin:0;justify-content:flex-start}
+@media(max-width:420px){.vf .ui{height:26%}.vf h1{font-size:40px}.vf .kick{font-size:9px;letter-spacing:2px}.vf .copy{padding-bottom:34px}}
+/* before / after */
+.ba{position:relative;aspect-ratio:3/4;max-width:460px;width:100%;margin:8px auto 0;border-radius:4px;overflow:hidden;background:#000;box-shadow:0 0 0 10px var(--film),0 30px 60px rgba(0,0,0,.55);user-select:none;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ba-b{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba-h{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--gold);pointer-events:none}
+.ba-h i{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(5,5,5,.75);border:1.5px solid var(--gold);backdrop-filter:blur(4px)}
+.ba-h i:before,.ba-h i:after{content:"";position:absolute;top:50%;width:0;height:0;border:6px solid transparent;margin-top:-6px}
+.ba-h i:before{left:6px;border-right-color:var(--gold)}.ba-h i:after{right:6px;border-left-color:var(--gold)}
+.ba-l{position:absolute;top:12px;font:600 10px 'IBM Plex Mono',monospace;letter-spacing:2px;color:#fff;background:rgba(5,5,5,.6);padding:5px 8px;border-radius:3px;pointer-events:none}
+.ba-l.l{left:12px}.ba-l.r{right:12px;color:var(--gold)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;-webkit-appearance:none;appearance:none}
+.ba input:focus-visible~.ba-h i{outline:2px solid #fff}
 footer{padding-left:var(--edge);padding-right:var(--edge)}
 #checkout{display:block!important;grid-template-columns:none!important;background:none!important}
 #checkout>*{grid-column:auto!important;grid-row:auto!important}
@@ -629,7 +642,17 @@ footer{padding-left:var(--edge);padding-right:var(--edge)}
 <section class="frame dev" data-fr="02">
   <div class="fr-tag">FRAME 02 · SOUND FAMILIAR?</div>
   <h2>Great trip. <i>Flat photos.</i></h2>
-  <p class="lead">You were there. The view was unreal. The photos weren't. It's not your phone. It's the settings, the pose and the light. I put my whole system into 16 pages.</p>
+  <div class="split">
+  <div><p class="lead">You were there. The view was unreal. The photos weren't. It's not your phone. It's the settings, the pose and the light. I put my whole system into 16 pages.</p>
+  <p class="lead" style="color:var(--gold);font-size:14px">Drag the line. Same photo, same phone. Only the 1 minute edit from page 12.</p></div>
+  <div class="ba" id="ba" style="--p:50%">
+    <img src="assets/ba-after.jpg" alt="After the 1 minute edit: darker, calmer, deeper blacks" loading="lazy">
+    <div class="ba-b"><img src="assets/ba-before.jpg" alt="Before: straight from the phone, bright and flat" loading="lazy"></div>
+    <span class="ba-l l">BEFORE</span><span class="ba-l r">AFTER</span>
+    <div class="ba-h" aria-hidden="true"><i></i></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+  </div>
+  </div>
 </section>
 
 <section class="frame dev" data-fr="03">
@@ -721,7 +744,7 @@ footer{padding-left:var(--edge);padding-right:var(--edge)}
   Not ready yet? Get my travel deals in the Telegram.<br>
   <a class="tg" href="https://t.me/+3RcIAGHPyXUxYjUx"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Join the Telegram</a><br>
   <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/refunds">Refunds</a><br>
-  © Digital with David K · Second Sparc (10286424 Manitoba Ltd.)
+  © Digital with David K · Futureline Estate Ltd.
 <div class="pays" aria-label="Accepted payments: Visa, Mastercard, American Express, Apple Pay, Google Pay">
  <span class="pb"><svg viewBox="0 0 48 16" aria-hidden="true"><text x="24" y="13" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-style="italic" font-size="14" fill="#1A1F71">VISA</text></svg></span>
  <span class="pb"><svg viewBox="0 0 40 24" aria-hidden="true"><circle cx="15" cy="12" r="9" fill="#EB001B"/><circle cx="25" cy="12" r="9" fill="#F79E1B"/><path d="M20 4.6a9 9 0 0 1 0 14.8a9 9 0 0 1 0-14.8z" fill="#FF5F00"/></svg></span>
@@ -837,6 +860,10 @@ if(location.hash==='#open')open();})();
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('on');const f=e.target.dataset.fr;
    if(f&&f!==last){last=f;n.textContent=f;if(!reduce){shut.classList.add('go');setTimeout(()=>shut.classList.remove('go'),120)}}}),{threshold:.35});
  document.querySelectorAll('[data-fr]').forEach(el=>io.observe(el));
+ const ba=document.getElementById('ba');if(ba){const r=ba.querySelector('input');r.addEventListener('input',()=>ba.style.setProperty('--p',r.value+'%'));
+  if(!reduce){let done=false;new IntersectionObserver((es,o)=>{if(done||!es[0].isIntersecting)return;done=true;o.disconnect();let s=null;
+   const k=[50,22,78,50];const step=ts=>{if(!s)s=ts;const q=Math.min(1,(ts-s)/1800),seg=Math.min(2,Math.floor(q*3)),f=q*3-seg,e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2,v=k[seg]+(k[seg+1]-k[seg])*e;
+    ba.style.setProperty('--p',v+'%');r.value=v;if(q<1)requestAnimationFrame(step)};setTimeout(()=>requestAnimationFrame(step),400)},{threshold:.6}).observe(ba)}}
 })();
 </script>
 <script src="/assets/dk-checkout.js" defer></script>
