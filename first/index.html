@@ -398,7 +398,7 @@ body.is-done .form{display:none}body.is-done .done{display:block}
 <script>
 /* Sign-ups post to a Zapier catch hook that adds the email to Brevo list 14 "Digital Plan + Challenge waitlist". No keys on this page. */
 (function(){
-var HOOK='https://hooks.zapier.com/hooks/catch/28789987/CocWrKUwPTymU9MXN/';
+var SIGNUP='https://dk-signup-guard.digitalwithdavidk.workers.dev/first';
 var f=document.getElementById('wl'),em=document.getElementById('em'),er=document.getElementById('er'),go=f.querySelector('.go'),hp=document.getElementById('hp'),fn=document.getElementById('fn');
 function bad(m,el){el=el||em;er.textContent=m;er.classList.add('on');el.classList.add('bad');el.focus()}
 function done(){document.body.classList.add('is-done');scrollTo(0,0)}
@@ -408,8 +408,8 @@ if(!v)return bad('Add your email so I know where to send the link.');
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v))return bad("That email doesn't look right. Check it and try again.");
 if(hp.value)return done();
 go.disabled=true;go.textContent='Adding you...';
-fetch(HOOK,{method:'POST',mode:'no-cors',body:new URLSearchParams({email:v,first_name:n,source:'first'})})
-.then(function(){em.value='';fn.value='';done()})
+fetch(SIGNUP,{method:'POST',redirect:'error',credentials:'omit',signal:window.AbortSignal?.timeout?.(12000),body:new URLSearchParams({email:v,first_name:n,source:'first'})})
+.then(function(r){if(r.status!==204)throw Error();em.value='';fn.value='';done()})
 .catch(function(){go.disabled=false;go.textContent='Put me on the list';bad('That did not go through. Check your connection and try again.')});
 });
 [em,fn].forEach(function(x){x.addEventListener('input',function(){er.classList.remove('on');x.classList.remove('bad')})});
